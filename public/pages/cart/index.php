@@ -21,7 +21,12 @@ curl_close($ch);
 
 $cartData = is_array($cartData) ? $cartData : [];
 
-$_SESSION['user']['cartCount'] = (string)((int)($cartData['count'] ?? 0));
+$totalRecords = count(array_filter(
+    $cartData['data'] ?? [],
+    fn ($item) => ($item['cartToOrderStatus'] ?? null) === false
+));
+
+$_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
 ?>
 
 <main class="enquiry-page">
@@ -42,8 +47,8 @@ $_SESSION['user']['cartCount'] = (string)((int)($cartData['count'] ?? 0));
                 <input type="search" id="enquirySearch" placeholder="-search-" aria-label="Search enquiries">
             </div>
 
-            <a href="add-enquiry.php" class="enquiry-add-button">
-                Add Enquiry
+            <a href="order" class="enquiry-add-button">
+                Go To Order
             </a>
 
         </div>
@@ -68,100 +73,108 @@ $_SESSION['user']['cartCount'] = (string)((int)($cartData['count'] ?? 0));
 
                 <tbody id="enquiryTableBody">
 
-                    <?php if (!empty($cartData['data'])) : ?>
+                    <?php if (!empty($cartData['data']) && $totalRecords > 0) : ?>
 
                         <?php foreach ($cartData['data'] as $index => $item) : ?>
 
-                            <?php
-                            $description = json_decode($item['description'] ?? '{}', true);
+                            <?php if ($item['cartToOrderStatus'] === false) : ?>
 
-                            $description = is_array($description) ? $description : [];
+                                <?php
+                                $description = json_decode($item['description'] ?? '{}', true);
 
-                            $door = $description['door'] ?? [];
+                                $description = is_array($description) ? $description : [];
 
-                            $imageUrl = rtrim(getenv('APP_BACKEND_URL'), '/') . "/" . ($item['frontImage'] ?? '');
+                                $door = $description['door'] ?? [];
 
-                            $popupDetails = htmlspecialchars(
-                                json_encode($description, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
-                                ENT_QUOTES,
-                                'UTF-8'
-                            );
-                            ?>
+                                $imageUrl = rtrim(getenv('APP_BACKEND_URL'), '/') . "/" . ($item['frontImage'] ?? '');
 
-                            <tr class="enquiry-row">
+                                $popupDetails = htmlspecialchars(
+                                    json_encode($description, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                                    ENT_QUOTES,
+                                    'UTF-8'
+                                );
+                                ?>
 
-                                <!-- Product Image -->
-                                <td>
-                                    <img src="<?= htmlspecialchars($imageUrl, ENT_QUOTES, 'UTF-8') ?>" width="60" height="60" style="border-radius:50%; object-fit:cover;" alt="Door Image">
-                                </td>
+                                <tr class="enquiry-row">
 
-                                <!-- Date -->
-                                <td>
-                                    <span class="enquiry-label">
-                                        <?= !empty($item['updatedAt'])
-                                            ? date('jS M Y', strtotime($item['updatedAt']))
-                                            : '-' ?>
-                                    </span>
-                                </td>
+                                    <!-- Product Image -->
+                                    <td>
+                                        <img src="<?= htmlspecialchars($imageUrl, ENT_QUOTES, 'UTF-8') ?>" width="60" height="60" style="border-radius:50%; object-fit:cover;" alt="Door Image">
+                                    </td>
 
-                                <!-- Enquiry Number -->
-                                <td>
-                                    <?= htmlspecialchars($item['customerCode'] ?? '', ENT_QUOTES, 'UTF-8') ?>
-                                </td>
+                                    <!-- Date -->
+                                    <td>
+                                        <span class="enquiry-label">
+                                            <?= !empty($item['updatedAt'])
+                                                ? date('jS M Y', strtotime($item['updatedAt']))
+                                                : '-' ?>
+                                        </span>
+                                    </td>
 
-                                <!-- Title -->
-                                <td>
-                                    <?= htmlspecialchars($item['title'] ?? '', ENT_QUOTES, 'UTF-8') ?>
-                                </td>
+                                    <!-- Enquiry Number -->
+                                    <td>
+                                        <?= htmlspecialchars($item['customerCode'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                                    </td>
 
-                                <!-- Description + View More -->
-                                <td class="enquiry-description-cell">
+                                    <!-- Title -->
+                                    <td>
+                                        <?= htmlspecialchars($item['title'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                                    </td>
 
-                                    <span class="enquiry-label enquiry-description">
-                                        <?= htmlspecialchars($door['design'] ?? '', ENT_QUOTES, 'UTF-8') ?>
-                                    </span>
+                                    <!-- Description + View More -->
+                                    <td class="enquiry-description-cell">
 
-                                    <button type="button" class="enquiry-view-more" data-title="<?= htmlspecialchars($item['title'] ?? 'Door Details', ENT_QUOTES, 'UTF-8') ?>" data-enquiry-no="<?= htmlspecialchars($item['customerCode'] ?? '', ENT_QUOTES, 'UTF-8') ?>" data-door-image="<?= $imageUrl ?? '' ?>" data-details="<?= $popupDetails ?>">
+                                        <span class="enquiry-label enquiry-description">
+                                            <?= htmlspecialchars($door['design'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                                        </span>
 
-                                        View More
+                                        <button type="button" class="enquiry-view-more" data-title="<?= htmlspecialchars($item['title'] ?? 'Door Details', ENT_QUOTES, 'UTF-8') ?>" data-enquiry-no="<?= htmlspecialchars($item['customerCode'] ?? '', ENT_QUOTES, 'UTF-8') ?>" data-door-image="<?= $imageUrl ?? '' ?>" data-details="<?= $popupDetails ?>">
 
-                                    </button>
+                                            View More
 
-                                </td>
+                                        </button>
 
-                                <!-- Quantity -->
-                                <td>
-                                    <input type="number" class="enquiry-quantity" name="quantity" min="1" step="1" value="<?= htmlspecialchars(
-                                                                                                                                (string)($item['quantity'] ?? 1),
-                                                                                                                                ENT_QUOTES,
-                                                                                                                                'UTF-8'
-                                                                                                                            ) ?>" aria-label="Quantity">
-                                </td>
+                                    </td>
 
-                                <!-- Price -->
-                                <td>
-                                    <span class="enquiry-total-price" data-unit-price="<?= htmlspecialchars(
-                                                                                            (string)($item['price'] ?? 0),
-                                                                                            ENT_QUOTES,
-                                                                                            'UTF-8'
-                                                                                        ) ?>">
+                                    <!-- Quantity -->
+                                    <td>
 
-                                        <?= number_format(
-                                            (float)($item['price'] ?? 0) * (int)($item['quantity'] ?? 1),
-                                            2,
-                                            '.',
-                                            ''
-                                        ) ?>
+                                        <input type="hidden" class="cart-item-id" value="<?= htmlspecialchars((string)$item['_id'], ENT_QUOTES, 'UTF-8') ?>">
+                                        <input type="number" class="enquiry-quantity" name="quantity" min="1" step="1" value="<?= htmlspecialchars(
+                                                                                                                                    (string)($item['quantity'] ?? 1),
+                                                                                                                                    ENT_QUOTES,
+                                                                                                                                    'UTF-8'
+                                                                                                                                ) ?>" aria-label="Quantity">
+                                    </td>
 
-                                    </span>
-                                </td>
+                                    <!-- Price -->
+                                    <td>
+                                        <span class="enquiry-total-price" data-unit-price="<?= htmlspecialchars(
+                                                                                                (string)($item['price'] ?? 0),
+                                                                                                ENT_QUOTES,
+                                                                                                'UTF-8'
+                                                                                            ) ?>">
 
-                                <!-- Place Order -->
-                                <td>
-                                    <i class="bi bi-arrow-right-circle-fill enquiry-order-button" data-enquiry-no="<?= htmlspecialchars($item['customerCode'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                                    </i>
-                                </td>
-                            </tr>
+                                            <?= number_format(
+                                                (float)($item['price'] ?? 0) * (int)($item['quantity'] ?? 1),
+                                                2,
+                                                '.',
+                                                ''
+                                            ) ?>
+
+                                        </span>
+                                    </td>
+
+                                    <!-- Place Order -->
+                                    <td>
+                                        <i class="bi bi-arrow-right-circle-fill enquiry-order-button" data-enquiry-no="<?= htmlspecialchars($item['customerCode'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                                        </i>
+
+                                        <i class="bi bi-basket2 delete-cart-button"></i>
+                                    </td>
+                                </tr>
+
+                            <?php endif; ?>
 
                         <?php endforeach; ?>
 
@@ -176,14 +189,14 @@ $_SESSION['user']['cartCount'] = (string)((int)($cartData['count'] ?? 0));
                                 INR
                                 <strong id="enquiryGrandTotal">0.00</strong>
                             </td>
-                            <td> <i class="bi bi-arrow-right-circle-fill enquiry-order-button"></i></td>
+                            <td> <i id="bulk-order-button" class="bi bi-arrow-right-circle-fill"></i> </td>
                         </tr>
 
                     <?php else : ?>
 
                         <tr id="enquiryEmptyRow">
                             <td colspan="8" class="enquiry-empty">
-                                No enquiries available.
+                                No cart items available.
                             </td>
                         </tr>
 
@@ -201,7 +214,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($cartData['count'] ?? 0));
 
 
 <!-- ==================================
-     ENQUIRY DETAILS POPUP
+     PRODUCT DETAILS POPUP
 =================================== -->
 
 <div class="enquiry-modal" id="enquiryDetailsModal" hidden>
@@ -244,25 +257,65 @@ $_SESSION['user']['cartCount'] = (string)((int)($cartData['count'] ?? 0));
 
         </div>
 
+    </div>
+
+</div>
+
+
+<!-- ==================================
+    DELETE - POPUP
+=================================== -->
+
+<div class="enquiry-modal" id="deleteModal" hidden>
+
+    <div class="enquiry-modal-overlay"></div>
+
+    <div class="enquiry-modal-card" role="dialog" aria-modal="true" aria-labelledby="enquiryModalTitle">
+
+        <!-- Popup Header -->
+        <div class="enquiry-modal-header">
+
+            <div class="enquiry-modal-product">
+
+                <div class="enquiry-modal-heading">
+
+                    <h3 id="enquiryModalTitle">Delete</h3>
+
+                    <p id="enquiryModalSubtitle">
+                        Are you sure want to delete this item ?
+                    </p>
+
+                </div>
+
+            </div>
+
+            <button type="button" class="enquiry-modal-close" aria-label="Close popup">
+
+                &times;
+
+            </button>
+
+        </div>
+
+        <!-- Dynamic Customization Details -->
+        <div class="enquiry-modal-details" id="enquiryModalDetails">
+
+        </div>
+
         <!-- Popup Footer -->
         <div class="enquiry-modal-footer">
 
-            <!-- <button
-                type="button"
-                class="enquiry-modal-close enquiry-close-button">
+            <button type="button" class="enquiry-modal-close enquiry-close-button">
 
                 Close
 
             </button>
 
-            <button
-                type="button"
-                class="enquiry-edit-button"
-                id="enquiryEditButton">
+            <button type="button" class="enquiry-edit-button" id="cartDeleteButton">
 
-                Edit Customization
+                Delete
 
-            </button> -->
+            </button>
 
         </div>
 
@@ -270,14 +323,22 @@ $_SESSION['user']['cartCount'] = (string)((int)($cartData['count'] ?? 0));
 
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
 <script>
+    window.APP_CONFIG = <?= json_encode([
+                            'updateCartQuantity' => rtrim(getenv('APP_API_URL'), '/') . '/cart',
+                            'bulkOrder' => rtrim(getenv('APP_API_URL'), '/') . '/cart/bulk-order',
+                            'api_token' => $_SESSION['api_token'] ?? null,
+                            'cartCount' => $_SESSION['user']['cartCount'] ?? 0,
+                            'orderUrl' => htmlspecialchars(url('order')),
+                        ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
     // Cart count
     const cartCountElement = document.getElementById('cartCount');
+    let quantityTimers = {};
 
     if (cartCountElement) {
-        cartCountElement.textContent =
-            <?= json_encode((string)($cartData['count'] ?? '0')) ?>;
+        cartCountElement.textContent = window.APP_CONFIG.cartCount;
     }
 
 
@@ -338,8 +399,80 @@ $_SESSION['user']['cartCount'] = (string)((int)($cartData['count'] ?? 0));
 
     }
 
+    //Update - cart count
+    async function updateCartCount() {
+        try {
+            window.APP_CONFIG.cartCount = window.APP_CONFIG.cartCount - 1;
+            if (cartCountElement) {
+                cartCountElement.textContent = window.APP_CONFIG.cartCount;
+            }
+            const response = await axios.delete('update-session.php', {
+                cartCount: window.APP_CONFIG.cartCount
+            });
+        } catch (error) {
+            console.error("Request failed:", error.response?.data || error.message);
+        }
+    }
+
+
+    // Update Cart quantity
+    async function updateCartQuantity(id, formData, workType) {
+        const {
+            updateCartQuantity,
+            api_token,
+            orderUrl
+        } = window.APP_CONFIG;
+
+        try {
+            const response = await axios.put(`${updateCartQuantity}/${id}`, formData, {
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${api_token}`,
+                },
+            });
+
+            if (response.data.success) {
+                console.log("Quantity updated successfully");
+                if (workType === "placeOrder") {
+                    storeDeleteRow.remove();
+                    storeDeleteRow = "";
+                    updateEnquiryGrandTotal();
+                    updateCartCount();                    
+                    window.location.href = orderUrl;                    
+                }
+            }
+
+            console.log("track upload response:", response.data);
+        } catch (error) {
+            console.error("Request failed:", error.response?.data || error.message);
+        }
+    }
+
 
     document.addEventListener("input", function(e) {
+        const row = e.target.closest('tr');
+        const id = row.querySelector('.cart-item-id').value;
+        const quantity = parseInt(e.target.value, 10);
+        const priceElement = row.querySelector('.enquiry-total-price');
+        const unitPrice = parseFloat(priceElement.dataset.unitPrice);
+        const totalPrice = (unitPrice * quantity)?.toFixed(2);
+
+        clearTimeout(quantityTimers[id]);
+
+        if (!Number.isInteger(quantity) || quantity < 1) {
+            return;
+        }
+
+        quantityTimers[id] = setTimeout(() => {
+
+            const formData = {
+                quantity: quantity
+            };
+
+            updateCartQuantity(id, formData);
+
+        }, 500);
+
 
         if (e.target.classList.contains("enquiry-quantity")) {
             updateEnquiryGrandTotal();
@@ -356,6 +489,12 @@ $_SESSION['user']['cartCount'] = (string)((int)($cartData['count'] ?? 0));
 
     const enquiryModal = document.getElementById('enquiryDetailsModal');
 
+    const deleteModal = document.getElementById('deleteModal');
+
+    const deleteBtn = document.getElementById('cartDeleteButton');
+    let storeDeleteId = "";
+    let storeDeleteRow = "";
+
     const modalTitle = document.getElementById('enquiryModalTitle');
 
     const modalSubtitle = document.getElementById('enquiryModalSubtitle');
@@ -371,6 +510,49 @@ $_SESSION['user']['cartCount'] = (string)((int)($cartData['count'] ?? 0));
             .replace(/[_-]/g, ' ')
             .replace(/\b\w/g, char => char.toUpperCase());
 
+    }
+
+
+
+    // delete Cart quantity
+    async function deleteCartQuantity(id) {
+        const {
+            updateCartQuantity,
+            api_token
+        } = window.APP_CONFIG;
+
+        try {
+            const response = await axios.delete(`${updateCartQuantity}/${id}`, {
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${api_token}`,
+                },
+            });
+
+            if (response.data.success) {
+                console.log("Quantity deleted successfully");
+                storeDeleteId = "";
+                if (storeDeleteRow) {
+                    storeDeleteRow.remove();
+                    storeDeleteRow = "";
+                    updateEnquiryGrandTotal();
+                    updateCartCount();
+                    deleteModal.hidden = true;
+
+
+
+                    const totalRows = document.querySelectorAll('.enquiry-row').length;
+                    if (totalRows == 0) {
+                        window.location.reload();
+                    }
+                }
+            }
+
+            console.log("track upload response:", response.data);
+        } catch (error) {
+            console.error("Request failed:", error.response?.data || error.message);
+            deleteModal.hidden = true;
+        }
     }
 
 
@@ -506,6 +688,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($cartData['count'] ?? 0));
     function closeEnquiryModal() {
 
         enquiryModal.hidden = true;
+        deleteModal.hidden = true;
 
         document.body.classList.remove('enquiry-modal-open');
 
@@ -535,46 +718,125 @@ $_SESSION['user']['cartCount'] = (string)((int)($cartData['count'] ?? 0));
     });
 
 
-    // Edit button is a UI placeholder until the edit route/API is connected.
-    // document.getElementById('enquiryEditButton').addEventListener('click', function() {
-
-    //     console.log('Connect Edit Customization to the existing customization page/API.');
-
-    // });
-
-
     // ==================================
     // EXISTING PLACE ORDER VALIDATION
     // ==================================
 
+    // document.querySelectorAll('.enquiry-order-button').forEach(function(button) {
+
+    //     button.addEventListener('click', function() {
+
+    //         const row = this.closest('.enquiry-row');
+
+    //         const quantityInput = row.querySelector('.enquiry-quantity');
+
+    //         const quantity = Number(quantityInput.value);
+
+    //         if (!Number.isInteger(quantity) || quantity < 1) {
+
+    //             alert('Please enter a valid quantity.');
+
+    //             quantityInput.focus();
+
+    //             return;
+
+    //         }
+
+    //         const enquiryNo = this.dataset.enquiryNo;
+
+    //         console.log({
+    //             enquiry_no: enquiryNo,
+    //             quantity: quantity
+    //         });
+
+    //     });
+
+    // });
+
+
+    // Delete cart button
+
+    document.querySelectorAll('.delete-cart-button').forEach(function(button) {
+
+        button.addEventListener('click', function(e) {
+            const row = e.target.closest('.enquiry-row');
+            storeDeleteId = row.querySelector('.cart-item-id').value;
+            storeDeleteRow = row;
+
+            deleteModal.hidden = false;
+        });
+
+    });
+
+    deleteBtn.addEventListener('click', function() {
+        if (storeDeleteId) {
+            deleteCartQuantity(storeDeleteId);
+        }
+    })
+
+    // Place order button
+
     document.querySelectorAll('.enquiry-order-button').forEach(function(button) {
 
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function(e) {
+            const row = e.target.closest('.enquiry-row');
+            const id = row.querySelector('.cart-item-id').value;
+            storeDeleteRow = row;
 
-            const row = this.closest('.enquiry-row');
+            const formData = {
+                cartToOrderStatus: true,
+                orderStatus: "Pending",
+                orderDate: new Date()
+            };
 
-            const quantityInput = row.querySelector('.enquiry-quantity');
+            updateCartQuantity(id, formData, "placeOrder");
+        });
 
-            const quantity = Number(quantityInput.value);
+    });
 
-            if (!Number.isInteger(quantity) || quantity < 1) {
+    //Bulk order 
 
-                alert('Please enter a valid quantity.');
+    document.addEventListener("click", async function(event) {
 
-                quantityInput.focus();
+        if (event.target.closest("#bulk-order-button")) {
 
-                return;
+            const {
+                bulkOrder,
+                api_token,
+                orderUrl
+            } = window.APP_CONFIG;
 
-            }
+            const cartItemIds = [];
 
-            const enquiryNo = this.dataset.enquiryNo;
-
-            console.log({
-                enquiry_no: enquiryNo,
-                quantity: quantity
+            document.querySelectorAll(".cart-item-id").forEach(function(input) {
+                cartItemIds.push(input.value);
             });
 
-        });
+            if (cartItemIds.length === 0) {
+                alert("No cart items selected");
+                return;
+            }
+
+            console.log(cartItemIds);
+
+            try {
+                const response = await axios.post(bulkOrder, {
+                    cartItemIds: cartItemIds
+                }, {
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${api_token}`,
+                    },
+                });
+
+                if (response.data.success) {
+                    window.location.href = orderUrl;
+                }
+
+            } catch (error) {
+                console.error("Bulk order error:", error);
+            }
+        }
 
     });
 </script>

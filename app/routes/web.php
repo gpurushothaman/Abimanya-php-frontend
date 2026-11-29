@@ -41,4 +41,8 @@ return [
         'file' => 'pages/cart/index.php',
         'middleware' => ['auth'],
     ],
+    '/order' => [
+        'file' => 'pages/order/index.php',
+        'middleware' => ['auth'],
+    ],
 ];

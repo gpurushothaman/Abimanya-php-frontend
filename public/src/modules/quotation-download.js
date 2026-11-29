@@ -111,6 +111,7 @@ async function productSaveToCart(croppedFront, croppedBack) {
     price: STORE_CUSTOMIZED_DATA.grandTotal ?? "0",
     frontImage: croppedFront,
     backImage: croppedBack,
+    cartToOrderStatus : false
   };
 
   try {
