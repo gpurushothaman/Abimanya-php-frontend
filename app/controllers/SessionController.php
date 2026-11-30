@@ -77,7 +77,12 @@ $_SESSION['user'] = [
     'email' => (string)($verifiedUser['email'] ?? ''),
     'role' => (string)($verifiedUser['role'] ?? 'user'),
     'customerCode' => (string)($verifiedUser['customerCode'] ?? ''),
-    'cartCount' => $cartCount
+    'cartCount' => $cartCount,
+    'country_name'=> (string)($verifiedUser['country_name'] ?? ""),
+    'state'=> (string)($verifiedUser['state'] ?? ""),
+    'city'=> (string)($verifiedUser['city'] ?? ""),
+    'address'=> (string)($verifiedUser['address'] ?? ""),
+    'phone'=> (string)($verifiedUser['phone'] ?? "") 
 ];
 $_SESSION['api_token'] = $token;
 
