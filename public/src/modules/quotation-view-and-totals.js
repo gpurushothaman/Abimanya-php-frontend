@@ -47,17 +47,24 @@ function populateQuotation(data) {
   data.breakdown.forEach((item, index) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
-            <td style="text-align: center;">${item.id}</td>
-            <td>${item.desc}</td>
-            <td style="text-align: center;">
-                <span class="editable item-qty" contenteditable="true" data-index="${index}">${
-      item.qty
-    }</span>
-            </td>
-           
-            <td class="text-right item-amount">${item.amount.toLocaleString()}</td>
-        `;
-    itemsTbody.appendChild(tr);
+  <td style="text-align: center;">${item.id}</td>
+
+  <td>${item.desc}</td>
+
+  <td style="text-align: center;">
+    ${item.rft || "—"}
+  </td>
+
+  <td style="text-align: center;">
+    <span class="editable item-qty" contenteditable="true" data-index="${index}">
+      ${item.qty}
+    </span>
+  </td>
+
+  <td class="text-right item-amount">
+    ${item.amount.toLocaleString()}
+  </td>
+`;itemsTbody.appendChild(tr);
   });
 
   // Attach live calculation listeners if not bound

@@ -1,15 +1,10 @@
 async function generateQuotation() {
   try {
-    // Hide the 3D Viewer & overlay icons so the quotation displays on a clean white page
     const container = document.getElementById("container");
-    //if (container) container.style.display = "none";
-
     const overlays = document.querySelectorAll(
       ".logo-top-right, .logo-bottom-right, .floating-ui, .up-arrow"
     );
     overlays.forEach((el) => (el.style.display = "none"));
-
-    // Generate Dynamic Configuration Data
     let estId =
       "EST-" +
       new Date().getFullYear() +
@@ -32,6 +27,9 @@ async function generateQuotation() {
     let archFront = $("#door-frontArchitrave option:selected").text();
     let archBack = $("#door-backArchitrave option:selected").text();
 
+
+
+    
     const data = {
       estimateId: estId,
       doorConfig: {
@@ -41,7 +39,6 @@ async function generateQuotation() {
           { key: "Door Sub Design", value: selectedDoorSubDesign },
           { key: "Door Model", value: selectedDoorModelType },
           { key: "Door Shade", value: selectedDoorShadeType },
-          { key: "Door Thickness", value: thicknessLabel },
           { key: "Door Orientation", value: orientation },
           { key: "Wall Size (HxWxT)", value: `${h} x ${w} x ${t} mm` },
         ],
@@ -53,13 +50,18 @@ async function generateQuotation() {
           { key: "Jamb Location", value: jambLoc },
           { key: "Architrave - Front", value: archFront },
           { key: "Architrave - Back", value: archBack },
+          { key: "Door Thickness", value: thicknessLabel },
           { key: "Quantity", value: "1" },
+
         ],
       },
       breakdown: [],
     };
 
-    // Calculate Sizes
+                                     ////////////////////////////////////////////////
+                                     /////// Calulucate sizes -THIYAGUU /////////////
+                                     ////////////////////////////////////////////////
+
     let frameSectionText = $("#door-frameSection option:selected").text();
     let S = getFrameThickness(frameSectionText);
     let hasThreshold = threshold.toLowerCase().includes("yes");
@@ -68,7 +70,6 @@ async function generateQuotation() {
     let finishedWidth = calculateFinishedWidth(w, S, hasThreshold);
     let effectiveSFT = calculateDoorSFT(finishedHeight, finishedWidth);
 
-    // Append calculated results to config for display
     data.doorConfig.left.push({
       key: "Finished Door Height",
       value: (isNaN(finishedHeight) ? 0 : finishedHeight.toFixed(0)) + " mm",
@@ -77,147 +78,170 @@ async function generateQuotation() {
       key: "Finished Door Width",
       value: (isNaN(finishedWidth) ? 0 : finishedWidth.toFixed(0)) + " mm",
     });
-    data.doorConfig.right.push({
-      key: "Effective SFT",
-      value: isNaN(effectiveSFT) ? 0 : effectiveSFT.toFixed(5),
-    });
-
-    // Calculate Costs
-    // ── THICKNESS-BASED RATE LOOKUP ──────────────────────────────────────────
     let ratePerSft = 0;
     try {
-      // thicknessVal is like "DT_40", "DT_45" etc from the dropdown
       const designRates = COSTING?.door?.[selectedDoorDesign];
-
       if (designRates) {
-        // Try direct lookup: COSTING.door.veneer.luxe.DT_40
         const subRate =
           designRates?.[selectedDoorSubDesign]?.[thicknessVal]?.cost;
-
         if (subRate !== undefined && subRate !== null) {
           ratePerSft = subRate;
         }
-
-        // If veneer and rate is 0, it means thickness not available for veneer
-        // Show warning badge — handled below via isDoorCostMissing
       }
     } catch (e) {
       ratePerSft = 0;
     }
-    // ── END RATE LOOKUP ───────────────────────────────────────────────────────
-
     let totalDoorCost = calculateDoorCost(effectiveSFT, ratePerSft) || 0;
-
     let idCounter = 1;
     let isDoorCostMissing = ratePerSft === 0;
+    let doorShutterRFTDisplay = calculateDoorShutterRFTDisplay(finishedHeight,finishedWidth);
+data.breakdown.push({
+  id: idCounter++,
+  desc:
+    "Door Shutter " +
+    (isDoorCostMissing
+      ? "<span class='badge bg-warning text-dark'>Price Not Configured</span>"
+      : ""),
+  rft: doorShutterRFTDisplay.toLocaleString("en-IN") + " mm",
+  qty: isNaN(effectiveSFT) ? 0 : effectiveSFT.toFixed(5),
+  unit: "SFT",
+  rate: ratePerSft,
+  amount: totalDoorCost,
+});
 
-    data.breakdown.push({
-      id: idCounter++,
-      desc:
-        "Door Shutter " +
-        (isDoorCostMissing
-          ? "<span class='badge bg-warning text-dark'>Price Not Configured</span>"
-          : ""),
-      qty: isNaN(effectiveSFT) ? 0 : effectiveSFT.toFixed(5),
-      unit: "SFT",
-      rate: ratePerSft,
-      amount: totalDoorCost,
-    });
 
-    if (selectedDoorFrame !== "no") {
-      let frameRFT = calculateFrameRFT(h, w, hasThreshold);
-      let frameTypeStr = $("#door-frameType option:selected").text();
-      let frameRate = getFrameRate(frameTypeStr, frameSectionText);
-      let frameCost = frameRFT * frameRate;
+                                           /////////////////////////////////////////////
+                                           //// Wooden Frame Generation -THIYAGUUU /////
+                                           /////////////////////////////////////////////
+    
+if (selectedDoorFrame !== "no") {
 
-      data.breakdown.push({
-        id: idCounter++,
-        desc:
-          "Wooden Frame " +
-          (frameRate === 0
-            ? "<span class='badge bg-warning text-dark'>Price Not Configured</span>"
-            : ""),
-        qty: isNaN(frameRFT) ? 0 : frameRFT.toFixed(5),
-        unit: "RFT",
-        rate: frameRate,
-        amount: frameCost,
-      });
-    }
+  // Existing RFT calculation — do not change
+  let frameRFT = calculateFrameRFT(h, w, hasThreshold);
 
-    if (archFront && !archFront.includes("Select")) {
-      let archFrontRFT = calculateArchitraveRFT(h, w, archFront);
-      let archFrontRate = getArchitraveRate("front", archFront);
-      let archFrontCost = archFrontRFT * archFrontRate;
+  // New display-only raw RFT calculation in mm
+  let frameRFTDisplay = hasThreshold
+    ? (2 * Number(h)) + (2 * Number(w))
+    : (2 * Number(h)) + Number(w);
 
-      data.breakdown.push({
-        id: idCounter++,
-        desc:
-          "Architrave Front (" +
-          archFront +
-          ") " +
-          (archFrontRate === 0
-            ? "<span class='badge bg-warning text-dark'>Price Not Configured</span>"
-            : ""),
-        qty: isNaN(archFrontRFT) ? 0 : archFrontRFT.toFixed(5),
-        unit: "RFT",
-        rate: archFrontRate,
-        amount: archFrontCost,
-      });
-    }
+  let frameTypeStr = $("#door-frameType option:selected").text();
+  let frameRate = getFrameRate(frameTypeStr, frameSectionText);
+  let frameCost = frameRFT * frameRate;
 
-    if (archBack && !archBack.includes("Select")) {
-      let archBackRFT = calculateArchitraveRFT(h, w, archBack);
-      let archBackRate = getArchitraveRate("back", archBack);
-      let archBackCost = archBackRFT * archBackRate;
+  data.breakdown.push({
+    id: idCounter++,
+    desc:
+      "Wooden Frame " +
+      (frameRate === 0
+        ? "<span class='badge bg-warning text-dark'>Price Not Configured</span>"
+        : ""),
 
-      data.breakdown.push({
-        id: idCounter++,
-        desc:
-          "Architrave Back (" +
-          archBack +
-          ") " +
-          (archBackRate === 0
-            ? "<span class='badge bg-warning text-dark'>Price Not Configured</span>"
-            : ""),
-        qty: isNaN(archBackRFT) ? 0 : archBackRFT.toFixed(5),
-        unit: "RFT",
-        rate: archBackRate,
-        amount: archBackCost,
-      });
-    }
+    // New RFT column value
+    rft: frameRFTDisplay.toFixed(0) + " mm",
 
-    // Add Jamb
-    let jambSelected = $("#jamb-location option:selected").val();
-    if (jambSelected && jambSelected !== "Select Location") {
-      let jambLocText = $("#jamb-location option:selected").text();
-      let jambRFT = calculateJambRFT(h, w, hasThreshold);
-      let jambRate = getJambRate(jambLocText, hasThreshold);
-      let jambCost = jambRFT * jambRate;
+    // Existing quantity, rate and amount unchanged
+    qty: isNaN(frameRFT) ? 0 : frameRFT.toFixed(5),
+    unit: "RFT",
+    rate: frameRate,
+    amount: frameCost,
+  });
+}
+                                         
 
-      data.breakdown.push({
-        id: idCounter++,
-        desc:
-          "Jamb (" +
-          jambLocText +
-          ") " +
-          (jambRate === 0
-            ? "<span class='badge bg-warning text-dark'>Price Not Configured</span>"
-            : ""),
-        qty: isNaN(jambRFT) ? 0 : jambRFT.toFixed(5),
-        unit: "RFT",
-        rate: jambRate,
-        amount: jambCost,
-      });
-    }
+                                           ///////////////////////////////////////////////////
+                                           //// Architrave Options Generation -THIYAGUUU /////
+                                           ///////////////////////////////////////////////////
 
-    data.breakdown.push({
-      id: idCounter++,
-      desc: "Hardware & Accessories <span class='badge bg-warning text-dark'>Price Not Configured</span>",
-      qty: 1,
-      unit: "Lot",
-      rate: 0,
-      amount: 0,
-    });
+if (archFront && !archFront.includes("Select")) {
+  // Existing calculation in RFT
+  let archFrontRFT = calculateArchitraveRFT(h, w, archFront);
+
+  // Raw MM value for RFT display column
+  let archFrontRFTDisplay = archFrontRFT * 304.8;
+
+  let archFrontRate = getArchitraveRate("front", archFront);
+  let archFrontCost = archFrontRFT * archFrontRate;
+
+  data.breakdown.push({
+    id: idCounter++,
+    desc:
+      "Architrave Front (" +
+      archFront +
+      ") " +
+      (archFrontRate === 0
+        ? "<span class='badge bg-warning text-dark'>Price Not Configured</span>"
+        : ""),
+    rft: archFrontRFTDisplay.toFixed(0) + " mm",
+    qty: isNaN(archFrontRFT) ? 0 : archFrontRFT.toFixed(5),
+    unit: "RFT",
+    rate: archFrontRate,
+    amount: archFrontCost,
+  });
+}
+
+   if (archBack && !archBack.includes("Select")) {
+  // Existing calculation in RFT
+  let archBackRFT = calculateArchitraveRFT(h, w, archBack);
+
+  // Raw MM value for RFT display column
+  let archBackRFTDisplay = archBackRFT * 304.8;
+
+  let archBackRate = getArchitraveRate("back", archBack);
+  let archBackCost = archBackRFT * archBackRate;
+
+  data.breakdown.push({
+    id: idCounter++,
+    desc:
+      "Architrave Back (" +
+      archBack +
+      ") " +
+      (archBackRate === 0
+        ? "<span class='badge bg-warning text-dark'>Price Not Configured</span>"
+        : ""),
+    rft: archBackRFTDisplay.toFixed(0) + " mm",
+    qty: isNaN(archBackRFT) ? 0 : archBackRFT.toFixed(5),
+    unit: "RFT",
+    rate: archBackRate,
+    amount: archBackCost,
+  });
+}
+
+  
+                            //     THIYAGU   -------------->>>>>>>>> NEW DYNAMIC JAMB CALCULATION 
+
+
+let jambSelected = $("#jamb-location option:selected").val();
+if (jambSelected && jambSelected !== "Select Location") {
+  let jambLocText = $("#jamb-location option:selected").text();
+  let jambRFT = calculateJambRFT(t, frameSectionText);
+  let jambRFTDisplay = jambRFT;
+  let jambRate = getJambRate(jambLocText, jambRFT);
+  let jambCost = jambRFT * jambRate;
+
+  data.breakdown.push({
+    id: idCounter++,
+    desc:
+      "Jamb (" +
+      jambLocText +
+      ") " +
+      (jambRate === 0
+        ? "<span class='badge bg-warning text-dark'>Price Not Configured</span>"
+        : ""),
+    rft: jambRFTDisplay.toFixed(0) + " mm",
+    qty: Number.isFinite(jambRFT) ? jambRFT.toFixed(5) : 0,
+    unit: "RFT",
+    rate: jambRate,
+    amount: jambCost,
+  });
+}
+
+
+
+
+
+
+
+
 
     // Calculate initial subtotals
     let subtotalA = 0;

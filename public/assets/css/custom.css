@@ -404,22 +404,45 @@ body {
   flex-direction: column;
 }
 .quotation-close-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: none;
-  background: #ff3b3b;
-  color: #fff;
-  font-size: 18px;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #ff3b3b;
+  color: #ffffff;
+
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 4;
+
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: all 0.2s ease;
 }
+
 .quotation-close-btn:hover {
-  background: #e60000;
+  background: #cc0000;
+  color: #ffffff;
+  transform: scale(1.04);
+}
+
+.quotation-close-btn:hover {
+   background: #a00606;
+  border-color: #fecdd3;
+  color: #ffffff;
   transform: scale(1.05);
+}
+
+.quotation-close-btn:focus-visible {
+  outline: 2px solid #62a900;
+  outline-offset: 3px;
 }
 .quotation-body {
   flex: 1;
@@ -606,7 +629,34 @@ body {
   font-size: 13px;
   border: none;
 }
+.commercial-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
 
+.commercial-table td {
+  width: 50%;
+  padding: 10px 12px;
+  border: 1px solid #dce5d5;
+  box-sizing: border-box;
+}
+
+.commercial-table td:first-child {
+  text-align: left;
+}
+
+.commercial-table td:last-child {
+  text-align: right;
+}
+
+/* Transport Charges editable cell */
+#comm-trans {
+  width: 50%;
+  text-align: right;
+  display: table-cell;
+  box-sizing: border-box;
+}
 .subtotal-row td {
   background-color: #f4f4f4 !important;
   font-weight: bold;

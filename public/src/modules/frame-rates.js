@@ -1,5 +1,10 @@
+
+                                                
+                                          ///////////////////////////////////////////////
+                                ///////      THIAYGUUU - FRAME SECTION values finding method    ///////
+                                          ////////////////////////////////////////////
+
 const FRAME_RATES = {
-  /* ── Solid Wood Frames ─────────────────────────────────── */
   solidAfricanTeak: {
     "90x45": 773,
     "90x50": 773,
@@ -35,12 +40,6 @@ const FRAME_RATES = {
     "115x45": 736,
     "150x45": 842,
   },
-
-  /* ── Profile Wrapping 45mm ─────────────────────────────── */
-  // Keys are the BRACKET width (lower bound of each range).
-  // Range logic:  90–99 → "90x45",  100–114 → "100x45",  115–159 → "115x45",
-  //              160–179 → "160x45", 180–199 → "180x45", 200–229 → "200x45",
-  //              230–259 → "230x45", 260+    → "260x45"
   profileWrappingLaminate: {
     "90x45": 570,
     "100x45": 626,
@@ -52,7 +51,6 @@ const FRAME_RATES = {
     "260x45": 1327,
   },
   laminatewrapping: {
-    // alias used elsewhere in code
     "90x45": 570,
     "100x45": 626,
     "115x45": 688,
@@ -92,11 +90,6 @@ const FRAME_RATES = {
     "230x45": 1479,
     "260x45": 1608,
   },
-
-  /* ── Profile Wrapping 38mm ─────────────────────────────── */
-  // Range logic: 90–99 → "90x38", 100–114 → "100x38", 115–139 → "115x38",
-  //             140–169 → "140x38", 170–199 → "170x38", 200–219 → "200x38",
-  //             220–249 → "220x38", 250+    → "250x38"
   profileWrappingLaminate38: {
     "90x38": 403,
     "100x38": 439,

@@ -545,9 +545,14 @@
         <button id="placeorder_btn" class="placeorder-btn no-print">
           Place Order
         </button>
-        <button id="quotation-close-btn" class="quotation-close-btn no-print">
-          ✖
-        </button>
+        <button
+  id="quotation-close-btn"
+  class="quotation-close-btn no-print"
+  type="button"
+  aria-label="Close quotation"
+>
+  &times;
+</button>
       </div>
     </div>
 
@@ -570,7 +575,7 @@
         <div class="meta-col">
           <div>
             <span class="meta-label"><i class="bi bi-person-fill"></i> Customer Name:</span>
-            <span class="meta-value editable" contenteditable="true" id="q-cust-name">Mr. Ramesh Kumar</span>
+            <span class="meta-value editable" contenteditable="true" id="q-cust-name"><?php echo $_SESSION['user']['name'] ?? ""; ?></span>
           </div>
           <div>
             <span class="meta-label"><i class="bi bi-building"></i> Project Name:</span>
@@ -578,7 +583,7 @@
           </div>
           <div>
             <span class="meta-label"><i class="bi bi-telephone"></i> Contact Number:</span>
-            <span class="meta-value editable" contenteditable="true" id="q-contact">+91 99999 99999</span>
+            <span class="meta-value editable" contenteditable="true" id="q-contact"><?php echo $_SESSION['user']['phone'] ?? ""; ?></span>
           </div>
         </div>
         <div class="meta-col">
@@ -589,7 +594,7 @@
           <br />
           <div>
             <span class="meta-label"><i class="bi bi-truck"></i> Shipping Address:</span>
-            <span class="meta-value editable" contenteditable="true" id="q-shipping">Chennai, Tamil Nadu - 600001</span>
+            <span class="meta-value editable" contenteditable="true" id="q-shipping"><?php echo $_SESSION['user']['address'] ?? ""; ?></span>
           </div>
         </div>
       </div>
@@ -609,9 +614,8 @@
               <tr>
                 <th style="width: 60px; text-align: center">Sl No</th>
                 <th>Item Description</th>
-                <th style="text-align: center">SFT/RFT</th>
-                <!-- <th style="text-align: center">Unit</th>
-                    <th class="text-right">Rate (₹)</th> -->
+                <th style="text-align: center">RFT</th>
+                <th style="text-align: center">SFT</th>
                 <th class="text-right">Amount (₹)</th>
               </tr>
             </thead>
@@ -620,7 +624,7 @@
             </tbody>
             <tbody>
               <tr class="subtotal-row">
-                <td colspan="3" class="text-right">SUBTOTAL (A)</td>
+                <td colspan="4" class="text-right">SUBTOTAL (A)</td>
                 <td class="text-right" style="color: #024f4a">
                   ₹ <span id="subtotal-a"></span>
                 </td>
@@ -744,7 +748,7 @@
                         'addToCartUrl' => rtrim(getenv('APP_API_URL'), '/') . '/cart',
                         'cartUrl' => htmlspecialchars(url('cart')),
                         'customerCode' => $_SESSION['user']['customerCode'] ?? null,
-                        'api_token' => $_SESSION['api_token'] ?? null,
+                        'api_token' => $_SESSION['api_token'] ?? null,                       
                       ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 </script>
 

@@ -1,3 +1,12 @@
+
+                                               
+                                               
+
+                                          ///////////////////////////////////////////////
+                                ///////      THIAYGUUU - Thicknesss values finding method    ///////
+                                          ////////////////////////////////////////////
+
+
 const COSTING = {
   door: {
     laminate: {
@@ -34,8 +43,6 @@ const COSTING = {
         DT_50: { cost: 1081 },
       },
     },
-
-    // ── ADD THIS VENEER SECTION ──────────────────────────────────────────
     veneer: {
       luxe: {
         DT_32: { cost: 0 },
@@ -45,7 +52,6 @@ const COSTING = {
         DT_45: { cost: 1438 },
         DT_50: { cost: 1516 },
         DT_55: { cost: 1573 },
-        // Golden Teak shades — separate rate table
         goldenTeak: {
           DT_32: { cost: 0 },
           DT_35: { cost: 0 },
@@ -64,7 +70,6 @@ const COSTING = {
         DT_45: { cost: 1597 },
         DT_50: { cost: 1676 },
         DT_55: { cost: 1733 },
-        // Golden Teak shades — separate rate table
         goldenTeak: {
           DT_32: { cost: 0 },
           DT_35: { cost: 0 },
@@ -76,9 +81,15 @@ const COSTING = {
         },
       },
     },
-    // ── END VENEER SECTION ───────────────────────────────────────────────
   },
-  // frames now references FRAME_RATES which is already declared above
+                                                    
+
+                                          
+                                          ///////////////////////////////////////////////
+                                ///////      THIAYGUUU - Archittrave values finding method    ///////
+                                          ////////////////////////////////////////////
+
+
   frames: FRAME_RATES,
   architraves: {
     solidWoodAfricanTeak: { 30: 90, 40: 115, 60: 161 },
@@ -89,10 +100,30 @@ const COSTING = {
     profileWrappingAmericanWalnut: { 30: 159, 40: 189, 60: 235 },
     profileWrappingSapeliRedOakRecon: { 30: 140, 40: 168, 60: 209 },
   },
+
+
+                                          ///////////////////////////////////////////////
+                                ///////      THIAYGUUU - Jamb values finding method    ///////
+                                          ////////////////////////////////////////////
+                                          
   jambs: {
-    front: { j100: 500, j150: 600 },
-    back: { j100: 450, j150: 550 },
+  front: {
+    j75: 177,
+    j100: 227,
+    j125: 284,
+    j150: 338,
+    j175: 397,
+    j200: 447,
   },
+  back: {
+    j75: 177,
+    j100: 227,
+    j125: 284,
+    j150: 338,
+    j175: 397,
+    j200: 447,
+  },
+},
 };
 
 const STORE_CUSTOMIZED_DATA = {
@@ -110,6 +141,4 @@ const STORE_CUSTOMIZED_DATA = {
   architrave: {},
   jamb: { location: "Front" },
 };
-// ADDED: Logic to handle Submit & Generate Quotation Design
 
-// --- DYNAMIC QUOTATION CALCULATIONS ---

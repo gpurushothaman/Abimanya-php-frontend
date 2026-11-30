@@ -6,6 +6,23 @@ function getFrameThickness(frameSectionStr) {
   }
   return 0;
 }
+
+
+
+                  // THIAYGUU Newy added for Jamb values find out 
+
+                  function getFrameSectionWidth(frameSectionStr) {
+  if (!frameSectionStr) return 0;
+
+  const match = String(frameSectionStr)
+    .toLowerCase()
+    .replace(/mm/g, "")
+    .match(/^\s*(\d+(?:\.\d+)?)\s*x/i);
+
+  return match ? parseFloat(match[1]) : 0;
+}
+
+
 function resolveProfileWrappingKey(thicknessMM, mmStr) {
   const t = parseInt(thicknessMM, 10);
   if (isNaN(t)) return null;
@@ -57,6 +74,16 @@ function calculateFinishedWidth(W, S, hasThreshold) {
   return w - 2 * s + 18;
 }
 
+function calculateDoorShutterRFTDisplay(heightMM, widthMM) {
+  const height = parseFloat(heightMM) || 0;
+  const width = parseFloat(widthMM) || 0;
+
+  if (height <= 0 || width <= 0) return 0;
+
+  return height * width;
+}
+
+
 // ── END FORMULAS ──────────────────────────────────────────────────────────
 
 function calculateDoorSFT(heightMM, widthMM) {
@@ -83,38 +110,64 @@ function calculateFrameRFT(H, W, hasThreshold) {
 
 function calculateArchitraveRFT(H, W, sizeStr) {
   if (!sizeStr) return 0;
-  const s = sizeStr.trim().toLowerCase();
-  if (s === "" || s.includes("select") || s === "none") return 0;
 
-  // Extract face-width (first numeric group)
+  const s = sizeStr.trim().toLowerCase();
+
+  if (s === "" || s.includes("select") || s === "none") {
+    return 0;
+  }
+
   const match = s.match(/(\d+(\.\d+)?)/);
   if (!match) return 0;
+
   const faceWidthMM = parseFloat(match[1]);
+
   if (!faceWidthMM || faceWidthMM === 0) return 0;
 
   const h = parseFloat(H) || 0;
   const w = parseFloat(W) || 0;
+
   if (h === 0 || w === 0) return 0;
 
-  // Standard architrave RFT formula:
-  //   (2 × H  +  W)  +  offset allowance
-  // offset = faceWidth − 15  (15 mm is the rebate behind the frame)
-  const offset = faceWidthMM - 15;
-  const mm = 2 * (h + offset) + (w + offset);
+  let offset = 0;
+
+  if (faceWidthMM === 60) {
+    offset = 45;
+  } else if (faceWidthMM === 40) {
+    offset = 25;
+  } else if (faceWidthMM === 30) {
+    offset = 15;
+  } else {
+    return 0;
+  }
+
+  // Raw millimeter calculation
+  const mm = (2 * (h + offset)) + (w + offset);
+
+  // Existing RFT conversion
   return mm / 304.8;
 }
+
 
 // ─────────────────────────────────────────────────────────────
-function calculateJambRFT(H, W, hasThreshold) {
-  const h = parseFloat(H) || 0;
-  const w = parseFloat(W) || 0;
 
-  const mm = hasThreshold
-    ? 2 * h + 2 * w // WITH threshold:    2H + 2W
-    : 2 * h + w; // WITHOUT threshold: 2H + W
+                                                  //   THIYAGUU Newly updated some formula for jamb RFT      
+function calculateJambRFT(wallThickness, frameSectionStr) {
+  const T = parseFloat(wallThickness) || 0;
+  const F = getFrameSectionWidth(frameSectionStr);
 
-  return mm / 304.8;
+  if (T <= 0 || F <= 0) return 0;
+
+  const jambWidth = T - F + 20;
+
+  return Math.max(0, jambWidth);
 }
+
+
+
+
+
+
 function getFrameRate(frameTypeKey, frameSectionText) {
   if (!frameSectionText) return 0;
 
@@ -273,19 +326,31 @@ function getArchitraveRate(side, sizeStr) {
   // Absolute fallback: look in solidWoodAfricanTeak
   return COSTING.architraves.solidWoodAfricanTeak?.[faceWidthMM] || 0;
 }
+                                            // THIYAGUU UPDATED SOME values for jamb calculation 
 
-function getJambRate(jambLocation, hasThreshold) {
-  // If threshold is present, use the "front" rate (500)
-  // If threshold is absent,  use the "back"  rate (450)
-  // This mirrors the Excel table exactly.
-  const rateKey = hasThreshold ? "front" : "back";
+function getJambRate(jambLocation, jambRFT) {
+  const value = Math.floor(parseFloat(jambRFT));
 
-  try {
-    const rate = COSTING.jambs?.[rateKey]?.["j100"];
-    if (rate !== undefined && rate !== null) return rate;
-  } catch (e) {}
+  if (!Number.isFinite(value) || value < 0) return 0;
 
-  // Hard fallback — always correct even if COSTING is missing
-  return hasThreshold ? 500 : 450;
+  let rateKey;
+
+  if (value <= 75) {
+    rateKey = "j75";
+  } else if (value <= 100) {
+    rateKey = "j100";
+  } else if (value <= 125) {
+    rateKey = "j125";
+  } else if (value <= 150) {
+    rateKey = "j150";
+  } else if (value <= 175) {
+    rateKey = "j175";
+  } else {
+    rateKey = "j200";
+  }
+
+  const side = String(jambLocation || "front").toLowerCase();
+
+  return COSTING.jambs?.[side]?.[rateKey] ?? 0;
 }
 

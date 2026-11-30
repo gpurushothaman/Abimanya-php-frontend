@@ -12,9 +12,11 @@ if (submitBtn) {
     if (specPanelEl && typeof bootstrap !== "undefined") {
       const bsOffcanvas = bootstrap.Offcanvas.getInstance(specPanelEl);
       if (bsOffcanvas) {
-        bsOffcanvas.hide();
+        bsOffcanvas.hide();        
       }
     }
+
+    document.getElementById("quotation-overlay").style.display = "flex";
 
     generateQuotation();
   });
