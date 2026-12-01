@@ -9,6 +9,8 @@ document.getElementById("quotation-close-btn").onclick = function () {
     ".logo-top-right, .logo-bottom-right, .floating-ui, .up-arrow"
   );
   overlays.forEach((el) => (el.style.display = "block"));
+  document.getElementById("formWarningAlert").classList.add("d-none");
+  document.getElementById("formSuccessAlert").classList.add("d-none");
 };
 
 // Download options for user ---->

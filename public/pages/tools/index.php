@@ -30,7 +30,7 @@
         left: 0;
         width: 100vw;
         height: 100vh;
-        z-index: 9999;
+        z-index: 999999999;
         background: rgba(0, 0, 0, 0.5);
         display: flex;
         justify-content: center;
@@ -557,6 +557,12 @@
     </div>
 
     <div class="quotation-body">
+      <div id="formWarningAlert" class="alert alert-warning d-none" role="alert">
+          Something went wrong!.
+      </div>
+      <div id="formSuccessAlert" class="alert alert-success d-none" role="alert">
+          Order placed successfully!.
+      </div>
       <div class="meta-grid">
         <div class="meta-col">
           <div>
