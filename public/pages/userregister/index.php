@@ -73,6 +73,18 @@
                         </div>
                     </div>
 
+                    <!-- project Name -->
+                    <div class="col-md-6 mb-3">
+                        <label for="projectname" class="form-label">
+                            Project Name <span class="required-star">*</span>
+                        </label>
+
+                        <input type="text" class="form-control" id="projectname" name="projectname" placeholder="Enter project name" required>
+
+                        <div class="field-error" id="projectnameError"></div>
+                    </div>
+
+
                     <!-- Phone -->
                     <div class="col-md-6 mb-3">
                         <label for="phone" class="form-label">
@@ -105,13 +117,51 @@
                 <div class="row">
 
                     <!-- State -->
-                    <div class="col-md-6 mb-3">
+                    <!-- <div class="col-md-6 mb-3">
                         <label for="state" class="form-label">
                             State / Province
                             <span class="required-star">*</span>
                         </label>
 
                         <input type="text" class="form-control" id="state" name="state" placeholder="Enter state or province" minlength="2" maxlength="100" autocomplete="address-level1" required>
+
+                        <div class="field-error" id="stateError"></div>
+                    </div> -->
+
+                    <!-- City -->
+                    <!-- <div class="col-md-6 mb-3">
+                        <label for="city" class="form-label">
+                            City <span class="required-star">*</span>
+                        </label>
+
+                        <input type="text" class="form-control" id="city" name="city" placeholder="Enter city" minlength="2" maxlength="100" autocomplete="address-level2" required>
+
+                        <div class="field-error" id="cityError"></div>
+                    </div> -->
+
+
+                    <!-- Country -->
+                    <div class="col-md-6 mb-3">
+                        <label for="country" class="form-label">
+                            Country <span class="required-star">*</span>
+                        </label>
+
+                        <select class="form-select" id="country" name="country" required>
+                            <option value="">Select Country</option>
+                        </select>
+
+                        <div class="field-error" id="countryError"></div>
+                    </div>
+
+                    <!-- State -->
+                    <div class="col-md-6 mb-3">
+                        <label for="state" class="form-label">
+                            State / Province <span class="required-star">*</span>
+                        </label>
+
+                        <select class="form-select" id="state" name="state" required disabled>
+                            <option value="">Select State</option>
+                        </select>
 
                         <div class="field-error" id="stateError"></div>
                     </div>
@@ -122,10 +172,26 @@
                             City <span class="required-star">*</span>
                         </label>
 
-                        <input type="text" class="form-control" id="city" name="city" placeholder="Enter city" minlength="2" maxlength="100" autocomplete="address-level2" required>
+                        <select class="form-select" id="city" name="city" required disabled>
+                            <option value="">Select City</option>
+                        </select>
 
                         <div class="field-error" id="cityError"></div>
                     </div>
+
+
+                    <!-- PIN Code -->
+                    <div class="col-md-6 mb-3">
+                        <label for="pincode" class="form-label">
+                            PIN Code / Postal Code
+                            <span class="required-star">*</span>
+                        </label>
+
+                        <input type="text" class="form-control" id="pincode" name="pincode" placeholder="Enter PIN code" maxlength="10" autocomplete="postal-code" required>
+
+                        <div class="field-error" id="pincodeError"></div>
+                    </div>
+
 
                     <!-- Address -->
                     <div class="col-12 mb-3">
@@ -193,8 +259,8 @@
                         </span>
                     </a>
 
-                 
-                <button type="submit" class="btn btn-primary login-link">Sign In</button>
+
+                    <button type="submit" class="btn btn-primary login-link">Sign In</button>
                 </div>
 
             </form>

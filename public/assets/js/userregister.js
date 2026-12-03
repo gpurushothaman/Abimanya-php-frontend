@@ -14,9 +14,12 @@ document.addEventListener("DOMContentLoaded", function () {
     name: document.getElementById("name"),
     email: document.getElementById("email"),
     username: document.getElementById("username"),
+    projectname: document.getElementById("projectname"),
     phone: document.getElementById("phone"),
+    country: document.getElementById("country"),
     state: document.getElementById("state"),
     city: document.getElementById("city"),
+    pincode: document.getElementById("pincode"),
     address: document.getElementById("address"),
     password: document.getElementById("password"),
     confirm_password: document.getElementById("confirm_password"),
@@ -26,9 +29,12 @@ document.addEventListener("DOMContentLoaded", function () {
     name: document.getElementById("nameError"),
     email: document.getElementById("emailError"),
     username: document.getElementById("usernameError"),
+    projectname: document.getElementById("projectnameError"),
     phone: document.getElementById("phoneError"),
+    country: document.getElementById("countryError"),
     state: document.getElementById("stateError"),
     city: document.getElementById("cityError"),
+    pincode: document.getElementById("pincodeError"),
     address: document.getElementById("addressError"),
     password: document.getElementById("passwordError"),
     confirm_password: document.getElementById("confirm_passwordError"),
@@ -44,6 +50,178 @@ document.addEventListener("DOMContentLoaded", function () {
         "https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js"
       ),
   });
+
+  const API_URL = "https://countriesnow.space/api/v0.1/countries";
+
+  const countryDropdown = document.getElementById("country");
+  const stateDropdown = document.getElementById("state");
+  const cityDropdown = document.getElementById("city");
+  const pincodeInput = document.getElementById("pincode");
+
+  countryDropdown.addEventListener("change", function () {
+    const country = this.value;
+
+    pincodeInput.value = "";
+    pincodeInput.placeholder =
+      country === "India" ? "Enter 6-digit PIN code" : "Enter postal code";
+
+    pincodeInput.maxLength = country === "India" ? 6 : 10;
+  });
+
+  pincodeInput.addEventListener("input", function () {
+    const country = countryDropdown.value;
+
+    if (country === "India") {
+      this.value = this.value.replace(/\D/g, "").slice(0, 6);
+    }
+  });
+
+  function validatePincode() {
+    const country = countryDropdown.value;
+    const pincode = pincodeInput.value.trim();
+
+    if (country === "India") {
+      return /^[1-9][0-9]{5}$/.test(pincode);
+    }
+
+    return pincode.length >= 2 && pincode.length <= 10;
+  }
+
+  // Reset dropdown
+  function resetDropdown(dropdown, placeholder) {
+    dropdown.innerHTML = `<option value="">${placeholder}</option>`;
+    dropdown.disabled = true;
+  }
+
+  // Load Countries
+  async function loadCountries() {
+    try {
+      const response = await fetch(`${API_URL}/iso`);
+
+      const result = await response.json();
+
+      if (result.error) {
+        throw new Error(result.msg);
+      }
+
+      countryDropdown.innerHTML = '<option value="">Select Country</option>';
+
+      result.data.forEach((country) => {
+        const option = document.createElement("option");
+
+        option.value = country.name;
+        option.textContent = country.name;
+
+        countryDropdown.appendChild(option);
+      });
+
+      countryDropdown.disabled = false;
+    } catch (error) {
+      console.error("Country loading error:", error);
+    }
+  }
+
+  // Load States
+  async function loadStates(countryName) {
+    resetDropdown(stateDropdown, "Loading states...");
+    resetDropdown(cityDropdown, "Select City");
+
+    try {
+      const response = await fetch(`${API_URL}/states`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          country: countryName,
+        }),
+      });
+
+      const result = await response.json();
+
+      // if (result.error) {
+      //     throw new Error(result.msg);
+      // }
+
+      stateDropdown.innerHTML = '<option value="">Select State</option>';
+
+      result.data.states.forEach((state) => {
+        const option = document.createElement("option");
+
+        option.value = state.name;
+        option.textContent = state.name;
+
+        stateDropdown.appendChild(option);
+      });
+
+      stateDropdown.disabled = false;
+    } catch (error) {
+      console.error("State loading error:", error);
+      resetDropdown(stateDropdown, "Unable to load states");
+    }
+  }
+
+  // Load Cities
+  async function loadCities(countryName, stateName) {
+    resetDropdown(cityDropdown, "Loading cities...");
+
+    try {
+      const response = await fetch(`${API_URL}/state/cities`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          country: countryName,
+          state: stateName,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.error) {
+        throw new Error(result.msg);
+      }
+
+      cityDropdown.innerHTML = '<option value="">Select City</option>';
+
+      result.data.forEach((city) => {
+        const option = document.createElement("option");
+
+        option.value = city;
+        option.textContent = city;
+
+        cityDropdown.appendChild(option);
+      });
+
+      cityDropdown.disabled = false;
+    } catch (error) {
+      console.error("City loading error:", error);
+      resetDropdown(cityDropdown, "Unable to load cities");
+    }
+  }
+
+  // Country change
+  countryDropdown.addEventListener("change", function () {
+    resetDropdown(stateDropdown, "Select State");
+    resetDropdown(cityDropdown, "Select City");
+
+    if (this.value) {
+      loadStates(this.value);
+    }
+  });
+
+  // State change
+  stateDropdown.addEventListener("change", function () {
+    resetDropdown(cityDropdown, "Select City");
+
+    if (this.value) {
+      loadCities(countryDropdown.value, this.value);
+    }
+  });
+
+  // Initial load
+  loadCountries();
 
   function showError(key, message) {
     fields[key].classList.add("is-invalid");
@@ -84,6 +262,21 @@ document.addEventListener("DOMContentLoaded", function () {
             key,
             "Enter a valid name using letters, spaces, hyphens or apostrophes."
           );
+          return false;
+        }
+        break;
+
+      case "projectname":
+        if (!value.trim()) {
+          showError(key, "Project name is required.");
+          return false;
+        }
+        if (
+          value.trim().length < 10 ||
+          value.trim().length > 100 ||
+          !/^[\p{L}\p{N}][\p{L}\p{M}\p{N} ._'-]*$/u.test(value.trim())
+        ) {
+          showError(key, "Enter a valid project name (10–100 characters).");
           return false;
         }
         break;
@@ -130,6 +323,13 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         break;
 
+      case "country":
+        if (value.length < 2 || value.length > 100) {
+          showError(key, "Choose a country (2–100 characters).");
+          return false;
+        }
+        break;
+
       case "state":
         if (value.length < 2 || value.length > 100) {
           showError(key, "Enter a state or province (2–100 characters).");
@@ -140,6 +340,13 @@ document.addEventListener("DOMContentLoaded", function () {
       case "city":
         if (value.length < 2 || value.length > 100) {
           showError(key, "Enter a city (2–100 characters).");
+          return false;
+        }
+        break;
+
+      case "pincode":
+        if (!validatePincode()) {
+          showError(key, "Please enter valid pincode.");       
           return false;
         }
         break;
@@ -266,12 +473,14 @@ document.addEventListener("DOMContentLoaded", function () {
       const formData = {
         name: document.getElementById("name").value,
         email: document.getElementById("email").value,
+        projectname : document.getElementById("projectname").value,
         username: document.getElementById("username").value,
         phone: document.getElementById("phone_e164").value,
         country_iso2: document.getElementById("country_iso2").value,
-        country_name: document.getElementById("country_name").value,
+        country_name: document.getElementById("country").value,
         state: document.getElementById("state").value,
         city: document.getElementById("city").value,
+        pincode: document.getElementById("pincode").value,
         address: document.getElementById("address").value,
         password: document.getElementById("password").value,
         confirm_password: document.getElementById("confirm_password").value,

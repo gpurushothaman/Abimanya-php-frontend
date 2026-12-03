@@ -44,6 +44,7 @@ document.getElementById("quotation-download-btn").onclick = function () {
 };
 
 document.getElementById("placeorder_btn").onclick = function () {
+  $loaderDiv.css("display", "flex");
   takeTwoScreenshots();
 };
 
@@ -123,15 +124,21 @@ async function productSaveToCart(croppedFront, croppedBack) {
       ///withCredentials: true
     });
 
-    if (response.data.success) {
+    if (response.data.success) {      
       setTimeout(() => {
+        $loaderDiv.css("display", "none");
+        document.getElementById("formSuccessAlert").classList.remove("d-none");
         window.location.href = cartUrl;
       }, 2000);
+    }else{
+      document.getElementById("formWarningAlert").classList.remove("d-none");
     }
 
     console.log("track upload response:", response.data);
   } catch (error) {
     console.error("Request failed:", error.response?.data || error.message);
+    $loaderDiv.css("display", "none");
+    document.getElementById("formWarningAlert").classList.remove("d-none");
   }
 }
 
