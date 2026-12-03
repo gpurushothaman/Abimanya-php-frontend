@@ -82,7 +82,9 @@ $_SESSION['user'] = [
     'state'=> (string)($verifiedUser['state'] ?? ""),
     'city'=> (string)($verifiedUser['city'] ?? ""),
     'address'=> (string)($verifiedUser['address'] ?? ""),
-    'phone'=> (string)($verifiedUser['phone'] ?? "") 
+    'phone'=> (string)($verifiedUser['phone'] ?? ""),
+    'pincode'=> (string)($verifiedUser['pincode'] ?? ""), 
+    'projectname'=> (string)($verifiedUser['projectname'] ?? "") 
 ];
 $_SESSION['api_token'] = $token;
 

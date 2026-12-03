@@ -11,6 +11,22 @@
   <div class="icon-toggle mt-3 active" id="switchMode">
     <i class="bi bi-sun-fill" id="themeIcon"></i>
   </div>
+<!-- 
+  <a href="<?= url('/cart') ?>"><div class="icon-toggle mt-3 active" id="switchMode">
+    <i class="bi bi-cart3 fs-4" id="themeIcon"></i>
+  </div></a> -->
+
+
+  <a href="<?= url('/cart') ?>" >
+
+                    <div class="icon-toggle mt-3 active" id="switchMode">
+                        <i class="bi bi-cart3 fs-4"></i>
+
+                        <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            <?php echo $_SESSION['user']['cartCount'];?>
+                        </span>
+                    </div>
+                    </a>
 
   <!-- DOOR -->
   <div class="icon-toggle mt-2 active" id="doorOnly" checked>
@@ -543,7 +559,7 @@
           ⬇ Download
         </button>
         <button id="placeorder_btn" class="placeorder-btn no-print">
-          Place Order
+          Place to cart
         </button>
         <button
   id="quotation-close-btn"
@@ -558,10 +574,10 @@
 
     <div class="quotation-body">
       <div id="formWarningAlert" class="alert alert-warning d-none" role="alert">
-          Something went wrong!.
+      oh sorry! your information are not sufficient to generate quote. please complete the door configuration to generate an estimate.
       </div>
       <div id="formSuccessAlert" class="alert alert-success d-none" role="alert">
-          Order placed successfully!.
+          Product placed to cart successfully!.
       </div>
       <div class="meta-grid">
         <div class="meta-col">
@@ -573,20 +589,24 @@
             <span class="meta-label"><i class="bi bi-clock"></i> Quote Validity:</span>
             <span class="meta-value editable" contenteditable="true" id="q-validity">30 Days</span>
           </div>
-          <div>
+
+         
+          <!-- <div>
             <span class="meta-label"><i class="bi bi-person"></i> Sales Exec:</span>
             <span class="meta-value editable" contenteditable="true" id="q-exec">Arun Kumar</span>
-          </div>
+          </div> -->
         </div>
         <div class="meta-col">
-          <div>
+        <div>
             <span class="meta-label"><i class="bi bi-person-fill"></i> Customer Name:</span>
             <span class="meta-value editable" contenteditable="true" id="q-cust-name"><?php echo $_SESSION['user']['name'] ?? ""; ?></span>
           </div>
+
           <div>
             <span class="meta-label"><i class="bi bi-building"></i> Project Name:</span>
-            <span class="meta-value editable" contenteditable="true" id="q-project">Lake View Apartments</span>
+            <span class="meta-value editable" contenteditable="true" id="q-project"><?php echo $_SESSION['user']['projectname'] ?? ""; ?></span>
           </div>
+          
           <div>
             <span class="meta-label"><i class="bi bi-telephone"></i> Contact Number:</span>
             <span class="meta-value editable" contenteditable="true" id="q-contact"><?php echo $_SESSION['user']['phone'] ?? ""; ?></span>
@@ -600,7 +620,19 @@
           <br />
           <div>
             <span class="meta-label"><i class="bi bi-truck"></i> Shipping Address:</span>
-            <span class="meta-value editable" contenteditable="true" id="q-shipping"><?php echo $_SESSION['user']['address'] ?? ""; ?></span>
+            <span class="meta-value editable" contenteditable="true" id="q-shipping">   <?php
+            echo htmlspecialchars(
+                implode(", ", array_filter([
+                    $_SESSION['user']['address'] ?? "",
+                    $_SESSION['user']['city'] ?? "",
+                    $_SESSION['user']['state'] ?? "",
+                    $_SESSION['user']['country'] ?? "",
+                    $_SESSION['user']['pincode'] ?? ""
+                ])),
+                ENT_QUOTES,
+                'UTF-8'
+            );
+        ?></span>
           </div>
         </div>
       </div>
