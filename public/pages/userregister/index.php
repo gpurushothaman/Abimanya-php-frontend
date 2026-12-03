@@ -179,6 +179,7 @@
                         <div class="field-error" id="cityError"></div>
                     </div>
 
+                  
 
                     <!-- PIN Code -->
                     <div class="col-md-6 mb-3">
@@ -280,6 +281,326 @@
                             'loginUrl' => htmlspecialchars(url('login')),
                         ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 </script>
+
+
+
+
+<!-- /========================================= -->
+   <!-- LOCATION CUSTOM DROPDOWNS -THIYAGUUU
+   Country, State, City, District -->
+   <!-- =========================================  -->
+
+<script>
+(function () {
+    'use strict';
+
+    const dropdownIds = [
+        'country',
+        'state',
+        'city'
+    
+    ];
+
+    const dropdownInstances = new Map();
+
+    let activeDropdown = null;
+
+    function closeDropdown() {
+        if (!activeDropdown) return;
+
+        activeDropdown.menu.remove();
+        activeDropdown.wrapper.classList.remove('open');
+        activeDropdown.trigger.setAttribute('aria-expanded', 'false');
+
+        activeDropdown = null;
+    }
+
+    function positionMenu(item) {
+        const rect = item.trigger.getBoundingClientRect();
+
+        const spaceBelow = window.innerHeight - rect.bottom - 8;
+        const spaceAbove = rect.top - 8;
+
+        const openAbove = spaceBelow < 180 && spaceAbove > spaceBelow;
+
+        const maxHeight = Math.max(
+            100,
+            Math.min(240, openAbove ? spaceAbove : spaceBelow)
+        );
+
+        item.menu.style.width = rect.width + 'px';
+        item.menu.style.left = rect.left + 'px';
+        item.menu.style.maxHeight = maxHeight + 'px';
+
+        item.menu.style.top = openAbove
+            ? Math.max(5, rect.top - maxHeight - 4) + 'px'
+            : rect.bottom + 4 + 'px';
+    }
+
+    function refreshDropdown(item) {
+        const select = item.select;
+
+        const selectedOption = select.options[select.selectedIndex];
+
+        item.label.textContent = selectedOption
+            ? selectedOption.textContent.trim()
+            : 'Select an option';
+
+        item.trigger.disabled = select.disabled;
+
+        item.menu.innerHTML = '';
+
+        Array.from(select.options).forEach(function (option, index) {
+
+            const button = document.createElement('button');
+
+            button.type = 'button';
+            button.className = 'location-custom-option';
+
+            button.textContent = option.textContent.trim();
+
+            button.setAttribute('role', 'option');
+
+            button.setAttribute(
+                'aria-selected',
+                String(index === select.selectedIndex)
+            );
+
+            if (index === select.selectedIndex) {
+                button.classList.add('selected');
+            }
+
+            button.disabled = option.disabled;
+
+            button.addEventListener('click', function () {
+
+                if (option.disabled) return;
+
+                select.selectedIndex = index;
+
+                select.dispatchEvent(
+                    new Event('input', { bubbles: true })
+                );
+
+                select.dispatchEvent(
+                    new Event('change', { bubbles: true })
+                );
+
+                refreshDropdown(item);
+                closeDropdown();
+
+                item.trigger.focus();
+            });
+
+            item.menu.appendChild(button);
+        });
+    }
+
+    function openDropdown(item) {
+
+        if (item.select.disabled) return;
+
+        if (activeDropdown === item) {
+            closeDropdown();
+            return;
+        }
+
+        closeDropdown();
+
+        activeDropdown = item;
+
+        document.body.appendChild(item.menu);
+
+        item.wrapper.classList.add('open');
+        item.trigger.setAttribute('aria-expanded', 'true');
+
+        positionMenu(item);
+
+        const selected = item.menu.querySelector('.selected');
+
+        if (selected) {
+            selected.scrollIntoView({ block: 'nearest' });
+        }
+    }
+
+    function createDropdown(select) {
+
+        if (dropdownInstances.has(select)) return;
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'location-custom-wrapper';
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'location-custom-trigger';
+
+        trigger.setAttribute('aria-haspopup', 'listbox');
+        trigger.setAttribute('aria-expanded', 'false');
+
+        const label = document.createElement('span');
+
+        const arrow = document.createElement('span');
+        arrow.className = 'location-custom-arrow';
+
+        trigger.append(label, arrow);
+
+        const menu = document.createElement('div');
+        menu.className = 'location-custom-menu';
+        menu.setAttribute('role', 'listbox');
+
+        const item = {
+            select,
+            wrapper,
+            trigger,
+            label,
+            menu
+        };
+
+        dropdownInstances.set(select, item);
+
+        select.classList.add('location-native-select');
+
+        select.insertAdjacentElement('afterend', wrapper);
+
+        wrapper.appendChild(trigger);
+
+        trigger.addEventListener('click', function () {
+            openDropdown(item);
+        });
+
+        select.addEventListener('change', function () {
+            refreshDropdown(item);
+        });
+
+        const observer = new MutationObserver(function () {
+            refreshDropdown(item);
+        });
+
+        observer.observe(select, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+            attributes: true
+        });
+
+        refreshDropdown(item);
+    }
+
+    function initializeDropdowns() {
+
+        dropdownIds.forEach(function (id) {
+
+            const select = document.getElementById(id);
+
+            if (select) {
+                createDropdown(select);
+            }
+        });
+    }
+
+    /* Close when clicking outside */
+    document.addEventListener('click', function (event) {
+
+        if (!activeDropdown) return;
+
+        if (
+            activeDropdown.wrapper.contains(event.target) ||
+            activeDropdown.menu.contains(event.target)
+        ) {
+            return;
+        }
+
+        closeDropdown();
+    });
+
+    /* Escape key */
+    document.addEventListener('keydown', function (event) {
+
+        if (event.key === 'Escape') {
+            closeDropdown();
+        }
+    });
+
+    /* Reposition on resize and scroll */
+    window.addEventListener('resize', function () {
+        if (activeDropdown) positionMenu(activeDropdown);
+    });
+
+    window.addEventListener('scroll', function () {
+        if (activeDropdown) positionMenu(activeDropdown);
+    }, true);
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initializeDropdowns);
+    } else {
+        initializeDropdowns();
+    }
+
+    /* Support dynamically added select elements */
+    const pageObserver = new MutationObserver(function (mutations) {
+
+        mutations.forEach(function (mutation) {
+
+            mutation.addedNodes.forEach(function (node) {
+
+                if (node.nodeType !== 1) return;
+
+                if (node.matches && dropdownIds.includes(node.id)) {
+                    createDropdown(node);
+                }
+
+                if (node.querySelectorAll) {
+
+                    dropdownIds.forEach(function (id) {
+
+                        const select = node.querySelector('#' + id);
+
+                        if (select) {
+                            createDropdown(select);
+                        }
+                    });
+                }
+            });
+        });
+    });
+
+    pageObserver.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+
+    /* Manual refresh if existing JS changes .value without change event */
+    window.refreshLocationDropdowns = function () {
+
+        dropdownInstances.forEach(function (item) {
+            refreshDropdown(item);
+        });
+    };
+
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <script src="<?= htmlspecialchars(assets('js/userregister.js')) ?>"></script>
 <?php require_once __DIR__ . '/../../../app/includes/footer.php'; ?>

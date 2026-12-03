@@ -390,7 +390,7 @@ body {
   animation: fadeIn 0.4s ease-in-out;
 }
 
-/* THIYAGU UPDATE something in quration table for closing tag */
+/* THIYAGU UPDATE something in qutaation table for closing tag */
 
 .quotation-container {
   position: relative;
@@ -1050,6 +1050,176 @@ body {
 .footer-signatures {
   page-break-inside: avoid;
   break-inside: avoid;
+}
+
+
+
+                                       /* =========================================
+                                        THIYAGUU CUSTOMIZE PAGE - CUSTOM DROPDOWNS
+                                                   UI override only
+                                        ========================================= */
+
+.abimanya-dropdown-wrapper {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Hide original select but keep it active for JS and form submission */
+.abimanya-native-select {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    min-height: 1px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+}
+
+/* Visible dropdown trigger */
+.abimanya-dropdown-trigger {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: inherit;
+
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+/* Trigger focus */
+.abimanya-dropdown-trigger:focus,
+.abimanya-dropdown-trigger:focus-visible {
+    outline: none !important;
+    border-color: #cbd5b0 !important;
+    box-shadow: 0 0 0 0.2rem rgba(98, 169, 0, 0.10) !important;
+}
+
+/* Arrow */
+.abimanya-dropdown-arrow {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+
+    border-right: 2px solid #666666;
+    border-bottom: 2px solid #666666;
+
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+
+    margin-right: 4px;
+    margin-top: -4px;
+}
+
+.abimanya-dropdown-wrapper.open .abimanya-dropdown-arrow {
+    transform: rotate(225deg);
+    margin-top: 4px;
+}
+
+/* Options menu */
+.abimanya-dropdown-menu {
+    position: fixed;
+    z-index: 100000;
+
+    display: block;
+    padding: 0;
+    margin: 0;
+
+    background: #ffffff;
+    border: 1px solid #888888;
+    border-radius: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+    box-shadow: none;
+}
+
+/* Default option */
+.abimanya-dropdown-option {
+    display: block;
+    width: 100%;
+
+    padding: 6px 18px;
+    margin: 0;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    background: #ffffff !important;
+    color: #333333 !important;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Selected option - Green */
+.abimanya-dropdown-option.selected {
+    background-color: #62a900 !important;
+    color: #ffffff !important;
+}
+
+/* Hover on other options - Grey */
+.abimanya-dropdown-option:not(.selected):hover {
+    background-color: #e0e0e0 !important;
+    color: #333333 !important;
+}
+
+/* Disabled options */
+.abimanya-dropdown-option:disabled,
+.abimanya-dropdown-trigger:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Custom Dropdown Scrollbar Color */
+.abimanya-dropdown-menu {
+    scrollbar-color: #bdbdbd #f1f1f1 !important;
+    scrollbar-width: thin;
+}
+
+.abimanya-dropdown-menu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.abimanya-dropdown-menu::-webkit-scrollbar-track {
+    background: #f1f1f1 !important;
+}
+
+.abimanya-dropdown-menu::-webkit-scrollbar-thumb {
+    background: #bdbdbd !important;
+    border-radius: 10px;
+}
+
+.abimanya-dropdown-menu::-webkit-scrollbar-thumb:hover {
+    background: #999999 !important;
+}
+/* Transparent Custom Dropdown Scrollbar */
+.abimanya-dropdown-menu {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+.abimanya-dropdown-menu::-webkit-scrollbar {
+    display: none !important;
 }
 
                                          /*===========================================
@@ -2659,14 +2829,6 @@ textarea.form-control {
   }
 }
 
-
-
-
-/* =========================================
-   ABIMANYA REGISTER - RESPONSIVE DESIGN
-   ========================================= */
-
-
 /* =========================================
    1. SMALL MOBILE (320px - 360px)
    ========================================= */
@@ -3258,11 +3420,151 @@ textarea.form-control {
 }
 
 
+/* =========================================
+   LOCATION CUSTOM DROPDOWNS -THIYAGUUU
+   Country, State, City, District
+   ========================================= */
 
+.location-custom-wrapper {
+    position: relative;
+    width: 100%;
+}
 
+.location-native-select {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+}
 
+/* Dropdown trigger */
+.location-custom-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
+    width: 100%;
+    height: 46px;
+    min-height: 46px;
 
+    padding: 8px 12px;
+    margin: 0;
+
+    border: 1px solid #cbd5b0 !important;
+    border-radius: 9px !important;
+
+    background-color: #ffffff !important;
+    color: #495057;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+    box-shadow: none;
+}
+
+.location-custom-trigger:focus {
+    outline: none;
+    border-color: #cbd5b0 !important;
+    box-shadow: 0 0 0 0.2rem rgba(98, 169, 0, 0.10);
+}
+
+/* Arrow */
+.location-custom-arrow {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+
+    border-right: 2px solid #666;
+    border-bottom: 2px solid #666;
+
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+
+    margin-right: 4px;
+    margin-top: -4px;
+}
+
+.location-custom-wrapper.open .location-custom-arrow {
+    transform: rotate(225deg);
+    margin-top: 4px;
+}
+
+/* Dropdown menu */
+.location-custom-menu {
+    position: fixed;
+    z-index: 100000;
+
+    background: #ffffff;
+    border: 1px solid #888888;
+    border-radius: 0;
+
+    padding: 0;
+    margin: 0;
+
+    overflow-y: auto;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+/* Default option */
+.location-custom-option {
+    display: block;
+    width: 100%;
+
+    padding: 6px 18px;
+    margin: 0;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    background: #ffffff !important;
+    color: #333333 !important;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Selected option - Green */
+.location-custom-option.selected {
+    background-color: #62a900 !important;
+    color: #ffffff !important;
+}
+
+/* Other option hover - Grey */
+.location-custom-option:not(.selected):hover {
+    background-color: #e0e0e0 !important;
+    color: #333333 !important;
+}
+
+/* Disabled */
+.location-custom-option:disabled,
+.location-custom-trigger:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+/* Address Information - Transparent Scrollbar */
+body:has(.register-page),
+body:has(.register-page) * {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+body:has(.register-page)::-webkit-scrollbar,
+body:has(.register-page) *::-webkit-scrollbar {
+    display: none !important;
+}
                                   /* ==================================================
                                       THIYAGU ---> ABIMANYA DOORS - USER PROFILE CARD
                                      ================================================ */
