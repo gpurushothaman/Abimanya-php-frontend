@@ -36,6 +36,23 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
 
 <main class="enquiry-page">
 
+<div id="loader" style="
+        display: none !important;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 999999999;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+      ">
+  <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem"></div>
+</div>
+
     <section class="enquiry-container">
 
         <a href="<?= url('/dhome') ?>">
@@ -51,7 +68,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
             <div class="enquiry-search">
                 <input type="search" id="enquirySearch" placeholder="-search-" aria-label="Search enquiries">
             </div>
-    
+
         </div>
 
         <!-- Enquiry Table -->
@@ -106,14 +123,15 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
                                     <!-- Date -->
                                     <td>
                                         <span class="enquiry-label">
-                                        <?= !empty($item['orderDate'])
-    ? date('jS M Y h:i A', strtotime($item['orderDate']))
-    : '-' ?>
+                                            <?= !empty($item['orderDate'])
+                                                ? date('jS M Y h:i A', strtotime($item['orderDate']))
+                                                : '-' ?>
                                         </span>
                                     </td>
 
                                     <!-- Enquiry Number -->
                                     <td>
+                                        <input type="hidden" class="cart-item-id" value="<?= htmlspecialchars((string)$item['_id'], ENT_QUOTES, 'UTF-8') ?>">
                                         <?= htmlspecialchars($item['customerCode'] ?? '', ENT_QUOTES, 'UTF-8') ?>
                                     </td>
 
@@ -140,9 +158,9 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
                                     <!-- Quantity -->
                                     <td>
 
-                                    <?= htmlspecialchars($item['quantity'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                                        <?= htmlspecialchars($item['quantity'] ?? '', ENT_QUOTES, 'UTF-8') ?>
 
-                                      
+
                                     </td>
 
                                     <!-- Price -->
@@ -164,8 +182,13 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
                                     </td>
 
                                     <!-- Place Order -->
-                                    <td>
-                                                                     <?= htmlspecialchars($item['orderStatus'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                                    <td>                                   
+                                        <span class="orderStatustxt"><?= htmlspecialchars($item['orderStatus'] ?? '', ENT_QUOTES, 'UTF-8') ?></span>
+                                        <?php if ($item['orderStatus'] !== "cancelled") : ?>
+                                            <button type="button" class="order-cancel-button">
+                                                Cancel
+                                            </button>
+                                        <?php endif; ?>
                                     </td>
                                 </tr>
 
@@ -173,7 +196,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
 
                         <?php endforeach; ?>
 
-                                <?php else : ?>
+                    <?php else : ?>
 
                         <tr id="enquiryEmptyRow">
                             <td colspan="8" class="enquiry-empty">
@@ -247,7 +270,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
     DELETE - POPUP
 =================================== -->
 
-<div class="enquiry-modal" id="deleteModal" hidden>
+<div class="enquiry-modal" id="orderCancelModal" hidden>
 
     <div class="enquiry-modal-overlay"></div>
 
@@ -263,7 +286,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
                     <h3 id="enquiryModalTitle">Delete</h3>
 
                     <p id="enquiryModalSubtitle">
-                        Are you sure want to delete this item ?
+                        Are you sure want to cancel this order ?
                     </p>
 
                 </div>
@@ -292,9 +315,9 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
 
             </button>
 
-            <button type="button" class="enquiry-edit-button" id="cartDeleteButton">
+            <button type="button" class="enquiry-edit-button" id="orderCancelButton">
 
-                Delete
+                Cancel
 
             </button>
 
@@ -307,6 +330,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
 <script>
+    const $loaderDiv = document.getElementById('loader');
     window.APP_CONFIG = <?= json_encode([
                             'updateCartQuantity' => rtrim(getenv('APP_API_URL'), '/') . '/cart',
                             'api_token' => $_SESSION['api_token'] ?? null,
@@ -471,11 +495,11 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
 
     const enquiryModal = document.getElementById('enquiryDetailsModal');
 
-    const deleteModal = document.getElementById('deleteModal');
+    const orderCancelModal = document.getElementById('orderCancelModal');
 
-    const deleteBtn = document.getElementById('cartDeleteButton');
-    let storeDeleteId = "";
-    let storeDeleteRow = "";
+    const orderCancelBtn = document.getElementById('orderCancelButton');
+    let storeOrderId = "";
+    let storeOrderRow = "";
 
     const modalTitle = document.getElementById('enquiryModalTitle');
 
@@ -495,45 +519,51 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
     }
 
 
-
-    // delete Cart quantity
-    async function deleteCartQuantity(id) {
+    // order - cancel
+    async function orderCancel(id, formData) {
         const {
             updateCartQuantity,
             api_token
         } = window.APP_CONFIG;
 
         try {
-            const response = await axios.delete(`${updateCartQuantity}/${id}`, {
+            const response = await axios.put(`${updateCartQuantity}/${id}`, formData, {
                 headers: {
                     "Content-Type": "application/json",
                     Authorization: `Bearer ${api_token}`,
                 },
             });
 
-            if (response.data.success) {
-                console.log("Quantity deleted successfully");
-                storeDeleteId = "";
-                if (storeDeleteRow) {
-                    storeDeleteRow.remove();
-                    storeDeleteRow = "";
-                    updateEnquiryGrandTotal();
-                    updateCartCount();
-                    deleteModal.hidden = true;
+            if (response.data.success) {               
+               
+                if (!storeOrderRow) return;
 
+                // Find order status in selected row
+                const orderStatusTxt = storeOrderRow.querySelector('.orderStatustxt');
 
+                // Find cancel button in selected row
+                const cancelButton = storeOrderRow.querySelector('.order-cancel-button');
 
-                    const totalRows = document.querySelectorAll('.enquiry-row').length;
-                    if (totalRows == 0) {
-                        window.location.reload();
-                    }
+                // Update status text
+                if (orderStatusTxt) {
+                    orderStatusTxt.textContent = "Cancelled";
                 }
-            }
 
-            console.log("track upload response:", response.data);
+                // Remove cancel button
+                if (cancelButton) {
+                    cancelButton.remove();
+                }
+
+                // Close modal
+                orderCancelModal.hidden = true;               
+
+                // Reset selected row
+                storeOrderRow = null;
+                $loaderDiv.style.display = "none";
+            }            
         } catch (error) {
             console.error("Request failed:", error.response?.data || error.message);
-            deleteModal.hidden = true;
+            $loaderDiv.style.display = "none";
         }
     }
 
@@ -656,7 +686,6 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
 
             }
 
-
             enquiryModal.hidden = false;
 
             document.body.classList.add('enquiry-modal-open');
@@ -668,12 +697,9 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
 
     // Close popup
     function closeEnquiryModal() {
-
         enquiryModal.hidden = true;
-        deleteModal.hidden = true;
-
+        orderCancelModal.hidden = true;
         document.body.classList.remove('enquiry-modal-open');
-
     }
 
 
@@ -736,26 +762,6 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
     });
 
 
-    // Delete cart button
-
-    document.querySelectorAll('.delete-cart-button').forEach(function(button) {
-
-        button.addEventListener('click', function(e) {
-            const row = e.target.closest('.enquiry-row');
-            storeDeleteId = row.querySelector('.cart-item-id').value;
-            storeDeleteRow = row;
-
-            deleteModal.hidden = false;
-        });
-
-    });
-
-    deleteBtn.addEventListener('click', function() {
-        if (storeDeleteId) {
-            deleteCartQuantity(storeDeleteId);
-        }
-    })
-
     // Place order button
 
     document.querySelectorAll('.enquiry-order-button').forEach(function(button) {
@@ -774,4 +780,29 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
         });
 
     });
+
+    // Delete cart button
+
+    document.querySelectorAll('.order-cancel-button').forEach(function(button) {
+
+        button.addEventListener('click', function(e) {
+            const row = e.target.closest('.enquiry-row');
+            storeOrderId = row.querySelector('.cart-item-id').value;
+            storeOrderRow = row;
+
+            orderCancelModal.hidden = false;
+        });
+
+    });
+
+    orderCancelBtn.addEventListener('click', function() {
+        if (storeOrderId) {
+            $loaderDiv.style.display = "flex";
+            const formData = {
+                orderStatus: "cancelled"
+            };
+
+            orderCancel(storeOrderId, formData);
+        }
+    })
 </script>
