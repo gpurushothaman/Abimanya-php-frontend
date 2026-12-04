@@ -1053,6 +1053,631 @@ body {
 }
 
 
+                                            /* =========================================
+                                                     THIYAGUU -- > CUSTOMIZE PAGE
+                                                       RESPONSIVE CSS OVERRIDE
+                                              ========================================= */
+
+
+
+
+                                              
+/* =========================================
+   1. SMALL MOBILE (320px - 360px)
+   ========================================= */
+
+@media (max-width: 360px) {
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden !important;
+    }
+
+    #container {
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        overflow: hidden;
+    }
+
+    /* Company Logo + Right Side Icons */
+
+    .logo-top-right {
+        position: fixed !important;
+        top: 8px !important;
+        right: 7px !important;
+        left: auto !important;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+
+        z-index: 1000;
+    }
+
+    .logo-top-right .logo-img {
+        width: 78px !important;
+        max-width: 78px;
+        height: auto;
+    }
+
+    .icon-toggle {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        font-size: 16px !important;
+    }
+
+    #switchMode,
+    #doorOnly {
+        transform: none !important;
+    }
+
+    /* Bottom Company Logo */
+
+    .logo-bottom-right {
+        position: fixed !important;
+        right: 7px !important;
+        bottom: 8px !important;
+
+        z-index: 1000;
+    }
+
+    .logo-bottom-right .logo-img {
+        width: 75px !important;
+        max-width: 75px;
+        height: auto;
+    }
+
+    /* Customize Floating Icon */
+
+    .floating-ui {
+        display: none !important;
+    }
+
+    /* Bottom Arrow */
+
+    .up-arrow {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+
+        position: fixed !important;
+        left: 50% !important;
+        bottom: 12px !important;
+
+        transform: translateX(-50%) !important;
+
+        width: 46px !important;
+        height: 46px !important;
+
+        border-radius: 50%;
+        z-index: 1030;
+
+        font-size: 21px;
+    }
+
+    /* Customize Bottom Panel */
+
+    .offcanvas.spec-panel {
+        position: fixed !important;
+
+        top: auto !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+
+        width: 100% !important;
+        height: 44vh !important;
+        height: 44dvh !important;
+
+        max-height: 75dvh;
+
+        border-radius: 17px 17px 0 0 !important;
+
+        transform: translateY(100%) !important;
+        transition: transform 0.3s ease !important;
+    }
+
+    .offcanvas.spec-panel.show {
+        transform: translateY(0) !important;
+    }
+
+    .offcanvas-header {
+        padding: 12px 14px !important;
+    }
+
+    .offcanvas-title {
+        font-size: 15px !important;
+    }
+
+    .offcanvas-body {
+        padding: 10px !important;
+        height: calc(100% - 55px);
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .accordion-body {
+        max-height: none !important;
+        overflow: visible;
+        padding: 10px !important;
+    }
+
+    .accordion-button {
+        font-size: 13px !important;
+        padding: 11px 12px !important;
+    }
+
+    .form-select,
+    .form-control {
+        font-size: 13px !important;
+        min-height: 38px;
+    }
+
+    body.panel-open #container {
+        height: 56vh !important;
+        height: 56dvh !important;
+    }
+}
+
+
+/* =========================================
+   2. NORMAL MOBILE (361px - 480px)
+   ========================================= */
+
+@media (min-width: 361px) and (max-width: 480px) {
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden !important;
+    }
+
+    #container {
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        overflow: hidden;
+    }
+
+    /* Company Logo + Right Side Icons */
+
+    .logo-top-right {
+        position: fixed !important;
+        top: 12px !important;
+        right: 10px !important;
+        left: auto !important;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+
+        z-index: 1000;
+    }
+
+    .logo-top-right .logo-img {
+        width: 95px !important;
+        max-width: 95px;
+        height: auto;
+    }
+
+    .icon-toggle {
+        width: 43px !important;
+        height: 43px !important;
+        min-width: 43px;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        font-size: 18px !important;
+    }
+
+    #switchMode,
+    #doorOnly {
+        transform: none !important;
+    }
+
+    /* Bottom Company Logo */
+
+    .logo-bottom-right {
+        position: fixed !important;
+        right: 10px !important;
+        bottom: 10px !important;
+
+        z-index: 1000;
+    }
+
+    .logo-bottom-right .logo-img {
+        width: 90px !important;
+        max-width: 90px;
+        height: auto;
+    }
+
+    /* Customize Floating Icon */
+
+    .floating-ui {
+        display: none !important;
+    }
+
+    /* Bottom Arrow */
+
+    .up-arrow {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+
+        position: fixed !important;
+        left: 50% !important;
+        bottom: 15px !important;
+
+        transform: translateX(-50%) !important;
+
+        width: 50px !important;
+        height: 50px !important;
+
+        border-radius: 50%;
+        z-index: 1030;
+
+        font-size: 23px;
+    }
+
+    /* Customize Bottom Panel */
+
+    .offcanvas.spec-panel {
+        position: fixed !important;
+
+        top: auto !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+
+        width: 100% !important;
+        height: 42vh !important;
+        height: 42dvh !important;
+
+        max-height: 75dvh;
+
+        border-radius: 20px 20px 0 0 !important;
+
+        transform: translateY(100%) !important;
+        transition: transform 0.3s ease !important;
+    }
+
+    .offcanvas.spec-panel.show {
+        transform: translateY(0) !important;
+    }
+
+    .offcanvas-header {
+        padding: 14px 16px !important;
+    }
+
+    .offcanvas-title {
+        font-size: 16px !important;
+    }
+
+    .offcanvas-body {
+        padding: 12px !important;
+        height: calc(100% - 58px);
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .accordion-body {
+        max-height: none !important;
+        overflow: visible;
+        padding: 12px !important;
+    }
+
+    .accordion-button {
+        font-size: 14px !important;
+        padding: 12px 14px !important;
+    }
+
+    .form-select,
+    .form-control {
+        font-size: 14px !important;
+        min-height: 40px;
+    }
+
+    body.panel-open #container {
+        height: 58vh !important;
+        height: 58dvh !important;
+    }
+}
+
+
+/* =========================================
+   3. TABLET (481px - 768px)
+   ========================================= */
+
+@media (min-width: 481px) and (max-width: 768px) {
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden !important;
+    }
+
+    #container {
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+    }
+
+    /* Company Logo + Right Side Icons */
+
+    .logo-top-right {
+        position: fixed !important;
+        top: 15px !important;
+        right: 16px !important;
+        left: auto !important;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+
+        z-index: 1000;
+    }
+
+    .logo-top-right .logo-img {
+        width: 115px !important;
+        max-width: 115px;
+        height: auto;
+    }
+
+    .icon-toggle {
+        width: 48px !important;
+        height: 48px !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        font-size: 20px !important;
+    }
+
+    #switchMode,
+    #doorOnly {
+        transform: none !important;
+    }
+
+    /* Bottom Company Logo */
+
+    .logo-bottom-right {
+        position: fixed !important;
+        right: 16px !important;
+        bottom: 15px !important;
+
+        z-index: 1000;
+    }
+
+    .logo-bottom-right .logo-img {
+        width: 110px !important;
+        max-width: 110px;
+        height: auto;
+    }
+
+    /* Customize Floating Icon */
+
+    .floating-ui {
+        display: none !important;
+    }
+
+    /* Bottom Arrow */
+
+    .up-arrow {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+
+        position: fixed !important;
+        left: 50% !important;
+        bottom: 18px !important;
+
+        transform: translateX(-50%) !important;
+
+        width: 54px !important;
+        height: 54px !important;
+
+        border-radius: 50%;
+        z-index: 1030;
+
+        font-size: 24px;
+    }
+
+    /* Customize Bottom Panel */
+
+    .offcanvas.spec-panel {
+        position: fixed !important;
+
+        top: auto !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+
+        width: 100% !important;
+        height: 45vh !important;
+        height: 45dvh !important;
+
+        max-height: 75dvh;
+
+        border-radius: 22px 22px 0 0 !important;
+
+        transform: translateY(100%) !important;
+        transition: transform 0.3s ease !important;
+    }
+
+    .offcanvas.spec-panel.show {
+        transform: translateY(0) !important;
+    }
+
+    .offcanvas-header {
+        padding: 15px 20px !important;
+    }
+
+    .offcanvas-title {
+        font-size: 18px !important;
+    }
+
+    .offcanvas-body {
+        padding: 15px 20px !important;
+        height: calc(100% - 60px);
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .accordion-body {
+        max-height: none !important;
+        overflow: visible;
+    }
+
+    .accordion-button {
+        font-size: 15px !important;
+        padding: 14px 16px !important;
+    }
+
+    body.panel-open #container {
+        height: 55vh !important;
+        height: 55dvh !important;
+    }
+}
+
+
+/* =========================================
+   4. LAPTOP (769px - 1024px)
+   ========================================= */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden !important;
+    }
+
+    #container {
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+    }
+
+    /* Company Logo + Right Side Icons */
+
+    .logo-top-right {
+        position: fixed !important;
+        top: 18px !important;
+        right: 20px !important;
+        left: auto !important;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+
+        z-index: 1000;
+    }
+
+    .logo-top-right .logo-img {
+        width: 125px !important;
+        max-width: 125px;
+        height: auto;
+    }
+
+    .icon-toggle {
+        width: 48px !important;
+        height: 48px !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        font-size: 20px !important;
+    }
+
+    #switchMode,
+    #doorOnly {
+        transform: none !important;
+    }
+
+    /* Bottom Company Logo */
+
+    .logo-bottom-right {
+        position: fixed !important;
+        right: 20px !important;
+        bottom: 18px !important;
+
+        z-index: 1000;
+    }
+
+    .logo-bottom-right .logo-img {
+        width: 120px !important;
+        max-width: 120px;
+        height: auto;
+    }
+
+    /* Customize Floating Icon */
+
+    .floating-ui {
+        display: flex !important;
+
+        position: fixed !important;
+        top: 20px !important;
+        left: 18px !important;
+
+        z-index: 1000;
+    }
+
+    .spec-icon {
+        width: 44px !important;
+        height: 44px !important;
+        margin: 0 !important;
+    }
+
+    /* Hide Mobile Arrow */
+
+    .up-arrow {
+        display: none !important;
+    }
+
+    /* Customize Side Panel */
+
+    .offcanvas.spec-panel {
+        position: fixed !important;
+
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+
+        width: 380px !important;
+        max-width: 45vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+
+        border-radius: 0 !important;
+    }
+
+    .offcanvas-body {
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .accordion-body {
+        max-height: none !important;
+        overflow: visible;
+    }
+}
+
 
                                        /* =========================================
                                         THIYAGUU CUSTOMIZE PAGE - CUSTOM DROPDOWNS
@@ -3792,8 +4417,8 @@ body:has(.register-page) *::-webkit-scrollbar {
   padding: 8px 15px;
   border: 3px solid #62a900;
   border-radius: 2px;
-  background-color: #62a900;
-  color: #ffffff;
+  background-color: #62a900!important;
+  color: #ffffff!important;
   font-size: 22px;
   font-weight: 900;
   text-align: center;
@@ -3805,7 +4430,7 @@ body:has(.register-page) *::-webkit-scrollbar {
 .enquiry-add-button:hover {
   background-color: #528f00;
   border-color: #528f00;
-  color: #ffffff;
+  color: #ffffff!important;
 }
 
 /* Table Wrapper */
