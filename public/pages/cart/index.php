@@ -23,7 +23,7 @@ $cartData = is_array($cartData) ? $cartData : [];
 
 $totalRecords = count(array_filter(
     $cartData['data'] ?? [],
-    fn ($item) => ($item['cartToOrderStatus'] ?? null) === false
+    fn($item) => ($item['cartToOrderStatus'] ?? null) === false
 ));
 
 $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
@@ -77,7 +77,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
 
                         <?php foreach ($cartData['data'] as $index => $item) : ?>
 
-                            <?php if ($item['cartToOrderStatus'] === false) : ?>
+                            <?php if (($item['cartToOrderStatus'] ?? null) === false) : ?>
 
                                 <?php
                                 $description = json_decode($item['description'] ?? '{}', true);
