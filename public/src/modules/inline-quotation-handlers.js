@@ -93,6 +93,30 @@
     document.getElementById("comm-grand").textContent =
       "₹ " + data.commercial.grandTotal.toLocaleString();
   }
+
+//Edit option code
+if(toolEditId){
+  //Cart edit data
+  if(editCartData?.description){
+    const EDIT_DATA = JSON.parse(editCartData?.description) ?? null;
+    
+    if(EDIT_DATA){
+      //Door-design
+      let doorDesignID = document.getElementById('door-design');
+      doorDesignID.value = EDIT_DATA?.door?.design?.value;  
+      doorDesignID.dispatchEvent(
+          new Event('change', { bubbles: true })
+      );
+
+      //Door-SubDesign
+      let subdesignID = document.getElementById('door-subdesign');
+      subdesignID.value = EDIT_DATA?.door?.subDesign?.value;  
+      subdesignID.dispatchEvent(
+          new Event('change', { bubbles: true })
+      );
+    }
+  }
+}
 });
 
 container = document.getElementById("container");

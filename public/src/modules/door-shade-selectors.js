@@ -77,9 +77,10 @@ $("#door-models").on("change", function () {
   ).text();
 
   //store
-  customized_door_data.door.models = $(
+  customized_door_data.door.models.name = $(
     "#door-models option:selected"
   ).text();
+  customized_door_data.door.models.value = selectedDoorModelType;
 
   //Apply Dynamic door
   let dynamicDoorData =
@@ -217,9 +218,10 @@ $("#door-shades").on("change", function () {
   ).text();
 
   //store
-  customized_door_data.door.shades = $(
+  customized_door_data.door.shades.name = $(
     "#door-shades option:selected"
   ).text();
+  customized_door_data.door.shades.value = selectedDoorShadeType;
 
   let renderModel =
     MODEL_SETTINGS?.doors?.category?.[selectedDoorDesign]?.shades?.[

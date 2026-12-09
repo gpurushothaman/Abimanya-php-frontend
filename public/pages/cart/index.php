@@ -93,6 +93,13 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
                                     ENT_QUOTES,
                                     'UTF-8'
                                 );
+
+                                $id = $item['_id'] ?? false;
+                                var_dump($id);
+                                $encryptedId = encryptData($id);
+                                $editUrl = $encryptedId !== false
+                                    ? url('/tools?edit=' . $encryptedId)
+                                    : '#';
                                 ?>
 
                                 <tr class="enquiry-row">
@@ -125,7 +132,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
                                     <td class="enquiry-description-cell">
 
                                         <span class="enquiry-label enquiry-description">
-                                            <?= htmlspecialchars($door['design'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                                            <?= htmlspecialchars($door['design']['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>
                                         </span>
 
                                         <button type="button" class="enquiry-view-more" data-title="<?= htmlspecialchars($item['title'] ?? 'Door Details', ENT_QUOTES, 'UTF-8') ?>" data-enquiry-no="<?= htmlspecialchars($item['customerCode'] ?? '', ENT_QUOTES, 'UTF-8') ?>" data-door-image="<?= $imageUrl ?? '' ?>" data-details="<?= $popupDetails ?>">
@@ -171,6 +178,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
                                         </i>
 
                                         <i class="bi bi-basket2 delete-cart-button"></i>
+                                        <a href="<?= $editUrl; ?>"><i class="bi bi-pencil"></i></a>
                                     </td>
                                 </tr>
 
@@ -437,8 +445,8 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
                     storeDeleteRow.remove();
                     storeDeleteRow = "";
                     updateEnquiryGrandTotal();
-                    updateCartCount();                    
-                    window.location.href = orderUrl;                    
+                    updateCartCount();
+                    window.location.href = orderUrl;
                 }
             }
 
@@ -557,43 +565,28 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
 
 
     // Display nested JSON details dynamically
-    function flattenDetails(data, prefix = '', result = []) {
+    function flattenDetails(data, result = {}) {
+        Object.entries(data).forEach(([key, value]) => {
 
-        if (data && typeof data === 'object') {
+            if (value && typeof value === 'object' && !Array.isArray(value)) {
 
-            if (Array.isArray(data)) {
-
-                data.forEach((value, index) => {
-                    flattenDetails(value, prefix ? prefix + ' ' + (index + 1) : 'Item ' + (index + 1), result);
-                });
-
-            } else {
-
-                Object.entries(data).forEach(([key, value]) => {
-
-                    const label = prefix ?
-                        prefix + ' ' + formatDetailLabel(key) :
-                        formatDetailLabel(key);
-
-                    flattenDetails(value, label, result);
-
-                });
+                if (value.name !== undefined) {
+                    result[key] = value.name;
+                } else {
+                    flattenDetails(value, result);
+                }
 
             }
-
-        } else if (data !== null && data !== undefined && data !== '') {
-
-            result.push({
-                label: prefix,
-                value: String(data)
-            });
-
-        }
+        });
 
         return result;
-
     }
 
+    function formatDetailLabel(key) {
+        return key
+            .replace(/([A-Z])/g, ' $1')
+            .replace(/^./, str => str.toUpperCase());
+    }
 
     // Open popup
     document.querySelectorAll('.enquiry-view-more').forEach(button => {
@@ -629,7 +622,12 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
             modalDetails.replaceChildren();
 
 
-            const detailItems = flattenDetails(details);
+            const detail = flattenDetails(details);
+
+            const detailItems = Object.entries(detail).map(([key, value]) => ({
+                key: formatDetailLabel(key),
+                name: value
+            }));
 
             if (detailItems.length === 0) {
 
@@ -649,32 +647,22 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
                 detailItems.forEach(item => {
 
                     const row = document.createElement('div');
-
                     row.className = 'enquiry-modal-detail-row';
 
                     const label = document.createElement('span');
-
                     label.className = 'enquiry-modal-detail-label';
-
-                    label.textContent = item.label;
+                    label.textContent = item.key;
 
                     const value = document.createElement('strong');
-
                     value.className = 'enquiry-modal-detail-value';
-
-                    value.textContent = item.value;
+                    value.textContent = item.name;
 
                     row.appendChild(label);
-
                     row.appendChild(value);
 
                     modalDetails.appendChild(row);
-
                 });
-
             }
-
-
             enquiryModal.hidden = false;
 
             document.body.classList.add('enquiry-modal-open');
@@ -691,7 +679,6 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
         deleteModal.hidden = true;
 
         document.body.classList.remove('enquiry-modal-open');
-
     }
 
 
@@ -815,9 +802,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
             if (cartItemIds.length === 0) {
                 alert("No cart items selected");
                 return;
-            }
-
-            console.log(cartItemIds);
+            }    
 
             try {
                 const response = await axios.post(bulkOrder, {

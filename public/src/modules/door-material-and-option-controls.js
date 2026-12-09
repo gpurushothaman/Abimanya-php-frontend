@@ -5,7 +5,8 @@ $("#door-design").on("change", function () {
   ).text();
 
   //store
-  customized_door_data.door.design = $("#door-design option:selected").text();
+  customized_door_data.door.design.name = $("#door-design option:selected").text();
+  customized_door_data.door.design.value = selectedDoorDesign;
 
   const subDesignDropdown = $("#door-subdesign");
   const doorModelsDropdown = $("#door-models");
@@ -81,7 +82,8 @@ $("#door-frames").on("change", function () {
   ).text();
 
   //store
-  customized_door_data.frame.frame = $("#door-frames option:selected").text();
+  customized_door_data.frame.frame.name = $("#door-frames option:selected").text();
+  customized_door_data.frame.frame.value = selectedDoorFrame;
 
   //Reset all type of doors and render current selected door
   selectedFrameSection = "";
@@ -257,9 +259,10 @@ $("#door-orientation").on("change", function () {
   ).text();
 
   //store
-  customized_door_data.door.orientation = $(
+  customized_door_data.door.orientation.name = $(
     "#door-orientation option:selected"
   ).text();
+  customized_door_data.door.orientation.value = orentation;
 });
 
 $("#door-threshold").on("change", function () {
@@ -269,9 +272,10 @@ $("#door-threshold").on("change", function () {
   ).text();
 
   //store
-  customized_door_data.door.threshold = $(
+  customized_door_data.door.threshold.name = $(
     "#door-threshold option:selected"
   ).text();
+  customized_door_data.door.threshold.value =selectedDoorThreshold;
 
   if (selectedDoorThreshold === "yes") {
     if (scene.getObjectByName("3A")) {
@@ -315,7 +319,8 @@ $("#door-frameType").on("change", function () {
   ).text();
 
   //store
-  customized_door_data.frame.type = $("#door-frameType option:selected").text();
+  customized_door_data.frame.type.name = $("#door-frameType option:selected").text();
+  customized_door_data.frame.type.value = selectedDoorFrameType;
 
   const doorFrameTypeOptionsDropdown = $("#door-frameTypeOptions");
   const doorFrameSectionDropdown = $("#door-frameSection");
@@ -544,14 +549,15 @@ $(document).on("change", "#door-frameSection", function () {
     $("#door-frameSection option:selected").data("cost") || "";
 
   //store
-  customized_door_data.frame.section = $(
+  customized_door_data.frame.section.name = $(
     "#door-frameSection option:selected"
   ).text();
+  customized_door_data.frame.section.value = selectedFrameSection;
 
   //Door jamp size auto calculated
   //(wall thickness - frame section + 20)
   let frameSectionExtract =
-    customized_door_data.frame.section?.split("x")?.[0]?.trim() ?? "0";
+    customized_door_data.frame.section.name?.split("x")?.[0]?.trim() ?? "0";
   if (
     parseInt(customized_door_data.wall.thickness) ==
     parseInt(frameSectionExtract)
@@ -811,9 +817,10 @@ $(document).on("change", "#door-thickness", function () {
     ?.replace("DT_", "");
 
   //store
-  customized_door_data.door.thickness = $("#door-thickness option:selected")
+  customized_door_data.door.thickness.name = $("#door-thickness option:selected")
     .text()
     ?.replace("DT_", "");
+  customized_door_data.door.thickness.value = selectedDoorThickness;
 
   STORE_CUSTOMIZED_DATA.door_thickness["cost"] =
     COSTING?.door?.[selectedDoorDesign]?.[selectedDoorSubDesign]?.[
@@ -947,7 +954,10 @@ $(document).on(
     //store
     customized_door_data.architrave[
       id === "door-frontArchitrave" ? "front" : "back"
-    ] = opt;
+    ].name = opt;
+    customized_door_data.architrave[
+      id === "door-frontArchitrave" ? "front" : "back"
+    ].value = opt;
 
     if (selectedDoorFrame === "full") {
       const architraveDict =
@@ -971,9 +981,10 @@ $(document).on(
 
       architraveMesh.morphTargetInfluences[architraveDict["S60"]] =
         opt === "S60" ? 1 : 0;
-
-      architrave3bMesh.morphTargetInfluences[architrave3bDict["S60"]] =
-        opt === "S60" ? 1 : 0;
+        if (scene.getObjectByName("3B")) {
+          architrave3bMesh.morphTargetInfluences[architrave3bDict["S60"]] =
+            opt === "S60" ? 1 : 0;
+        }
     } else if (selectedDoorFrame === "half") {
       const architraveDict =
         id === "door-frontArchitrave"
@@ -1001,9 +1012,10 @@ $("#door-frameTypeOptions").on("change", function () {
   ).text();
 
   //store
-  customized_door_data.frame.typeOption = $(
+  customized_door_data.frame.typeOption.name = $(
     "#door-frameTypeOptions option:selected"
   ).text();
+  customized_door_data.frame.typeOption.value = selectedDoorFrameTypeOption;
 
   const doorFrameSectionDropdown = $("#door-frameSection");
   doorFrameSectionDropdown.empty();
@@ -1133,9 +1145,10 @@ $("#door-subdesign").on("change", function () {
   ).text();
 
   //store
-  customized_door_data.door.subDesign = $(
+  customized_door_data.door.subDesign.name = $(
     "#door-subdesign option:selected"
   ).text();
+  customized_door_data.door.subDesign.value = selectedDoorSubDesign;
 
   if (selectedDoorSubDesign === "elite") {
     selectedDoorModelType = "LE_1";

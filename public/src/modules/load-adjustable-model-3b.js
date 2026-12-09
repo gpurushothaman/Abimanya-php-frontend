@@ -106,6 +106,8 @@ function loadAdjustableModel3b(object, objectReload) {
                   mesh_3b_architrave_front.morphTargetInfluences[
                     frontArchitraveDict["height"]
                   ] = wallBlendHeight;
+                  mesh_3b_architrave_front.morphTargetInfluences[frontArchitraveDict[customized_door_data.architrave["front"].value]] =
+                    customized_door_data.architrave["front"].value === "S60" ? 1 : 0;
                   //
                   ADJUSTABLE_MODEL_SETTINGS.model3b.seamlessTextureMesh.push(
                     mesh_3b_architrave_front
@@ -146,6 +148,8 @@ function loadAdjustableModel3b(object, objectReload) {
                   mesh_3b_architrave_back.morphTargetInfluences[
                     backArchitraveDict["height"]
                   ] = wallBlendHeight;
+                  mesh_3b_architrave_back.morphTargetInfluences[backArchitraveDict[customized_door_data.architrave["back"].value]] =
+                    customized_door_data.architrave["back"].value === "S60" ? 1 : 0;
                   //
                   ADJUSTABLE_MODEL_SETTINGS.model3b.seamlessTextureMesh.push(
                     mesh_3b_architrave_back

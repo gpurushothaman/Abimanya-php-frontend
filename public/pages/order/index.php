@@ -36,7 +36,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
 
 <main class="enquiry-page">
 
-<div id="loader" style="
+    <div id="loader" style="
         display: none !important;
         position: absolute;
         top: 0;
@@ -50,8 +50,8 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
         align-items: center;
         flex-direction: column;
       ">
-  <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem"></div>
-</div>
+        <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem"></div>
+    </div>
 
     <section class="enquiry-container">
 
@@ -144,7 +144,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
                                     <td class="enquiry-description-cell">
 
                                         <span class="enquiry-label enquiry-description">
-                                            <?= htmlspecialchars($door['design'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                                            <?= htmlspecialchars($door['design']['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>
                                         </span>
 
                                         <button type="button" class="enquiry-view-more" data-title="<?= htmlspecialchars($item['title'] ?? 'Door Details', ENT_QUOTES, 'UTF-8') ?>" data-enquiry-no="<?= htmlspecialchars($item['customerCode'] ?? '', ENT_QUOTES, 'UTF-8') ?>" data-door-image="<?= $imageUrl ?? '' ?>" data-details="<?= $popupDetails ?>">
@@ -182,7 +182,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
                                     </td>
 
                                     <!-- Place Order -->
-                                    <td>                                   
+                                    <td>
                                         <span class="orderStatustxt"><?= htmlspecialchars($item['orderStatus'] ?? '', ENT_QUOTES, 'UTF-8') ?></span>
                                         <?php if ($item['orderStatus'] !== "cancelled") : ?>
                                             <button type="button" class="order-cancel-button">
@@ -534,8 +534,8 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
                 },
             });
 
-            if (response.data.success) {               
-               
+            if (response.data.success) {
+
                 if (!storeOrderRow) return;
 
                 // Find order status in selected row
@@ -555,12 +555,12 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
                 }
 
                 // Close modal
-                orderCancelModal.hidden = true;               
+                orderCancelModal.hidden = true;
 
                 // Reset selected row
                 storeOrderRow = null;
                 $loaderDiv.style.display = "none";
-            }            
+            }
         } catch (error) {
             console.error("Request failed:", error.response?.data || error.message);
             $loaderDiv.style.display = "none";
@@ -569,41 +569,27 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
 
 
     // Display nested JSON details dynamically
-    function flattenDetails(data, prefix = '', result = []) {
+    function flattenDetails(data, result = {}) {
+        Object.entries(data).forEach(([key, value]) => {
 
-        if (data && typeof data === 'object') {
+            if (value && typeof value === 'object' && !Array.isArray(value)) {
 
-            if (Array.isArray(data)) {
-
-                data.forEach((value, index) => {
-                    flattenDetails(value, prefix ? prefix + ' ' + (index + 1) : 'Item ' + (index + 1), result);
-                });
-
-            } else {
-
-                Object.entries(data).forEach(([key, value]) => {
-
-                    const label = prefix ?
-                        prefix + ' ' + formatDetailLabel(key) :
-                        formatDetailLabel(key);
-
-                    flattenDetails(value, label, result);
-
-                });
+                if (value.name !== undefined) {
+                    result[key] = value.name;
+                } else {
+                    flattenDetails(value, result);
+                }
 
             }
-
-        } else if (data !== null && data !== undefined && data !== '') {
-
-            result.push({
-                label: prefix,
-                value: String(data)
-            });
-
-        }
+        });
 
         return result;
+    }
 
+    function formatDetailLabel(key) {
+        return key
+            .replace(/([A-Z])/g, ' $1')
+            .replace(/^./, str => str.toUpperCase());
     }
 
 
@@ -641,7 +627,11 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
             modalDetails.replaceChildren();
 
 
-            const detailItems = flattenDetails(details);
+            const detail = flattenDetails(details);
+            const detailItems = Object.entries(detail).map(([key, value]) => ({
+                key: formatDetailLabel(key),
+                name: value
+            }));
 
             if (detailItems.length === 0) {
 
@@ -661,27 +651,20 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
                 detailItems.forEach(item => {
 
                     const row = document.createElement('div');
-
                     row.className = 'enquiry-modal-detail-row';
 
                     const label = document.createElement('span');
-
                     label.className = 'enquiry-modal-detail-label';
-
-                    label.textContent = item.label;
+                    label.textContent = item.key;
 
                     const value = document.createElement('strong');
-
                     value.className = 'enquiry-modal-detail-value';
-
-                    value.textContent = item.value;
+                    value.textContent = item.name;
 
                     row.appendChild(label);
-
                     row.appendChild(value);
 
                     modalDetails.appendChild(row);
-
                 });
 
             }

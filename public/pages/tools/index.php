@@ -1,4 +1,29 @@
-<?php require_once __DIR__ . '/../../../app/includes/cssheader.php'; ?>
+<?php require_once __DIR__ . '/../../../app/includes/cssheader.php';
+$editId = null;
+
+if (isset($_GET['edit']) && !empty($_GET['edit'])) {
+  $editId = decryptData($_GET['edit']);
+
+  $url = rtrim(getenv('APP_API_URL'), '/') . '/cart/' . urlencode($editId);
+
+  $ch = curl_init($url);
+
+  curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_HTTPGET => true,
+    CURLOPT_HTTPHEADER => [
+      "Accept: application/json",
+      "Authorization: Bearer " . $_SESSION['api_token']
+    ]
+  ]);
+
+  $response = curl_exec($ch);
+  $specificCartData = json_decode($response, true);
+
+  curl_close($ch);
+  $editCartData = is_array($specificCartData["data"]) ? $specificCartData["data"] : [];
+}
+?>
 <!-- 3D VIEWER -->
 <div id="container"></div>
 
@@ -780,6 +805,8 @@
                         'cartUrl' => htmlspecialchars(url('cart')),
                         'customerCode' => $_SESSION['user']['customerCode'] ?? null,
                         'api_token' => $_SESSION['api_token'] ?? null,
+                        'toolEditId' => $editId ?? null,
+                        'editCartData' => $editCartData ?? null,
                       ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 </script>
 
@@ -788,7 +815,7 @@
 
 <!-- For customdropdown  -->
 
-<script src="<?= assets('js/custom-dropdown.js') ?>"></script>
+
 
 
 

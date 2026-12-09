@@ -107,7 +107,7 @@ async function productSaveToCart(croppedFront, croppedBack) {
   const formData = {
     description: JSON.stringify(customized_door_data),
     customerCode: customerCode,
-    title: customized_door_data?.door?.location,
+    title: customized_door_data?.door?.location.name,
     quantity: "1",
     price: STORE_CUSTOMIZED_DATA.grandTotal ?? "0",
     frontImage: croppedFront,

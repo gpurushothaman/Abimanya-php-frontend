@@ -29,7 +29,8 @@
   //Door location
   $("#door-locations").on("change", function () {
     STORE_CUSTOMIZED_DATA.door_location["location"] = selectedDoorLocation = $(this).val();
-    customized_door_data.door.location = selectedDoorLocation;
+    customized_door_data.door.location.name = selectedDoorLocation;
+    customized_door_data.door.location.value = selectedDoorLocation;
   });
 
   //Theme mode

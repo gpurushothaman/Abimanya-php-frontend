@@ -94,20 +94,20 @@ let selectedJambLocation = "front";
 //Store Customized - Work
 let customized_door_data = {
   door: {
-    location: "",
-    design: "Laminate",
-    subDesign: "Elite",
-    models: "LE 1",
-    shades: "Europian Walnut",
-    thickness: "32",
-    threshold: "No",
-    orientation:"RHS",
+    location: { name:"", value:"" },
+    design: { name:"Laminate", value:"laminate" },
+    subDesign: { name:"Elite", value:"elite" },
+    models: { name:"LE 1", value:"LE_1" },
+    shades: { name:"Europian Walnut", value:"LE_1_european_walnut" },
+    thickness: { name:"32", value:"DT_32" },
+    threshold: { name:"No", value:"no" },
+    orientation:{ name:"RHS", value:"rhs" },
   },
   frame: {
-    frame: "Full",
-    type: "Solid Wood Jamb",
-    typeOption: "African Teak",
-    section:"90 x 60"
+    frame: { name:"Full", value:"full" },
+    type: { name:"Solid Wood Jamb", value:"solidWoodJamb" },
+    typeOption: { name: "African Teak", value:"Africanteak" },
+    section: { name:"90 x 60", value:"SAT_3a_90_60_F" }
   },
   wall:{
     height:"2100",
@@ -115,11 +115,11 @@ let customized_door_data = {
     thickness:"140"
   },
   jamb:{
-    location:"Front",
+    location: { name:"Front", value:"front" },
     size:""
   },
   architrave:{
-    front:"S40",
-    back:"S40"
+    front: { name:"S40", value:"S40" },
+    back: { name:"S40", value:"S40" }
   }
 };

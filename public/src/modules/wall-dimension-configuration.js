@@ -248,9 +248,10 @@ $("#jamb-location").on("change", function () {
 
   
   //store
-  customized_door_data.jamb.location = $(
+  customized_door_data.jamb.location.name = $(
     "#jamb-location option:selected"
   ).text();
+  customized_door_data.jamb.location.value = selectedJambLocation;
 
 
   let modelConfig =
