@@ -32,17 +32,8 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
     <img src="<?= url('assets/logo/company-logo.PNG') ?>" class="logo-img" alt="Top Logo" />
   </a>
 
-  <!-- THEME -->
-  <div class="icon-toggle mt-3 active" id="switchMode">
-    <i class="bi bi-sun-fill" id="themeIcon"></i>
-  </div>
-  <!-- 
-  <a href="<?= url('/cart') ?>"><div class="icon-toggle mt-3 active" id="switchMode">
-    <i class="bi bi-cart3 fs-4" id="themeIcon"></i>
-  </div></a> -->
-
   <a href="<?= url('/cart') ?>">
-    <div class="icon-toggle mt-3 active" id="switchMode">
+    <div class="icon-toggle mt-3 mb-1  active" id="cartToggle">
       <i class="bi bi-cart3 fs-4"></i>
 
       <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
@@ -50,6 +41,11 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
       </span>
     </div>
   </a>
+
+  <!-- THEME -->
+  <div class="icon-toggle mt-3 active" id="switchMode">
+    <i class="bi bi-sun-fill" id="themeIcon"></i>
+  </div>
 
   <!-- DOOR -->
   <div class="icon-toggle mt-2 active" id="doorOnly" checked>
@@ -110,7 +106,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
             </button>
           </h2>
 
-          <div id="collapseOne" class="accordion-collapse collapse show">
+         <div id="collapseOne" class="accordion-collapse collapse show"     data-bs-parent="#accordionList">
             <div class="accordion-body scroll-body">
               <div class="accordion" id="DoorOptions">
                 <!-- Category 1 -->
@@ -121,7 +117,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
                     </button>
                   </h2>
 
-                  <div id="DoorlocationCollapse" class="accordion-collapse collapse">
+                  <div id="DoorlocationCollapse" class="accordion-collapse collapse" data-bs-parent="#DoorOptions">
                     <div class="accordion-body">
                       <div class="mb-3">
                         <select class="form-select custom-input" id="door-locations">
@@ -161,7 +157,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
                     </button>
                   </h2>
 
-                  <div id="DoorDesignCollapse" class="accordion-collapse collapse">
+                  <div id="DoorDesignCollapse" class="accordion-collapse collapse" data-bs-parent="#DoorOptions">
                     <div class="accordion-body scroll-body">
                       <div class="mb-3">
                         <!-- <ul class="tree list-unstyled" id="doorTree"></ul> -->
@@ -207,7 +203,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
                     </button>
                   </h2>
 
-                  <div id="DoorframeCollapse" class="accordion-collapse collapse">
+                  <div id="DoorframeCollapse" class="accordion-collapse collapse" data-bs-parent="#DoorOptions">
                     <div class="accordion-body">
                       <div class="mb-3">
                         <label for="door-frames" class="form-label">
@@ -317,7 +313,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
                     </button>
                   </h2>
 
-                  <div id="DoorThresholdCollapse" class="accordion-collapse collapse">
+                  <div id="DoorThresholdCollapse" class="accordion-collapse collapse" data-bs-parent="#DoorOptions">
                     <div class="accordion-body">
                       <div class="mb-3">
                         <select class="form-select custom-input" id="door-threshold">
@@ -338,7 +334,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
                     </button>
                   </h2>
 
-                  <div id="DoorOrentationCollapse" class="accordion-collapse collapse">
+                  <div id="DoorOrentationCollapse" class="accordion-collapse collapse" data-bs-parent="#DoorOptions">
                     <div class="accordion-body">
                       <div class="mb-3">
                         <select class="form-select custom-input" id="door-orientation">
@@ -400,7 +396,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
             </button>
           </h2>
 
-          <div id="collapse3" class="accordion-collapse collapse">
+          <div id="collapse3" class="accordion-collapse collapse"  data-bs-parent="#accordionList">
             <div class="accordion-body scroll-body">
               <div class="accordion-item">
                 <h2 class="accordion-header">
@@ -449,7 +445,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
             </button>
           </h2>
 
-          <div id="collapse4" class="accordion-collapse collapse">
+          <div id="collapse4" class="accordion-collapse collapse"  data-bs-parent="#accordionList">
             <div class="accordion-body scroll-body">
               <!-- Category 3 -->
               <div class="accordion-item">
@@ -528,7 +524,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
             </button>
           </h2>
 
-          <div id="thicknessCollapse" class="accordion-collapse collapse">
+          <div id="thicknessCollapse" class="accordion-collapse collapse"  data-bs-parent="#accordionList">
             <div class="accordion-body scroll-body">
               <!-- Category 2 -->
               <div class="accordion-item">
@@ -815,7 +811,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
 
 <!-- For customdropdown  -->
 
-
+<script src="<?= assets('js/custom-dropdown.js') ?>"></script>
 
 
 
