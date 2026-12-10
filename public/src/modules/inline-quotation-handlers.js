@@ -94,29 +94,482 @@
       "₹ " + data.commercial.grandTotal.toLocaleString();
   }
 
-//Edit option code
-if(toolEditId){
-  //Cart edit data
-  if(editCartData?.description){
-    const EDIT_DATA = JSON.parse(editCartData?.description) ?? null;
-    
-    if(EDIT_DATA){
-      //Door-design
-      let doorDesignID = document.getElementById('door-design');
-      doorDesignID.value = EDIT_DATA?.door?.design?.value;  
-      doorDesignID.dispatchEvent(
-          new Event('change', { bubbles: true })
-      );
 
-      //Door-SubDesign
-      let subdesignID = document.getElementById('door-subdesign');
-      subdesignID.value = EDIT_DATA?.door?.subDesign?.value;  
-      subdesignID.dispatchEvent(
-          new Event('change', { bubbles: true })
-      );
-    }
-  }
+
+
+// //Edit option code
+// if(toolEditId){ 
+//   //Cart edit data
+//   if(editCartData?.description){   
+   
+//     const EDIT_DATA = JSON.parse(editCartData?.description) ?? null;
+    
+//     if(EDIT_DATA){
+//       //Door-location
+//       let doorLocationID = document.getElementById('door-locations');
+//       let doorLocationValue = EDIT_DATA?.door?.location?.value; 
+         
+//       if (doorLocationID && doorLocationValue) { 
+//           let optionExists = Array.from(doorLocationID.options).some(
+//               option => option.value?.trim() === doorLocationValue?.trim()
+//           );    
+      
+//           if (optionExists) {            
+//             doorLocationID.value = doorLocationValue;            
+//           }else{
+//             doorLocationID.selectedIndex = 0;
+//           }  
+//           doorLocationID.dispatchEvent(
+//             new Event('change', { bubbles: true })
+//           );        
+//       }
+
+//       setTimeout(() => {
+//       //Door-design
+//       let doorDesignID = document.getElementById('door-design');
+//       let doorDesignValue = EDIT_DATA?.door?.design?.value;      
+//       if (doorDesignID && doorDesignValue) {      
+//           let optionExists = Array.from(doorDesignID.options).some(
+//               option => option.value === doorDesignValue
+//           );    
+      
+//           if (optionExists) {
+//             doorDesignID.value = doorDesignValue;           
+//           }else{
+//             doorDesignID.selectedIndex = 0;
+//           }  
+//           doorDesignID.dispatchEvent(
+//             new Event('change', { bubbles: true })
+//           );        
+//       }
+//     },2000);
+
+//     setTimeout(() => {
+//       //Door-SubDesign
+//       let subdesignID = document.getElementById('door-subdesign');
+//       let subdesignValue = EDIT_DATA?.door?.subDesign?.value;      
+//       if (subdesignID && subdesignValue) {      
+//           let optionExists = Array.from(subdesignID.options).some(
+//               option => option.value === subdesignValue
+//           );    
+      
+//           if (optionExists) {
+//             subdesignID.value = subdesignValue;           
+//           }else{
+//             subdesignID.selectedIndex = 0;
+//           }     
+//           subdesignID.dispatchEvent(
+//             new Event('change', { bubbles: true })
+//           );      
+//       }
+//     },2000);
+
+//     setTimeout(() => {
+//       //Door-Models
+//       let modelsID = document.getElementById('door-models');
+//       let modelValue = EDIT_DATA?.door?.models?.value;      
+//       if (modelsID && modelValue) {      
+//           let optionExists = Array.from(modelsID.options).some(
+//               option => option.value === modelValue
+//           );    
+      
+//           if (optionExists) {
+//               modelsID.value = modelValue;              
+//           }else{
+//             modelsID.selectedIndex = 0;
+//           }     
+//           modelsID.dispatchEvent(
+//             new Event('change', { bubbles: true })
+//           );    
+//       }
+//     },2000);
+
+
+//     setTimeout(() => {
+
+//       //Door-Shades
+//       let shadesID = document.getElementById('door-shades');
+//       let shadesValue = EDIT_DATA?.door?.shades?.value;      
+//       if (shadesID && shadesValue) {      
+//           let optionExists = Array.from(shadesID.options).some(
+//               option => option.value === shadesValue
+//           );    
+      
+//           if (optionExists) {
+//             shadesID.value = shadesValue;            
+//           }else{
+//             shadesID.selectedIndex = 0;
+//           }   
+//           shadesID.dispatchEvent(
+//             new Event('change', { bubbles: true })
+//           );      
+//       }
+
+//     },2000);
+
+    
+//     setTimeout(() => {
+//       //Door-Thickness
+//       let thicknessID = document.getElementById('door-thickness');
+//       let thicknessValue = EDIT_DATA?.door?.thickness?.value;      
+//       if (thicknessID && thicknessValue) {      
+//           let optionExists = Array.from(thicknessID.options).some(
+//               option => option.value === thicknessValue
+//           );    
+      
+//           if (optionExists) {
+//             thicknessID.value = thicknessValue;            
+//           }else{
+//             thicknessID.selectedIndex = 0;
+//           }   
+//           thicknessID.dispatchEvent(
+//             new Event('change', { bubbles: true })
+//           );      
+//       }
+//     },2000);
+
+
+//     setTimeout(() => {
+//       //Door-Threshold
+//       let thresholdID = document.getElementById('door-threshold');
+//       let thresholdValue = EDIT_DATA?.door?.threshold?.value;      
+//       if (thresholdID && thresholdValue) {      
+//           let optionExists = Array.from(thresholdID.options).some(
+//               option => option.value === thresholdValue
+//           );    
+      
+//           if (optionExists) {
+//             thresholdID.value = thresholdValue;            
+//           }else{
+//             thresholdID.selectedIndex = 0;
+//           }   
+//           thresholdID.dispatchEvent(
+//             new Event('change', { bubbles: true })
+//           );      
+//       }
+//     },2000);
+
+//     setTimeout(() => {
+//       //Door-Orientation
+//       let orientationID = document.getElementById('door-orientation');
+//       let orientationValue = EDIT_DATA?.door?.orientation?.value;      
+//       if (orientationID && orientationValue) {      
+//           let optionExists = Array.from(orientationID.options).some(
+//               option => option.value === orientationValue
+//           );    
+      
+//           if (optionExists) {
+//             orientationID.value = orientationValue;            
+//           }else{
+//             orientationID.selectedIndex = 0;
+//           }   
+//           orientationID.dispatchEvent(
+//             new Event('change', { bubbles: true })
+//           );      
+//       }
+//     },2000);
+
+//     setTimeout(() => {
+//       //Frame
+//       let frameID = document.getElementById('door-frames');
+//       let frameName = EDIT_DATA?.frame?.frame?.name;    
+//       if (frameID && frameName) {         
+//           let optionIndex = Array.from(frameID.options).findIndex(
+//             option => option.text === frameName
+//           );
+
+//           if (optionIndex) {
+//             frameID.selectedIndex = optionIndex;           
+//           }else{
+//             frameID.selectedIndex = 0;
+//           }   
+//           frameID.dispatchEvent(
+//             new Event('change', { bubbles: true })
+//           );      
+//       }
+//     },2000);
+
+//     setTimeout(() => {
+//       //Frame Type
+//       let frameTypeID = document.getElementById('door-frameType');
+//       let frameTypeValue = EDIT_DATA?.frame?.type?.value;      
+//       if (frameTypeID && frameTypeValue) {      
+//           let optionExists = Array.from(frameTypeID.options).some(
+//               option => option.value === frameTypeValue
+//           );    
+      
+//           if (optionExists) {
+//             frameTypeID.value = frameTypeValue;            
+//           }else{
+//             frameTypeID.selectedIndex = 0;
+//           }   
+//           frameTypeID.dispatchEvent(
+//             new Event('change', { bubbles: true })
+//           );      
+//       }
+//     },2000);
+
+//     setTimeout(() => {
+//       //Frame Type Option
+//       let frameTypeOptID = document.getElementById('door-frameTypeOptions');
+//       let frameTypeOptValue = EDIT_DATA?.frame?.typeOption?.value;      
+//       if (frameTypeOptID && frameTypeOptValue) {      
+//           let optionExists = Array.from(frameTypeOptID.options).some(
+//               option => option.value === frameTypeOptValue
+//           );    
+
+//           if (optionExists) {
+//             frameTypeOptID.value = frameTypeOptValue;            
+//           }else{
+//             frameTypeOptID.selectedIndex = 0;
+//           }   
+//           frameTypeOptID.dispatchEvent(
+//             new Event('change', { bubbles: true })
+//           );      
+//       }
+//     },2000);
+
+//     setTimeout(() => {
+//        //Frame Section
+//        let frameSectionID = document.getElementById('door-frameSection');
+//        let frameSectionValue = EDIT_DATA?.frame?.section?.value;      
+//        if (frameSectionID && frameSectionValue) {      
+//            let optionExists = Array.from(frameSectionID.options).some(
+//                option => option.value === frameSectionValue
+//            );    
+ 
+//            if (optionExists) {
+//             frameSectionID.value = frameSectionValue;            
+//            }else{
+//             frameSectionID.selectedIndex = 0;
+//            }   
+//            frameSectionID.dispatchEvent(
+//              new Event('change', { bubbles: true })
+//            );      
+//        }
+//       },2000);
+
+//       setTimeout(() => {
+//         //jamb location
+//         let jambLocationID = document.getElementById('jamb-location');
+//         let jambLocationValue = EDIT_DATA?.jamb?.location?.value;      
+//         if (jambLocationID && jambLocationValue) {      
+//             let optionExists = Array.from(jambLocationID.options).some(
+//                 option => option.value === jambLocationValue
+//             );    
+  
+//             if (optionExists) {
+//               jambLocationID.value = jambLocationValue;            
+//             }else{
+//               jambLocationID.selectedIndex = 0;
+//             }   
+//             jambLocationID.dispatchEvent(
+//               new Event('change', { bubbles: true })
+//             );      
+//         }
+//       },2000);
+
+//       setTimeout(() => {
+//          //Architrave - front
+//          let architraveFrontID = document.getElementById('door-frontArchitrave');
+//          let architraveFrontValue = EDIT_DATA?.architrave?.front?.value;          
+//          if (architraveFrontID && architraveFrontValue) {      
+//              let optionExists = Array.from(architraveFrontID.options).some(
+//                  option => option.value === architraveFrontValue
+//              );             
+   
+//              if (optionExists) {            
+//               architraveFrontID.value = architraveFrontValue;            
+//              }else{
+//               architraveFrontID.selectedIndex = 0;
+//              }   
+//              architraveFrontID.dispatchEvent(
+//                new Event('change', { bubbles: true })
+//              );      
+//          }
+
+//         },2000);
+
+//         setTimeout(() => {
+//          //Architrave - back
+//          let architraveBackID = document.getElementById('door-backArchitrave');
+//          let architraveBackValue = EDIT_DATA?.architrave?.back?.value;      
+//          if (architraveBackID && architraveBackValue) {      
+//              let optionExists = Array.from(architraveBackID.options).some(
+//                  option => option.value === architraveBackValue
+//              );    
+   
+//              if (optionExists) {
+//               architraveBackID.value = architraveBackValue;            
+//              }else{
+//               architraveBackID.selectedIndex = 0;
+//              }   
+//              architraveBackID.dispatchEvent(
+//                new Event('change', { bubbles: true })
+//              );      
+//          }
+//         },2000);
+
+
+
+//     }
+ 
+
+//   }
+// }
+
+
+function waitForLoader($loaderDiv) {
+  return new Promise((resolve) => {
+      const checkLoader = setInterval(() => {
+          if ($loaderDiv.css("display") === "none") {
+              clearInterval(checkLoader);
+              resolve();
+          }
+      }, 1000);
+  });
 }
+
+async function setDropdownValue(id, value, $loaderDiv) {
+ 
+  const dropdown = document.getElementById(id);
+
+  if (!dropdown || !value) return;
+
+  // Wait until options are loaded
+  await waitForLoader($loaderDiv);
+
+  if(id === "door-frames")
+  {
+    let optionIndex = Array.from(dropdown.options).findIndex(
+      option => option.text === value
+    );
+    if (optionIndex) {
+      dropdown.selectedIndex = optionIndex;           
+    }else{
+      dropdown.selectedIndex = 0;
+    } 
+  }else{
+    const optionExists = Array.from(dropdown.options).some(
+        option => option.value === value
+    );
+
+    dropdown.value = optionExists ? value : dropdown.options[1]?.value; 
+  }
+
+  // Trigger change event
+  dropdown.dispatchEvent(
+      new Event("change", { bubbles: true })
+  );
+
+  // Wait for change event AJAX/loading to finish
+  await waitForLoader($loaderDiv);
+}
+
+async function executeEdit() {
+
+  if (!toolEditId || !editCartData?.description) return;
+
+  const EDIT_DATA = JSON.parse(editCartData.description);
+  $("#doorOnly").trigger("click")
+
+  await setDropdownValue(
+      'door-locations',
+      EDIT_DATA?.door?.location?.value,
+      $('#loader')
+  );
+
+  await setDropdownValue(
+      'door-design',
+      EDIT_DATA?.door?.design?.value,
+      $('#loader')
+  );
+
+  await setDropdownValue(
+      'door-subdesign',
+      EDIT_DATA?.door?.subDesign?.value,
+      $('#loader')
+  );
+
+  await setDropdownValue(
+      'door-models',
+      EDIT_DATA?.door?.models?.value,
+      $('#loader')
+  );
+
+  await setDropdownValue(
+      'door-shades',
+      EDIT_DATA?.door?.shades?.value,
+      $('#loader')
+  );
+
+  await setDropdownValue(
+    'door-frames',
+    EDIT_DATA?.frame?.frame?.name,
+    $('#loader')
+  );
+
+  await setDropdownValue(
+    'door-frameType',
+    EDIT_DATA?.frame?.type,
+    $('#loader')
+  );
+
+  await setDropdownValue(
+    'door-frameTypeOptions',
+    EDIT_DATA?.frame?.typeOption,
+    $('#loader')
+  );
+
+  await setDropdownValue(
+    'door-frameSection',
+    EDIT_DATA?.frame?.section,
+    $('#loader')
+  );
+
+  await setDropdownValue(
+      'door-threshold',
+      EDIT_DATA?.door?.threshold?.value,
+      $('#loader')
+  );
+
+  await setDropdownValue(
+      'door-orientation',
+      EDIT_DATA?.door?.orientation?.value,
+      $('#loader')
+  );
+
+  await setDropdownValue(
+    'door-frontArchitrave',
+    EDIT_DATA?.architrave?.front,
+    $('#loader')
+  );
+
+  await setDropdownValue(
+    'door-backArchitrave',
+    EDIT_DATA?.architrave?.back,
+    $('#loader')
+  );
+
+  await setDropdownValue(
+    'jamb-location',
+    EDIT_DATA?.jamb?.location,
+    $('#loader')
+  );
+
+  await setDropdownValue(
+      'door-thickness',
+      EDIT_DATA?.door?.thickness?.value,
+      $('#loader')
+  );
+
+  console.log("All dropdowns completed");
+}
+
+if(toolEditId){
+  executeEdit();
+}
+
 });
 
 container = document.getElementById("container");

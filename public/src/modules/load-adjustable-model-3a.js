@@ -83,12 +83,12 @@ function loadAdjustableModel3a(object, objectReload) {
         );
         scene.add(gltf.scene);
 
-        $loaderDiv.css("display", "none");
+     
 
         //3A Architrave Front
         loader.load(
           "./models/3ab_architrave_front.glb",
-          (frontArchitraveGltf) => {
+          (frontArchitraveGltf) => {          
             frontArchitraveGltf.scene.traverse(function (child) {
               if (child.isMesh) {
                 child.castShadow = true;
@@ -163,6 +163,7 @@ function loadAdjustableModel3a(object, objectReload) {
               halfDoorMeshVisible("");
               changeAllObjectTexture();
             }, 300);
+            $loaderDiv.css("display", "none");
           }
         );
       },

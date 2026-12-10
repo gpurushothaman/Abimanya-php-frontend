@@ -278,35 +278,27 @@ $("#door-threshold").on("change", function () {
   customized_door_data.door.threshold.value =selectedDoorThreshold;
 
   if (selectedDoorThreshold === "yes") {
-    if (scene.getObjectByName("3A")) {
+    if (scene.getObjectByName("3A")) {      
       mesh_3a_threshold.visible = true;
-    }
-    if (scene.getObjectByName("3B")) {
+    }else if (scene.getObjectByName("3B")) {
       mesh_3b_threshold.visible = true;
-    }
-    if (scene.getObjectByName("half")) {
+    }else if (scene.getObjectByName("half")) {    
       mesh_half_threshold.visible = true;
-    }
-    if (scene.getObjectByName("full_1")) {
+    }else if (scene.getObjectByName("full_1")) {
       mesh_full_1_threshold.visible = true;
-    }
-    if (scene.getObjectByName("full_2")) {
+    }else if (scene.getObjectByName("full_2")) {
       mesh_full_2_threshold.visible = true;
     }
   } else if (selectedDoorThreshold === "no") {
     if (scene.getObjectByName("3A")) {
       mesh_3a_threshold.visible = false;
-    }
-    if (scene.getObjectByName("3B")) {
+    }else if (scene.getObjectByName("3B")) {
       mesh_3b_threshold.visible = false;
-    }
-    if (scene.getObjectByName("half")) {
+    }else if (scene.getObjectByName("half")) {
       mesh_half_threshold.visible = false;
-    }
-    if (scene.getObjectByName("full_1")) {
+    }else if (scene.getObjectByName("full_1")) {
       mesh_full_1_threshold.visible = false;
-    }
-    if (scene.getObjectByName("full_2")) {
+    }else if (scene.getObjectByName("full_2")) {
       mesh_full_2_threshold.visible = false;
     }
   }
@@ -981,11 +973,12 @@ $(document).on(
 
       architraveMesh.morphTargetInfluences[architraveDict["S60"]] =
         opt === "S60" ? 1 : 0;
-        if (scene.getObjectByName("3B")) {
+        if (scene.getObjectByName("3B")) {         
           architrave3bMesh.morphTargetInfluences[architrave3bDict["S60"]] =
             opt === "S60" ? 1 : 0;
         }
-    } else if (selectedDoorFrame === "half") {
+    } 
+    else if (selectedDoorFrame === "half") {
       const architraveDict =
         id === "door-frontArchitrave"
           ? mesh_half_architrave_front.morphTargetDictionary

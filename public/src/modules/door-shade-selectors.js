@@ -67,7 +67,7 @@ function loadDoorShades(shadeItems) {
   }
 }
 
-$("#door-models").on("change", function () {
+$("#door-models").on("change", function () {  
   //Door front/back
   let doorJambLoc = selectedJambLocation === "front" ? "3A" : "3B";
   selectedDoorActiveTab = "models";
