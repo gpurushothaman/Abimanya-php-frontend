@@ -471,7 +471,7 @@ async function executeEdit() {
   if (!toolEditId || !editCartData?.description) return;
 
   const EDIT_DATA = JSON.parse(editCartData.description);
-  $("#doorOnly").trigger("click")
+ 
 
   await setDropdownValue(
       'door-locations',
@@ -511,19 +511,19 @@ async function executeEdit() {
 
   await setDropdownValue(
     'door-frameType',
-    EDIT_DATA?.frame?.type,
+    EDIT_DATA?.frame?.type?.value,
     $('#loader')
   );
 
   await setDropdownValue(
     'door-frameTypeOptions',
-    EDIT_DATA?.frame?.typeOption,
+    EDIT_DATA?.frame?.typeOption?.value,
     $('#loader')
   );
 
   await setDropdownValue(
     'door-frameSection',
-    EDIT_DATA?.frame?.section,
+    EDIT_DATA?.frame?.section?.value,
     $('#loader')
   );
 
@@ -541,21 +541,21 @@ async function executeEdit() {
 
   await setDropdownValue(
     'door-frontArchitrave',
-    EDIT_DATA?.architrave?.front,
+    EDIT_DATA?.architrave?.front?.value,
     $('#loader')
   );
 
   await setDropdownValue(
     'door-backArchitrave',
-    EDIT_DATA?.architrave?.back,
+    EDIT_DATA?.architrave?.back?.value,
     $('#loader')
   );
 
-  await setDropdownValue(
-    'jamb-location',
-    EDIT_DATA?.jamb?.location,
-    $('#loader')
-  );
+  // await setDropdownValue(
+  //   'jamb-location',
+  //   EDIT_DATA?.jamb?.location?.value,
+  //   $('#loader')
+  // );
 
   await setDropdownValue(
       'door-thickness',

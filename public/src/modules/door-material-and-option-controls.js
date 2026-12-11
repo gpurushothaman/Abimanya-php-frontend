@@ -280,25 +280,25 @@ $("#door-threshold").on("change", function () {
   if (selectedDoorThreshold === "yes") {
     if (scene.getObjectByName("3A")) {      
       mesh_3a_threshold.visible = true;
-    }else if (scene.getObjectByName("3B")) {
+    }if (scene.getObjectByName("3B")) {
       mesh_3b_threshold.visible = true;
-    }else if (scene.getObjectByName("half")) {    
+    }if (scene.getObjectByName("half")) {    
       mesh_half_threshold.visible = true;
-    }else if (scene.getObjectByName("full_1")) {
+    }if (scene.getObjectByName("full_1")) {
       mesh_full_1_threshold.visible = true;
-    }else if (scene.getObjectByName("full_2")) {
+    }if (scene.getObjectByName("full_2")) {
       mesh_full_2_threshold.visible = true;
     }
   } else if (selectedDoorThreshold === "no") {
     if (scene.getObjectByName("3A")) {
       mesh_3a_threshold.visible = false;
-    }else if (scene.getObjectByName("3B")) {
+    }if (scene.getObjectByName("3B")) {
       mesh_3b_threshold.visible = false;
-    }else if (scene.getObjectByName("half")) {
+    }if (scene.getObjectByName("half")) {
       mesh_half_threshold.visible = false;
-    }else if (scene.getObjectByName("full_1")) {
+    }if (scene.getObjectByName("full_1")) {
       mesh_full_1_threshold.visible = false;
-    }else if (scene.getObjectByName("full_2")) {
+    }if (scene.getObjectByName("full_2")) {
       mesh_full_2_threshold.visible = false;
     }
   }
