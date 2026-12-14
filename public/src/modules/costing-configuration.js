@@ -6,7 +6,7 @@
                                 ///////      THIAYGUUU - Thicknesss values finding method    ///////
                                           ////////////////////////////////////////////
 
-
+const { toolEditId,editCartData } = window.APP_CONFIG;
 const COSTING = {
   door: {
     laminate: {
@@ -126,7 +126,7 @@ const COSTING = {
 },
 };
 
-const STORE_CUSTOMIZED_DATA = {
+let STORE_CUSTOMIZED_DATA = {
   door_location: {},
   door_design: {
     design: "Laminate",
@@ -139,6 +139,10 @@ const STORE_CUSTOMIZED_DATA = {
   threshold: {},
   orientation: {},
   architrave: {},
-  jamb: { location: "Front" },
+  jamb: { location: "Front" }
 };
 
+if(toolEditId){
+STORE_CUSTOMIZED_DATA = JSON.parse(editCartData.quotationData);
+console.log("print edit quotation data:=",STORE_CUSTOMIZED_DATA)
+}

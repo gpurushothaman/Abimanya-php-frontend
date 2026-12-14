@@ -94,8 +94,8 @@ async function takeTwoScreenshots() {
 
     renderer.render(scene, camera);
 
-    console.log("Front:", croppedFront);
-    console.log("Back:", croppedBack);
+    //console.log("Front:", croppedFront);
+    //console.log("Back:", croppedBack);
     productSaveToCart(croppedFront, croppedBack);
   } catch (error) {
     console.error("Screenshot Error:", error);
@@ -105,6 +105,7 @@ async function takeTwoScreenshots() {
 async function productSaveToCart(croppedFront, croppedBack) {
   const { addToCartUrl, cartUrl, customerCode, api_token, toolEditId } = window.APP_CONFIG;
   const formData = {
+    quotationData : JSON.stringify(STORE_CUSTOMIZED_DATA),
     description: JSON.stringify(customized_door_data),
     customerCode: customerCode,
     title: customized_door_data?.door?.location.name,
