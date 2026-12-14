@@ -94,8 +94,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
                                     'UTF-8'
                                 );
 
-                                $id = $item['_id'] ?? false;
-                                var_dump($id);
+                                $id = $item['_id'] ?? false;                            
                                 $encryptedId = encryptData($id);
                                 $editUrl = $encryptedId !== false
                                     ? url('/tools?edit=' . $encryptedId)

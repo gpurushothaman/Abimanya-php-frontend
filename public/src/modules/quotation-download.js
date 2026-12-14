@@ -103,7 +103,7 @@ async function takeTwoScreenshots() {
 }
 
 async function productSaveToCart(croppedFront, croppedBack) {
-  const { addToCartUrl, cartUrl, customerCode, api_token } = window.APP_CONFIG;
+  const { addToCartUrl, cartUrl, customerCode, api_token, toolEditId } = window.APP_CONFIG;
   const formData = {
     description: JSON.stringify(customized_door_data),
     customerCode: customerCode,
@@ -112,8 +112,10 @@ async function productSaveToCart(croppedFront, croppedBack) {
     price: STORE_CUSTOMIZED_DATA.grandTotal ?? "0",
     frontImage: croppedFront,
     backImage: croppedBack,
-    cartToOrderStatus : false
+    cartToOrderStatus : false,
+    ...(toolEditId && { _id: toolEditId })
   };
+  
 
   try {
     const response = await axios.post(addToCartUrl, formData, {

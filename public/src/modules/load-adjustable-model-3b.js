@@ -61,14 +61,16 @@ function loadAdjustableModel3b(object, objectReload) {
               ADJUSTABLE_MODEL_SETTINGS.model3b.seamlessTextureMesh.push(
                 mesh_3b_threshold
               );
-            } else if (child.name === "wall_") {
+            } else if (child.name === "wall_") {          
               child.visible = !doorOnlyStatus;
               mesh_3b_wall = child;
-              const wallDict = mesh_3b_wall.morphTargetDictionary;
+              const wallDict = mesh_3b_wall.morphTargetDictionary;             
               mesh_3b_wall.morphTargetInfluences[wallDict["width"]] =
                 wallBlendWidth;
               mesh_3b_wall.morphTargetInfluences[wallDict["height"]] =
                 wallBlendHeight;
+              mesh_3b_wall.morphTargetInfluences[wallDict["_3b_thickness"]] =
+                wallBlendThickness;
             }
           }
         });
