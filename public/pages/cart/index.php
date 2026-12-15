@@ -220,48 +220,42 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
 </main>
 
 
-<!-- ==================================
-     PRODUCT DETAILS POPUP
-=================================== -->
+
+                                             <!-- ==================================
+                                             THIYAGUUU -- PROFESSIONAL PRODUCT DETAILS POPUP
+                                                =================================== -->
 
 <div class="enquiry-modal" id="enquiryDetailsModal" hidden>
 
     <div class="enquiry-modal-overlay"></div>
 
-    <div class="enquiry-modal-card" role="dialog" aria-modal="true" aria-labelledby="enquiryModalTitle">
+    <div class="enquiry-modal-card"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="enquiryModalTitle">
 
-        <!-- Popup Header -->
+        <!-- Header -->
         <div class="enquiry-modal-header">
 
             <div class="enquiry-modal-product">
 
-                <!-- Image placeholder: Senior developer can connect dynamic image here -->
-                <div class="enquiry-modalimage">
-                </div>
+                <div class="enquiry-modalimage"></div>
 
                 <div class="enquiry-modal-heading">
-
-                    <h3 id="enquiryModalTitle">Bathroom Door</h3>
-
-                    <p id="enquiryModalSubtitle">
-                        Customization details
-                    </p>
-
+                    <h3 id="enquiryModalTitle">Door Details</h3>
+                    <p id="enquiryModalSubtitle">Customization details</p>
                 </div>
 
             </div>
 
-            <button type="button" class="enquiry-modal-close" aria-label="Close popup">
-
-                &times;
-
-            </button>
+            <button type="button" class="enquiry-modal-close" aria-label="Close">
+    &times;
+</button>
 
         </div>
 
-        <!-- Dynamic Customization Details -->
+        <!-- Dynamic Details -->
         <div class="enquiry-modal-details" id="enquiryModalDetails">
-
         </div>
 
     </div>
@@ -269,59 +263,59 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
 </div>
 
 
+
+
 <!-- ==================================
-    DELETE - POPUP
+     DELETE - POPUP
 =================================== -->
 
 <div class="enquiry-modal" id="deleteModal" hidden>
 
     <div class="enquiry-modal-overlay"></div>
 
-    <div class="enquiry-modal-card" role="dialog" aria-modal="true" aria-labelledby="enquiryModalTitle">
+    <div class="enquiry-modal-card"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="deleteModalTitle">
 
-        <!-- Popup Header -->
         <div class="enquiry-modal-header">
 
             <div class="enquiry-modal-product">
 
                 <div class="enquiry-modal-heading">
 
-                    <h3 id="enquiryModalTitle">Delete</h3>
+                    <h3 id="deleteModalTitle">Delete</h3>
 
-                    <p id="enquiryModalSubtitle">
-                        Are you sure want to delete this item ?
+                    <p id="deleteModalSubtitle">
+                        Are you sure want to delete this item?
                     </p>
 
                 </div>
 
             </div>
 
-            <button type="button" class="enquiry-modal-close" aria-label="Close popup">
-
+            <button type="button"
+                    class="enquiry-modal-close"
+                    aria-label="Close popup">
                 &times;
-
             </button>
 
         </div>
 
-        <!-- Dynamic Customization Details -->
-        <div class="enquiry-modal-details" id="enquiryModalDetails">
-
+        <div class="enquiry-modal-details" id="deleteModalDetails">
         </div>
 
-        <!-- Popup Footer -->
         <div class="enquiry-modal-footer">
 
-            <button type="button" class="enquiry-modal-close enquiry-close-button">
-
+            <button type="button"
+                    class="enquiry-modal-close enquiry-close-button">
                 Close
-
             </button>
 
-            <button type="button" class="enquiry-edit-button" id="cartDeleteButton">
-
+            <button type="button"
+                    class="enquiry-edit-button"
+                    id="cartDeleteButton">
                 Delete
-
             </button>
 
         </div>
@@ -498,6 +492,74 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
 
     const deleteModal = document.getElementById('deleteModal');
 
+// ==================================
+// DELETE POPUP - OPEN & CLOSE
+// ==================================
+
+function openDeleteModal() {
+
+    deleteModal.hidden = false;
+    deleteModal.style.display = "flex";
+
+    requestAnimationFrame(() => {
+        deleteModal.classList.add("show");
+        document.body.classList.add("enquiry-modal-open");
+    });
+
+}
+
+
+function closeDeleteModal() {
+
+    if (!deleteModal) return;
+
+    deleteModal.classList.remove("show");
+    document.body.classList.remove("enquiry-modal-open");
+
+    deleteModal.style.display = "none";
+    deleteModal.hidden = true;
+
+}
+
+
+// X Button + Close Button
+deleteModal.querySelectorAll(
+    ".enquiry-modal-close, .enquiry-close-button"
+).forEach(button => {
+
+    button.addEventListener("click", function(event) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        closeDeleteModal();
+    });
+
+});
+
+
+// Background Click
+deleteModal.addEventListener("click", function(event) {
+
+    if (
+        event.target === deleteModal ||
+        event.target.classList.contains("enquiry-modal-overlay")
+    ) {
+        closeDeleteModal();
+    }
+
+});
+
+
+// Escape Key
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape" && !deleteModal.hidden) {
+        closeDeleteModal();
+    }
+
+});
+
+
     const deleteBtn = document.getElementById('cartDeleteButton');
     let storeDeleteId = "";
     let storeDeleteRow = "";
@@ -563,145 +625,337 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
     }
 
 
-    // Display nested JSON details dynamically
-    function flattenDetails(data, result = {}) {
-        Object.entries(data).forEach(([key, value]) => {
+    
+                                             /* ==================================
+                                              THIYAGUU -- VIEW MORE POPUP - GROUPED DETAILS
+                                              ================================== */
 
-            if (value && typeof value === 'object' && !Array.isArray(value)) {
 
-                if (value.name !== undefined) {
-                    result[key] = value.name;
-                } else {
-                    flattenDetails(value, result);
-                }
-
-            }
-        });
-
+function flattenDetails(data, result = {}, parentPath = "") {
+    if (!data || typeof data !== "object") {
         return result;
     }
 
-    function formatDetailLabel(key) {
-        return key
-            .replace(/([A-Z])/g, ' $1')
-            .replace(/^./, str => str.toUpperCase());
-    }
+    Object.entries(data).forEach(([key, value]) => {
+        const currentPath = parentPath
+            ? `${parentPath}.${key}`
+            : key;
 
-    // Open popup
-    document.querySelectorAll('.enquiry-view-more').forEach(button => {
-
-        button.addEventListener('click', function() {
-
-            const title = this.dataset.title || 'Door Details';
-
-            const enquiryNo = this.dataset.enquiryNo || '';
-
-            const doorImage = this.dataset.doorImage || '';
-
-
-            let details = {};
-
-            try {
-
-                details = JSON.parse(this.dataset.details || '{}');
-
-            } catch (error) {
-
-                console.error('Invalid enquiry details JSON:', error);
-
-            }
-
-            modalTitle.textContent = title;
-
-            modalSubtitle.textContent =
-                'Customization details · ' + enquiryNo;
-
-
-            // Clear previous popup content
-            modalDetails.replaceChildren();
-
-
-            const detail = flattenDetails(details);
-
-            const detailItems = Object.entries(detail).map(([key, value]) => ({
-                key: formatDetailLabel(key),
-                name: value
-            }));
-
-            if (detailItems.length === 0) {
-
-                const emptyMessage = document.createElement('p');
-
-                emptyMessage.className = 'enquiry-modal-empty';
-
-                emptyMessage.textContent = 'No customization details available.';
-
-                modalDetails.appendChild(emptyMessage);
-
-            } else {
-
-                document.querySelector(".enquiry-modalimage").style.backgroundImage =
-                    `url('${doorImage}')`;
-
-                detailItems.forEach(item => {
-
-                    const row = document.createElement('div');
-                    row.className = 'enquiry-modal-detail-row';
-
-                    const label = document.createElement('span');
-                    label.className = 'enquiry-modal-detail-label';
-                    label.textContent = item.key;
-
-                    const value = document.createElement('strong');
-                    value.className = 'enquiry-modal-detail-value';
-                    value.textContent = item.name;
-
-                    row.appendChild(label);
-                    row.appendChild(value);
-
-                    modalDetails.appendChild(row);
-                });
-            }
-            enquiryModal.hidden = false;
-
-            document.body.classList.add('enquiry-modal-open');
-
-        });
-
-    });
-
-
-    // Close popup
-    function closeEnquiryModal() {
-
-        enquiryModal.hidden = true;
-        deleteModal.hidden = true;
-
-        document.body.classList.remove('enquiry-modal-open');
-    }
-
-
-    document.querySelectorAll('.enquiry-modal-close').forEach(button => {
-
-        button.addEventListener('click', closeEnquiryModal);
-
-    });
-
-
-    // Close when clicking outside popup
-    enquiryModal.querySelector('.enquiry-modal-overlay').addEventListener('click', closeEnquiryModal);
-
-
-    // Close using Escape key
-    document.addEventListener('keydown', function(e) {
-
-        if (e.key === 'Escape' && !enquiryModal.hidden) {
-
-            closeEnquiryModal();
-
+        if (value === null || value === undefined || value === "") {
+            return;
         }
 
+        if (Array.isArray(value)) {
+            value.forEach((item, index) => {
+                if (item && typeof item === "object") {
+                    flattenDetails(item, result, `${currentPath}.${index}`);
+                } else if (item !== null && item !== undefined && item !== "") {
+                    result[`${currentPath}.${index}`] = {
+                        label: formatDetailLabel(key),
+                        value: item
+                    };
+                }
+            });
+            return;
+        }
+
+        if (typeof value === "object") {
+            // API object-ல் name இருந்தால் அதை display value ஆக எடுத்துக்கொள்ளும்
+            if (value.name !== undefined && value.name !== null && value.name !== "") {
+                result[currentPath] = {
+                    label: formatDetailLabel(key),
+                    value: value.name
+                };
+            } else {
+                flattenDetails(value, result, currentPath);
+            }
+            return;
+        }
+
+        result[currentPath] = {
+            label: formatDetailLabel(key),
+            value: value
+        };
     });
+
+    return result;
+}
+
+
+// எந்த section-ல் detail வர வேண்டும் என்பதை path மூலம் கண்டறியும்
+function getDetailSection(path) {
+    const normalizedPath = path.toLowerCase();
+
+    if (normalizedPath.includes("jamb")) {
+        return "jamb";
+    }
+
+    if (normalizedPath.includes("architrave")) {
+        return "architrave";
+    }
+
+    if (normalizedPath.includes("thickness")) {
+        return "thickness";
+    }
+
+    return "door";
+}
+
+
+
+function renderGroupedDetails(data) {
+    const details = flattenDetails(data);
+
+    // Height, Width, Thickness values-ஐ dynamic-ஆக கண்டறிதல்
+    const dimensionFields = {
+        height: null,
+        width: null,
+        thickness: null
+    };
+
+    const thicknessCandidates = [];
+
+    Object.entries(details).forEach(([path, detail]) => {
+        const normalizedPath = `${path} ${detail.label}`.toLowerCase();
+
+        // Jamb / Architrave values dimension-ல் சேரக்கூடாது
+        if (
+            normalizedPath.includes("jamb") ||
+            normalizedPath.includes("architrave")
+        ) {
+            return;
+        }
+
+        const numericValue = Number(
+            String(detail.value).replace(/,/g, "").trim()
+        );
+
+        if (!Number.isFinite(numericValue) || numericValue <= 0) {
+            return;
+        }
+
+        if (
+            !dimensionFields.height &&
+            /height/.test(normalizedPath)
+        ) {
+            dimensionFields.height = {
+                path,
+                value: detail.value
+            };
+        }
+
+        if (
+            !dimensionFields.width &&
+            /width/.test(normalizedPath)
+        ) {
+            dimensionFields.width = {
+                path,
+                value: detail.value
+            };
+        }
+
+        if (/thickness/.test(normalizedPath)) {
+            thicknessCandidates.push({
+                path,
+                value: detail.value,
+                numericValue
+            });
+        }
+    });
+
+    // அதிகமான Thickness value-ஐ door dimension-க்குப் பயன்படுத்துதல்
+    thicknessCandidates.sort(
+        (a, b) => b.numericValue - a.numericValue
+    );
+
+    const selectedThickness = thicknessCandidates[0] || null;
+
+    if (selectedThickness) {
+        dimensionFields.thickness = selectedThickness;
+    }
+
+    // Dimension-ல் பயன்படுத்திய fields-ஐ மீண்டும் தனியாகக் காட்ட வேண்டாம்
+    const hiddenPaths = new Set();
+
+    ["height", "width", "thickness"].forEach(key => {
+        if (dimensionFields[key]) {
+            hiddenPaths.add(dimensionFields[key].path);
+        }
+    });
+
+    const sections = [
+        { id: "door", title: "Door Options" },
+        { id: "jamb", title: "Jamb Options" },
+        { id: "architrave", title: "Architrave Options" },
+        { id: "thickness", title: "Thickness Options" }
+    ];
+
+    modalDetails.innerHTML = "";
+
+    sections.forEach(section => {
+        const sectionDetails = Object.entries(details).filter(([path]) => {
+            if (hiddenPaths.has(path)) {
+                return false;
+            }
+
+            return getDetailSection(path) === section.id;
+        });
+
+        const sectionElement = document.createElement("div");
+        sectionElement.className = "enquiry-detail-section";
+
+        const heading = document.createElement("div");
+        heading.className = "enquiry-detail-section-title";
+        heading.textContent = section.title;
+
+        const content = document.createElement("div");
+        content.className = "enquiry-detail-section-content";
+
+        sectionDetails.forEach(([path, detail]) => {
+            const row = document.createElement("div");
+            row.className = "enquiry-modal-detail-row";
+
+            const label = document.createElement("div");
+            label.className = "enquiry-modal-detail-label";
+            label.textContent = detail.label;
+
+            const value = document.createElement("div");
+            value.className = "enquiry-modal-detail-value";
+            value.textContent = String(detail.value);
+
+            row.appendChild(label);
+            row.appendChild(value);
+            content.appendChild(row);
+        });
+
+        // Door Options-ல் Height × Width × Thickness சேர்க்கப்படும்
+        if (section.id === "door") {
+            const hasAllDimensions =
+                dimensionFields.height &&
+                dimensionFields.width &&
+                dimensionFields.thickness;
+
+            if (hasAllDimensions) {
+                const dimensionRow = document.createElement("div");
+                dimensionRow.className =
+                    "enquiry-modal-detail-row enquiry-dimension-row";
+
+                const dimensionLabel = document.createElement("div");
+                dimensionLabel.className = "enquiry-modal-detail-label";
+                dimensionLabel.textContent =
+                    "Frame";
+
+                const dimensionValue = document.createElement("div");
+                dimensionValue.className = "enquiry-modal-detail-value";
+
+                dimensionValue.textContent = [
+                    dimensionFields.height.value,
+                    dimensionFields.width.value,
+                    dimensionFields.thickness.value
+                ].join(" × ");
+
+                dimensionRow.appendChild(dimensionLabel);
+                dimensionRow.appendChild(dimensionValue);
+                content.appendChild(dimensionRow);
+            }
+        }
+
+        if (
+            sectionDetails.length > 0 ||
+            (section.id === "door" &&
+                dimensionFields.height &&
+                dimensionFields.width &&
+                dimensionFields.thickness)
+        ) {
+            sectionElement.appendChild(heading);
+            sectionElement.appendChild(content);
+            modalDetails.appendChild(sectionElement);
+        }
+    });
+}
+
+
+
+// Popup open
+document.querySelectorAll(".enquiry-view-more").forEach(button => {
+    button.addEventListener("click", function () {
+        try {
+            const detailsData = JSON.parse(this.dataset.details || "{}");
+
+            modalTitle.textContent = this.dataset.title || "Door Details";
+            modalSubtitle.textContent = this.dataset.enquiryNo
+                ? `Enquiry No: ${this.dataset.enquiryNo}`
+                : "";
+
+            renderGroupedDetails(detailsData);
+
+            const modalImage = enquiryModal.querySelector(".enquiry-modalimage");
+
+            if (modalImage) {
+                const imageUrl = this.dataset.doorImage || "";
+                modalImage.style.backgroundImage = imageUrl
+                    ? `url("${imageUrl.replace(/["\\]/g, "")}")`
+                    : "none";
+            }
+
+            enquiryModal.hidden = false;
+            enquiryModal.style.display = "flex";
+
+            requestAnimationFrame(() => {
+                enquiryModal.classList.add("show");
+                document.body.classList.add("enquiry-modal-open");
+            });
+
+        } catch (error) {
+            console.error("View More popup error:", error);
+        }
+    });
+});
+
+
+// Popup close - ஒரே close function
+function closeEnquiryModal() {
+    if (!enquiryModal) return;
+
+    enquiryModal.classList.remove("show");
+    document.body.classList.remove("enquiry-modal-open");
+
+    setTimeout(() => {
+        enquiryModal.style.display = "none";
+        enquiryModal.hidden = true;
+    }, 200);
+}
+
+
+// X button click
+const enquiryCloseButton = enquiryModal.querySelector(".enquiry-modal-close");
+
+if (enquiryCloseButton) {
+    enquiryCloseButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        closeEnquiryModal();
+    });
+}
+
+
+// Popup background click
+enquiryModal.addEventListener("click", function (event) {
+    if (
+        event.target === enquiryModal ||
+        event.target.classList.contains("enquiry-modal-overlay")
+    ) {
+        closeEnquiryModal();
+    }
+});
+
+
+// Escape key
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !enquiryModal.hidden) {
+        closeEnquiryModal();
+    }
+});
 
 
     // ==================================
@@ -749,7 +1003,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
             storeDeleteId = row.querySelector('.cart-item-id').value;
             storeDeleteRow = row;
 
-            deleteModal.hidden = false;
+            openDeleteModal();
         });
 
     });

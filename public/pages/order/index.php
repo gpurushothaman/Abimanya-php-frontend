@@ -568,145 +568,374 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
     }
 
 
-    // Display nested JSON details dynamically
-    function flattenDetails(data, result = {}) {
-        Object.entries(data).forEach(([key, value]) => {
+    
+// ==================================
+// VIEW MORE POPUP - GROUPED DETAILS
+// ==================================
 
-            if (value && typeof value === 'object' && !Array.isArray(value)) {
-
-                if (value.name !== undefined) {
-                    result[key] = value.name;
-                } else {
-                    flattenDetails(value, result);
-                }
-
-            }
-        });
-
+// Convert nested JSON into dynamic label/value fields
+function flattenDetails(data, result = {}, parentPath = "") {
+    if (!data || typeof data !== "object") {
         return result;
     }
 
-    function formatDetailLabel(key) {
-        return key
-            .replace(/([A-Z])/g, ' $1')
-            .replace(/^./, str => str.toUpperCase());
-    }
+    Object.entries(data).forEach(([key, value]) => {
+        const currentPath = parentPath
+            ? `${parentPath}.${key}`
+            : key;
 
-
-    // Open popup
-    document.querySelectorAll('.enquiry-view-more').forEach(button => {
-
-        button.addEventListener('click', function() {
-
-            const title = this.dataset.title || 'Door Details';
-
-            const enquiryNo = this.dataset.enquiryNo || '';
-
-            const doorImage = this.dataset.doorImage || '';
-
-
-            let details = {};
-
-            try {
-
-                details = JSON.parse(this.dataset.details || '{}');
-
-            } catch (error) {
-
-                console.error('Invalid enquiry details JSON:', error);
-
-            }
-
-            modalTitle.textContent = title;
-
-            modalSubtitle.textContent =
-                'Customization details · ' + enquiryNo;
-
-
-            // Clear previous popup content
-            modalDetails.replaceChildren();
-
-
-            const detail = flattenDetails(details);
-            const detailItems = Object.entries(detail).map(([key, value]) => ({
-                key: formatDetailLabel(key),
-                name: value
-            }));
-
-            if (detailItems.length === 0) {
-
-                const emptyMessage = document.createElement('p');
-
-                emptyMessage.className = 'enquiry-modal-empty';
-
-                emptyMessage.textContent = 'No customization details available.';
-
-                modalDetails.appendChild(emptyMessage);
-
-            } else {
-
-                document.querySelector(".enquiry-modalimage").style.backgroundImage =
-                    `url('${doorImage}')`;
-
-                detailItems.forEach(item => {
-
-                    const row = document.createElement('div');
-                    row.className = 'enquiry-modal-detail-row';
-
-                    const label = document.createElement('span');
-                    label.className = 'enquiry-modal-detail-label';
-                    label.textContent = item.key;
-
-                    const value = document.createElement('strong');
-                    value.className = 'enquiry-modal-detail-value';
-                    value.textContent = item.name;
-
-                    row.appendChild(label);
-                    row.appendChild(value);
-
-                    modalDetails.appendChild(row);
-                });
-
-            }
-
-            enquiryModal.hidden = false;
-
-            document.body.classList.add('enquiry-modal-open');
-
-        });
-
-    });
-
-
-    // Close popup
-    function closeEnquiryModal() {
-        enquiryModal.hidden = true;
-        orderCancelModal.hidden = true;
-        document.body.classList.remove('enquiry-modal-open');
-    }
-
-
-    document.querySelectorAll('.enquiry-modal-close').forEach(button => {
-
-        button.addEventListener('click', closeEnquiryModal);
-
-    });
-
-
-    // Close when clicking outside popup
-    enquiryModal.querySelector('.enquiry-modal-overlay').addEventListener('click', closeEnquiryModal);
-
-
-    // Close using Escape key
-    document.addEventListener('keydown', function(e) {
-
-        if (e.key === 'Escape' && !enquiryModal.hidden) {
-
-            closeEnquiryModal();
-
+        if (value === null || value === undefined || value === "") {
+            return;
         }
 
+        if (Array.isArray(value)) {
+            value.forEach((item, index) => {
+                if (item && typeof item === "object") {
+                    flattenDetails(item, result, `${currentPath}.${index}`);
+                } else if (item !== null && item !== undefined && item !== "") {
+                    result[`${currentPath}.${index}`] = {
+                        label: formatDetailLabel(key),
+                        value: item
+                    };
+                }
+            });
+
+            return;
+        }
+
+        if (typeof value === "object") {
+            if (
+                value.name !== undefined &&
+                value.name !== null &&
+                value.name !== ""
+            ) {
+                result[currentPath] = {
+                    label: formatDetailLabel(key),
+                    value: value.name
+                };
+            } else {
+                flattenDetails(value, result, currentPath);
+            }
+
+            return;
+        }
+
+        result[currentPath] = {
+            label: formatDetailLabel(key),
+            value: value
+        };
     });
+
+    return result;
+}
+
+
+// Identify the correct section from the original data path
+function getDetailSection(path) {
+    const normalizedPath = path.toLowerCase();
+
+    if (normalizedPath.includes("jamb")) {
+        return "jamb";
+    }
+
+    if (normalizedPath.includes("architrave")) {
+        return "architrave";
+    }
+
+    if (normalizedPath.includes("thickness")) {
+        return "thickness";
+    }
+
+    return "door";
+}
+
+
+// Render all sections dynamically
+function renderGroupedDetails(data) {
+    const details = flattenDetails(data);
+
+    const dimensionFields = {
+        height: null,
+        width: null,
+        thickness: null
+    };
+
+    const thicknessCandidates = [];
+
+    // Find Height, Width and Thickness values
+    Object.entries(details).forEach(([path, detail]) => {
+        const normalizedPath =
+            `${path} ${detail.label}`.toLowerCase();
+
+        // Do not use Jamb / Architrave dimensions
+        if (
+            normalizedPath.includes("jamb") ||
+            normalizedPath.includes("architrave")
+        ) {
+            return;
+        }
+
+        const numericValue = Number(
+            String(detail.value).replace(/,/g, "").trim()
+        );
+
+        if (!Number.isFinite(numericValue) || numericValue <= 0) {
+            return;
+        }
+
+        if (
+            !dimensionFields.height &&
+            normalizedPath.includes("height")
+        ) {
+            dimensionFields.height = {
+                path,
+                value: detail.value
+            };
+        }
+
+        if (
+            !dimensionFields.width &&
+            normalizedPath.includes("width")
+        ) {
+            dimensionFields.width = {
+                path,
+                value: detail.value
+            };
+        }
+
+        if (normalizedPath.includes("thickness")) {
+            thicknessCandidates.push({
+                path,
+                value: detail.value,
+                numericValue
+            });
+        }
+    });
+
+    // Use the larger door-thickness value for the combined dimension
+    thicknessCandidates.sort(
+        (a, b) => b.numericValue - a.numericValue
+    );
+
+    dimensionFields.thickness = thicknessCandidates[0] || null;
+
+    // Do not display the selected dimension values again separately
+    const hiddenPaths = new Set();
+
+    Object.values(dimensionFields).forEach(field => {
+        if (field) {
+            hiddenPaths.add(field.path);
+        }
+    });
+
+    const sections = [
+        { id: "door", title: "Door Options" },
+        { id: "jamb", title: "Jamb Options" },
+        { id: "architrave", title: "Architrave Options" },
+        { id: "thickness", title: "Thickness Options" }
+    ];
+
+    modalDetails.replaceChildren();
+
+    sections.forEach(section => {
+        const sectionDetails = Object.entries(details).filter(([path]) => {
+            if (hiddenPaths.has(path)) {
+                return false;
+            }
+
+            return getDetailSection(path) === section.id;
+        });
+
+        const sectionElement = document.createElement("div");
+        sectionElement.className = "enquiry-detail-section";
+
+        const heading = document.createElement("div");
+        heading.className = "enquiry-detail-section-title";
+        heading.textContent = section.title;
+
+        const content = document.createElement("div");
+        content.className = "enquiry-detail-section-content";
+
+        sectionDetails.forEach(([path, detail]) => {
+            const row = document.createElement("div");
+            row.className = "enquiry-modal-detail-row";
+
+            const label = document.createElement("div");
+            label.className = "enquiry-modal-detail-label";
+            label.textContent = detail.label;
+
+            const value = document.createElement("div");
+            value.className = "enquiry-modal-detail-value";
+            value.textContent = String(detail.value);
+
+            row.appendChild(label);
+            row.appendChild(value);
+            content.appendChild(row);
+        });
+
+        // Show combined Height × Width × Thickness in Door Options
+        const hasAllDimensions =
+            dimensionFields.height &&
+            dimensionFields.width &&
+            dimensionFields.thickness;
+
+        if (section.id === "door" && hasAllDimensions) {
+            const dimensionRow = document.createElement("div");
+            dimensionRow.className =
+                "enquiry-modal-detail-row enquiry-dimension-row";
+
+            const dimensionLabel = document.createElement("div");
+            dimensionLabel.className = "enquiry-modal-detail-label";
+            dimensionLabel.textContent =
+                "Frame";
+
+            const dimensionValue = document.createElement("div");
+            dimensionValue.className = "enquiry-modal-detail-value";
+
+            dimensionValue.textContent = [
+                dimensionFields.height.value,
+                dimensionFields.width.value,
+                dimensionFields.thickness.value
+            ].join(" × ");
+
+            dimensionRow.appendChild(dimensionLabel);
+            dimensionRow.appendChild(dimensionValue);
+            content.appendChild(dimensionRow);
+        }
+
+        if (
+            sectionDetails.length > 0 ||
+            (section.id === "door" && hasAllDimensions)
+        ) {
+            sectionElement.appendChild(heading);
+            sectionElement.appendChild(content);
+            modalDetails.appendChild(sectionElement);
+        }
+    });
+
+    if (modalDetails.children.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "enquiry-modal-empty";
+        emptyMessage.textContent =
+            "No customization details available.";
+
+        modalDetails.appendChild(emptyMessage);
+    }
+}
+
+
+// Open View More popup
+document.querySelectorAll(".enquiry-view-more").forEach(button => {
+    button.addEventListener("click", function () {
+        const title = this.dataset.title || "Door Details";
+        const enquiryNo = this.dataset.enquiryNo || "";
+        const doorImage = this.dataset.doorImage || "";
+
+        let details = {};
+
+        try {
+            details = JSON.parse(this.dataset.details || "{}");
+        } catch (error) {
+            console.error("Invalid order details JSON:", error);
+        }
+
+        modalTitle.textContent = title;
+
+        modalSubtitle.textContent =
+            "Customization details · " + enquiryNo;
+
+        // Set the selected order's image
+        const imageElement =
+            enquiryModal.querySelector(".enquiry-modalimage");
+
+        if (imageElement) {
+            imageElement.style.backgroundImage = doorImage
+                ? `url("${doorImage.replace(/["\\]/g, "")}")`
+                : "none";
+        }
+
+        // Render grouped dynamic details
+        renderGroupedDetails(details);
+
+        // Open popup
+        enquiryModal.hidden = false;
+        document.body.classList.add("enquiry-modal-open");
+    });
+});
+
+// ==================================
+// POPUP CLOSE FUNCTIONALITY
+// ==================================
+
+// Close a specific popup
+function closePopup(modal) {
+    if (!modal) return;
+
+    modal.hidden = true;
+    document.body.classList.remove("enquiry-modal-open");
+}
+
+
+// VIEW MORE POPUP - X BUTTON
+const viewMoreCloseButton =
+    enquiryModal.querySelector(".enquiry-modal-close");
+
+if (viewMoreCloseButton) {
+    viewMoreCloseButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        closePopup(enquiryModal);
+    });
+}
+
+
+// VIEW MORE POPUP - OUTSIDE CLICK
+const viewMoreOverlay =
+    enquiryModal.querySelector(".enquiry-modal-overlay");
+
+if (viewMoreOverlay) {
+    viewMoreOverlay.addEventListener("click", function () {
+        closePopup(enquiryModal);
+    });
+}
+
+
+// ORDER CANCEL POPUP - X AND CLOSE BUTTONS
+orderCancelModal.querySelectorAll(".enquiry-modal-close").forEach(button => {
+    button.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        closePopup(orderCancelModal);
+    });
+});
+
+
+// ORDER CANCEL POPUP - OUTSIDE CLICK
+const orderCancelOverlay =
+    orderCancelModal.querySelector(".enquiry-modal-overlay");
+
+if (orderCancelOverlay) {
+    orderCancelOverlay.addEventListener("click", function () {
+        closePopup(orderCancelModal);
+    });
+}
+
+
+// CLOSE POPUPS USING ESCAPE KEY
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        if (!enquiryModal.hidden) {
+            closePopup(enquiryModal);
+        }
+
+        if (!orderCancelModal.hidden) {
+            closePopup(orderCancelModal);
+        }
+    }
+});
+
 
 
     // ==================================
