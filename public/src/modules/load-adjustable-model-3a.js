@@ -39,7 +39,7 @@ function loadAdjustableModel3a(object, objectReload) {
               //
               ADJUSTABLE_MODEL_SETTINGS.model3a.doorTextureMesh.push(mesh_Door);
             } else if (child.name === "_3a_jamb") {
-              child.visible = !doorOnlyStatus;
+              child.visible = !doorOnlyStatus;              
               mesh_3a_jamb = child;
               const jambDict = mesh_3a_jamb.morphTargetDictionary;
               mesh_3a_jamb.morphTargetInfluences[jambDict["width"]] =
@@ -82,8 +82,46 @@ function loadAdjustableModel3a(object, objectReload) {
           object?.scale?.z
         );
         scene.add(gltf.scene);
+        
 
-     
+       //3A Venner engineer wood architrave
+       loader.load(
+        "./models/veneer_engineer_wood_architrave.glb",
+        (veneerEnggWoodArchitraveGltf) => {
+          veneerEnggWoodArchitraveGltf.scene.traverse(function (child) {
+            if (child.isMesh) {
+              child.castShadow = true;
+              child.receiveShadow = true;
+              child.material.needsUpdate = true;
+
+              if (child.name === "_1_architrave001") {
+                child.visible = false;
+                mesh_3a_veneer_engineer_wood_architrave = child;   
+                const veneerEnggArchitraveDict =
+                mesh_3a_veneer_engineer_wood_architrave.morphTargetDictionary;
+                mesh_3a_veneer_engineer_wood_architrave.morphTargetInfluences[
+                  veneerEnggArchitraveDict["width"]
+                ] = wallBlendWidth;
+                mesh_3a_veneer_engineer_wood_architrave.morphTargetInfluences[
+                  veneerEnggArchitraveDict["height"]
+                ] = wallBlendHeight;                 
+                //
+                ADJUSTABLE_MODEL_SETTINGS.model3a.seamlessTextureMesh.push(
+                  mesh_3a_veneer_engineer_wood_architrave
+                );
+              }
+            }
+          });
+          veneerEnggWoodArchitraveGltf.scene.scale.set(
+            object?.scale?.x,
+            object?.scale?.y,
+            object?.scale?.z
+          );
+          veneerEnggWoodArchitraveGltf.scene.name = "3a_veneer_engineer_wood_architrave";
+          scene.add(veneerEnggWoodArchitraveGltf.scene);         
+        }
+      );
+
 
         //3A Architrave Front
         loader.load(
@@ -123,6 +161,7 @@ function loadAdjustableModel3a(object, objectReload) {
           }
         );
 
+      
         //3A Architrave Back
         loader.load(
           "./models/3ab_architrave_back.glb",

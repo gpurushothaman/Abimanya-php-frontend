@@ -5,7 +5,9 @@ $("#door-design").on("change", function () {
   ).text();
 
   //store
-  customized_door_data.door.design.name = $("#door-design option:selected").text();
+  customized_door_data.door.design.name = $(
+    "#door-design option:selected"
+  ).text();
   customized_door_data.door.design.value = selectedDoorDesign;
 
   const subDesignDropdown = $("#door-subdesign");
@@ -62,6 +64,12 @@ $("#door-design").on("change", function () {
       );
     });
   }
+
+  //3a jamb ( hide and show ) based on ( veneer , engineerwood config )
+  if (selectedDoorDesign !== "veneer") {
+    mesh_3a_jamb.visible = true;
+    mesh_3a_veneer_engineer_wood_architrave.visible = false;
+  }
 });
 
 $("#door-frames").on("change", function () {
@@ -82,7 +90,9 @@ $("#door-frames").on("change", function () {
   ).text();
 
   //store
-  customized_door_data.frame.frame.name = $("#door-frames option:selected").text();
+  customized_door_data.frame.frame.name = $(
+    "#door-frames option:selected"
+  ).text();
   customized_door_data.frame.frame.value = selectedDoorFrame;
 
   //Reset all type of doors and render current selected door
@@ -275,30 +285,38 @@ $("#door-threshold").on("change", function () {
   customized_door_data.door.threshold.name = $(
     "#door-threshold option:selected"
   ).text();
-  customized_door_data.door.threshold.value =selectedDoorThreshold;
+  customized_door_data.door.threshold.value = selectedDoorThreshold;
 
   if (selectedDoorThreshold === "yes") {
-    if (scene.getObjectByName("3A")) {      
+    if (scene.getObjectByName("3A")) {
       mesh_3a_threshold.visible = true;
-    }if (scene.getObjectByName("3B")) {
+    }
+    if (scene.getObjectByName("3B")) {
       mesh_3b_threshold.visible = true;
-    }if (scene.getObjectByName("half")) {    
+    }
+    if (scene.getObjectByName("half")) {
       mesh_half_threshold.visible = true;
-    }if (scene.getObjectByName("full_1")) {
+    }
+    if (scene.getObjectByName("full_1")) {
       mesh_full_1_threshold.visible = true;
-    }if (scene.getObjectByName("full_2")) {
+    }
+    if (scene.getObjectByName("full_2")) {
       mesh_full_2_threshold.visible = true;
     }
   } else if (selectedDoorThreshold === "no") {
     if (scene.getObjectByName("3A")) {
       mesh_3a_threshold.visible = false;
-    }if (scene.getObjectByName("3B")) {
+    }
+    if (scene.getObjectByName("3B")) {
       mesh_3b_threshold.visible = false;
-    }if (scene.getObjectByName("half")) {
+    }
+    if (scene.getObjectByName("half")) {
       mesh_half_threshold.visible = false;
-    }if (scene.getObjectByName("full_1")) {
+    }
+    if (scene.getObjectByName("full_1")) {
       mesh_full_1_threshold.visible = false;
-    }if (scene.getObjectByName("full_2")) {
+    }
+    if (scene.getObjectByName("full_2")) {
       mesh_full_2_threshold.visible = false;
     }
   }
@@ -306,12 +324,39 @@ $("#door-threshold").on("change", function () {
 
 $("#door-frameType").on("change", function () {
   selectedDoorFrameType = $(this).val();
+
+  //Veneer & engineeringWood jamblocation config
+  if (selectedDoorFrameType === "engineeringWood") {
+    //Reset the door to front
+    if (selectedJambLocation === "back") {
+      const setJambLoc = document.getElementById("jamb-location");
+      setJambLoc.value = "front";
+      setJambLoc.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    const setThickness = document.getElementById("WallThicknessSlider");
+    setThickness.value = "140";    
+    setThickness.dispatchEvent(
+      new Event("input", { bubbles: true })
+    );    
+
+    mesh_3a_architrave_front.visible = false;
+    mesh_3a_architrave_back.visible = false;
+    mesh_3a_veneer_engineer_wood_architrave.visible = true;
+  }else{
+    mesh_3a_veneer_engineer_wood_architrave.visible = false;
+    mesh_3a_architrave_front.visible = true;
+    mesh_3a_architrave_back.visible = true;    
+  } 
+
   STORE_CUSTOMIZED_DATA.frame["type"] = $(
     "#door-frameType option:selected"
   ).text();
 
   //store
-  customized_door_data.frame.type.name = $("#door-frameType option:selected").text();
+  customized_door_data.frame.type.name = $(
+    "#door-frameType option:selected"
+  ).text();
   customized_door_data.frame.type.value = selectedDoorFrameType;
 
   const doorFrameTypeOptionsDropdown = $("#door-frameTypeOptions");
@@ -430,9 +475,9 @@ $("#door-frameType").on("change", function () {
       }
 
       if (selectedDoorFrameType === "engineeringWood") {
-        $("#jamboptions").hide();
+        $("#jamboptions,#WallThicknessDiv").hide();
       } else {
-        $("#jamboptions").show();
+        $("#jamboptions,#WallThicknessDiv").show();
       }
     }
   }
@@ -561,7 +606,7 @@ $(document).on("change", "#door-frameSection", function () {
       parseInt(customized_door_data.wall.thickness) -
       parseInt(frameSectionExtract) +
       20;
-      $("#jambSizelbl").text("J" + customized_door_data.jamb.size);
+    $("#jambSizelbl").text("J" + customized_door_data.jamb.size);
   }
 
   let framesection3bDictName = selectedFrameSection?.replace("_3a", "_3b");
@@ -588,6 +633,11 @@ $(document).on("change", "#door-frameSection", function () {
             thresholdFull_1_Dict["_38_mm"]
           ] =
             selectedFrameSection === "38mm" ? 1 : 0;
+      }
+      if (selectedDoorFrameType === "engineeringWood") {
+        mesh_3a_90_60_frame.morphTargetInfluences[
+          frameSectionDict["M_3a_140_50_F"]
+        ] = 1;
       }
     } else if (
       selectedDoorFrameType === "laminateWrappingWallCase" ||
@@ -809,7 +859,9 @@ $(document).on("change", "#door-thickness", function () {
     ?.replace("DT_", "");
 
   //store
-  customized_door_data.door.thickness.name = $("#door-thickness option:selected")
+  customized_door_data.door.thickness.name = $(
+    "#door-thickness option:selected"
+  )
     .text()
     ?.replace("DT_", "");
   customized_door_data.door.thickness.value = selectedDoorThickness;
@@ -973,12 +1025,11 @@ $(document).on(
 
       architraveMesh.morphTargetInfluences[architraveDict["S60"]] =
         opt === "S60" ? 1 : 0;
-        if (scene.getObjectByName("3B")) {         
-          architrave3bMesh.morphTargetInfluences[architrave3bDict["S60"]] =
-            opt === "S60" ? 1 : 0;
-        }
-    } 
-    else if (selectedDoorFrame === "half") {
+      if (scene.getObjectByName("3B")) {
+        architrave3bMesh.morphTargetInfluences[architrave3bDict["S60"]] =
+          opt === "S60" ? 1 : 0;
+      }
+    } else if (selectedDoorFrame === "half") {
       const architraveDict =
         id === "door-frontArchitrave"
           ? mesh_half_architrave_front.morphTargetDictionary

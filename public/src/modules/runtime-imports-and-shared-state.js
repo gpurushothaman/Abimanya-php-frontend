@@ -31,6 +31,7 @@ let otherModelCategory = "";
 //3A Model
 let mesh_3a_90_60_frame = "";
 let mesh_3a_architrave_back = "";
+let mesh_3a_veneer_engineer_wood_architrave = "";
 let mesh_3a_architrave_front = "";
 let mesh_DoorLock = "";
 let mesh_Door = "";
