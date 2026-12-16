@@ -121,3 +121,16 @@ $(document).ready(function () {
     MODEL_SETTINGS?.["architraves"]?.architravesItems,
     "architraves"
   );
+
+$("#doorFramesAccordion,#doorThresholdAccordion,#door-orientation-accordion,#jamboptions,#doorJambSizeAccordion,#doorJambLocationAccordion,#architraveoptions,#doorArchitraveAccordion").click(function() {
+  if(doorOnlyStatus === true){
+    $("#doorOnly").trigger("click");
+  }
+});
+
+$("#thicknessBtn,#doorDesignAccordion").click(function() {
+  if(doorOnlyStatus === false){
+    $("#doorOnly").trigger("click");
+  }
+});
+

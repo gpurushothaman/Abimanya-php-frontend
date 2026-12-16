@@ -53,6 +53,8 @@
   $("#WallHeightSlider").on("input", function () {
     const value = parseFloat($(this).val());
     $("#wallHeightValue").text(value);
+    $("#WallHeightText").val("");
+    $("#WallHeightBtn").prop("disabled", true);
     
     //store
     customized_door_data.wall.height = value;
@@ -90,6 +92,8 @@
   $("#WallWidthSlider").on("input", function () {
     const value = parseFloat($(this).val());
     $("#wallWidthValue").text(value);
+    $("#WallWidthText").val("");
+    $("#WallWidthBtn").prop("disabled", true);
     let blend = (value - wallWidthMin) / (wallWidthMax - wallWidthMin);
 
      //store
@@ -120,6 +124,8 @@
   });
 
   $("#WallThicknessSlider").on("input", function () {
+    $("#WallThicknessText").val("");
+    $("#WallThicknessBtn").prop("disabled", true);
     adjustWallThicknessConfig($(this).val());
     changeWallThicknessFrameSectionReset();
   });

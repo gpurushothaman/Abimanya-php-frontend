@@ -166,7 +166,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
                 </div>
 
                 <!-- Category 2 -->
-                <div class="accordion-item">
+                <div class="accordion-item" id="doorDesignAccordion">
                   <h2 class="accordion-header">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#DoorDesignCollapse">
                       Designs
@@ -212,7 +212,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
                 </div>
 
                 <!-- Category 5 -->
-                <div class="accordion-item">
+                <div class="accordion-item" id="doorFramesAccordion">
                   <h2 class="accordion-header">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#DoorframeCollapse">
                       Frames
@@ -322,7 +322,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
                 </div>
 
                 <!-- Category 6 -->
-                <div class="accordion-item">
+                <div class="accordion-item" id="doorThresholdAccordion">
                   <h2 class="accordion-header">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#DoorThresholdCollapse">
                       Threshold
@@ -414,7 +414,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
 
           <div id="collapse3" class="accordion-collapse collapse"  data-bs-parent="#accordionList">
             <div class="accordion-body scroll-body">
-              <div class="accordion-item">
+              <div class="accordion-item" id="doorJambSizeAccordion">
                 <h2 class="accordion-header">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jambSizeCollapse">
                     Size
@@ -430,7 +430,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
                 </div>
               </div>
 
-              <div class="accordion-item">
+              <div class="accordion-item" id="doorJambLocationAccordion">
                 <h2 class="accordion-header">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jambLocationCollapse">
                     Location
@@ -464,7 +464,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
           <div id="collapse4" class="accordion-collapse collapse"  data-bs-parent="#accordionList">
             <div class="accordion-body scroll-body">
               <!-- Category 3 -->
-              <div class="accordion-item">
+              <div class="accordion-item" id="doorArchitraveAccordion">
                 <h2 class="accordion-header">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#architraveFrontBackCollapse">
                     Adjust Size ( Front / Back )
@@ -535,7 +535,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
         <!-- Category 3 -->
         <div class="accordion-item" id="doorThicknessOptions">
           <h2 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#thicknessCollapse">
+            <button id="thicknessBtn" class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#thicknessCollapse">
               Thickness Options
             </button>
           </h2>
