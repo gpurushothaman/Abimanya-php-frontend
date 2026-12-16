@@ -5343,7 +5343,7 @@ body:has(.register-page) *::-webkit-scrollbar {
 .enquiry-modal-heading p {
     margin: 0;
 
-    color: #858d7d;
+    color: #62a900;
     font-size: 12px;
     font-weight: 500;
 }
@@ -5439,7 +5439,7 @@ body:has(.register-page) *::-webkit-scrollbar {
 .enquiry-detail-section-heading h4 {
     margin: 0;
 
-    color: #34402d;
+    color: #402d2d;
 
     font-size: 14px;
     font-weight: 750;
@@ -5478,7 +5478,7 @@ body:has(.register-page) *::-webkit-scrollbar {
 }
 
 .enquiry-modal-detail-label {
-    color: #7c8575;
+    color: #4c8103;
 
     font-size: 12px;
     font-weight: 500;
@@ -5487,7 +5487,7 @@ body:has(.register-page) *::-webkit-scrollbar {
 }
 
 .enquiry-modal-detail-value {
-    color: #303b29;
+    color: #3b2929;
 
     font-size: 12px;
     font-weight: 700;
@@ -5517,7 +5517,7 @@ body:has(.register-page) *::-webkit-scrollbar {
 
 .enquiry-modal-details {
     scrollbar-width: thin;
-    scrollbar-color: #cbd5c0 #f5f7f2;
+    scrollbar-color: #62a900 #f5f7f2;
 }
 
 .enquiry-modal-details::-webkit-scrollbar {
@@ -5642,7 +5642,7 @@ body:has(.register-page) *::-webkit-scrollbar {
 }
 
 .enquiry-dimension-row .enquiry-modal-detail-label {
-    color: #858982 !important;
+    color: #4c8103 !important;
     font-size: 12px;
     font-weight: 400 !important;
     text-align: left;
