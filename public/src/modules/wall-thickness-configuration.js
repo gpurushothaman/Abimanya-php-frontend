@@ -1,6 +1,6 @@
   function adjustWallThicknessConfig(tvalue) {
     const value = parseFloat(tvalue);
-    $("#wallThicknessValue").text(value);
+    $("#wallThicknessValue").text(value);   
     let blend =
       (value - wallThicknessMin) / (wallThicknessMax - wallThicknessMin);
     wallBlendThickness = Math.max(0, Math.min(1, blend));
