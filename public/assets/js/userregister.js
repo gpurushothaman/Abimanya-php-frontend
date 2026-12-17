@@ -498,8 +498,7 @@ document.addEventListener("DOMContentLoaded", function () {
         setTimeout(() => {
           window.location.href = loginUrl;
         }, 2000);
-
-        console.log("PHP response:", response.data);
+      
       } catch (error) {
         console.error("Request failed:", error.response?.data || error.message);
       }

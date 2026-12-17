@@ -144,5 +144,4 @@ let STORE_CUSTOMIZED_DATA = {
 
 if(toolEditId){
 STORE_CUSTOMIZED_DATA = JSON.parse(editCartData.quotationData);
-console.log("print edit quotation data:=",STORE_CUSTOMIZED_DATA)
 }

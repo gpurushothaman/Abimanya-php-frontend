@@ -6,8 +6,7 @@ function loadAdjustableModel3a(object, objectReload) {
       object?.modelPath,
       (gltf) => {
         gltf.scene.traverse(function (child) {
-          if (child.isMesh) {
-            console.log("chid:", child.name);
+          if (child.isMesh) {    
             child.castShadow = true;
             child.receiveShadow = true;
             child.material.needsUpdate = true;
@@ -72,76 +71,6 @@ function loadAdjustableModel3a(object, objectReload) {
               mesh_wall.morphTargetInfluences[wallDict["height"]] =
                 wallBlendHeight;
             }
-
-
-
-            // if (child.name === "_3b_90_60_frame") {
-            //   child.visible = !doorOnlyStatus;
-            //   mesh_3a_90_60_frame = child;
-            //   const frameDict = mesh_3a_90_60_frame.morphTargetDictionary;
-            //   mesh_3a_90_60_frame.morphTargetInfluences[frameDict["width"]] =
-            //     wallBlendWidth;
-            //   mesh_3a_90_60_frame.morphTargetInfluences[frameDict["height"]] =
-            //     wallBlendHeight;
-            //   //
-            //   ADJUSTABLE_MODEL_SETTINGS.model3a.seamlessTextureMesh.push(
-            //     mesh_3a_90_60_frame
-            //   );
-            // } else if (child.name === "_3b_door_004") {
-            //   mesh_Door = child;
-            //   child.visible = false;
-
-            //   DOOR_MODELS["full"]["door"]["3A"]["plain"]["mesh"]?.push(child);
-            //   DOOR_MODELS["full"]["door"]["3A"]["plain"]["material"] =
-            //     child.material.clone();
-            //   const doorDict = mesh_Door.morphTargetDictionary;
-            //   mesh_Door.morphTargetInfluences[doorDict["width"]] =
-            //     wallBlendWidth;
-            //   mesh_Door.morphTargetInfluences[doorDict["height"]] =
-            //     wallBlendHeight;
-            //   //
-            //   ADJUSTABLE_MODEL_SETTINGS.model3a.doorTextureMesh.push(mesh_Door);
-            // } else if (child.name === "_3a_jamb") {
-            //   child.visible = !doorOnlyStatus;              
-            //   mesh_3a_jamb = child;
-            //   const jambDict = mesh_3a_jamb.morphTargetDictionary;
-            //   mesh_3a_jamb.morphTargetInfluences[jambDict["width"]] =
-            //     wallBlendWidth;
-            //   mesh_3a_jamb.morphTargetInfluences[jambDict["height"]] =
-            //     wallBlendHeight;
-            //   //
-            //   ADJUSTABLE_MODEL_SETTINGS.model3a.seamlessTextureMesh.push(
-            //     mesh_3a_jamb
-            //   );
-            // } else if (child.name === "_3b_threshold_") {
-            //   child.visible = !doorOnlyStatus;
-            //   mesh_3a_threshold = child;
-            //   child.visible = selectedDoorThreshold === "yes" ? true : false;
-            //   const thresholdDict = mesh_3a_threshold.morphTargetDictionary;
-            //   mesh_3a_threshold.morphTargetInfluences[thresholdDict["width"]] =
-            //     wallBlendWidth;
-            //   mesh_3a_threshold.morphTargetInfluences[thresholdDict["height"]] =
-            //     wallBlendHeight;
-            //   //
-            //   ADJUSTABLE_MODEL_SETTINGS.model3a.seamlessTextureMesh.push(
-            //     mesh_3a_threshold
-            //   );
-            // } else if (child.name === "wall_") {
-            //   child.visible = !doorOnlyStatus;
-            //   mesh_wall = child;
-            //   const wallDict = mesh_wall.morphTargetDictionary;
-            //   mesh_wall.morphTargetInfluences[wallDict["width"]] =
-            //     wallBlendWidth;
-            //   mesh_wall.morphTargetInfluences[wallDict["height"]] =
-            //     wallBlendHeight;
-            // }
-
-
-
-
-
-
-
           }
         });
 
@@ -164,7 +93,7 @@ function loadAdjustableModel3a(object, objectReload) {
               child.receiveShadow = true;
               child.material.needsUpdate = true;
 
-              if (child.name === "_1_architrave001") {
+              if (child.name === "_1_architrave001") {                
                 child.visible = false;
                 mesh_3a_veneer_engineer_wood_architrave = child;   
                 const veneerEnggArchitraveDict =

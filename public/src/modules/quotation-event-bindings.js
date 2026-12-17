@@ -5,8 +5,6 @@ if (submitBtn) {
     e.preventDefault();
 
     //Door customized data
-    console.log("door custom data:=", customized_door_data);
-
     // 2. Close the Bootstrap sidebar (offcanvas) smoothly when submitted
     const specPanelEl = document.getElementById("specPanel");
     if (specPanelEl && typeof bootstrap !== "undefined") {

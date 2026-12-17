@@ -65,11 +65,6 @@ $("#door-design").on("change", function () {
     });
   }
 
-  //3a jamb ( hide and show ) based on ( veneer , engineerwood config )
-  if (selectedDoorDesign !== "veneer") {
-    mesh_3a_jamb.visible = true;
-    mesh_3a_veneer_engineer_wood_architrave.visible = false;
-  }
 });
 
 $("#door-frames").on("change", function () {
@@ -328,26 +323,19 @@ $("#door-frameType").on("change", function () {
   //Veneer & engineeringWood jamblocation config
   if (selectedDoorFrameType === "engineeringWood") {
     //Reset the door to front
-    if (selectedJambLocation === "back") {
+    if (selectedJambLocation === "back") {     
       const setJambLoc = document.getElementById("jamb-location");
       setJambLoc.value = "front";
       setJambLoc.dispatchEvent(new Event("change", { bubbles: true }));
     }
 
     const setThickness = document.getElementById("WallThicknessSlider");
-    setThickness.value = "140";    
-    setThickness.dispatchEvent(
-      new Event("input", { bubbles: true })
-    );    
-
-    mesh_3a_architrave_front.visible = false;
-    mesh_3a_architrave_back.visible = false;
+    setThickness.value = "140";
+    setThickness.dispatchEvent(new Event("input", { bubbles: true }));
     mesh_3a_veneer_engineer_wood_architrave.visible = true;
-  }else{
+  } else {
     mesh_3a_veneer_engineer_wood_architrave.visible = false;
-    mesh_3a_architrave_front.visible = true;
-    mesh_3a_architrave_back.visible = true;    
-  } 
+  }
 
   STORE_CUSTOMIZED_DATA.frame["type"] = $(
     "#door-frameType option:selected"
@@ -636,8 +624,12 @@ $(document).on("change", "#door-frameSection", function () {
       }
       if (selectedDoorFrameType === "engineeringWood") {
         mesh_3a_90_60_frame.morphTargetInfluences[
+          frameSectionDict["Engineered_frame"]
+        ] = 1;
+        mesh_3a_90_60_frame.morphTargetInfluences[
           frameSectionDict["M_3a_140_50_F"]
         ] = 1;
+        mesh_3a_threshold.morphTargetInfluences[thresholdDict["M_3a_140_50_T"]] = 1;  
       }
     } else if (
       selectedDoorFrameType === "laminateWrappingWallCase" ||

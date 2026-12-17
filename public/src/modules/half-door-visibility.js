@@ -102,8 +102,7 @@ function halfDoorMeshVisible(paramsStorePreviousSelectedDoorModelType) {
             ?.mesh;
   }
 
-  if (doorMesh) {
-    console.log("en:=", doorMesh, DOOR_MODELS);
+  if (doorMesh) {   
     doorMesh.forEach((mesh) => {
       mesh.visible = true;
       let parent = mesh.parent;

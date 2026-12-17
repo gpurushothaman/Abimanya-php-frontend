@@ -93,9 +93,7 @@ async function takeTwoScreenshots() {
     camera.updateMatrixWorld(true);
 
     renderer.render(scene, camera);
-
-    //console.log("Front:", croppedFront);
-    //console.log("Back:", croppedBack);
+  
     productSaveToCart(croppedFront, croppedBack);
   } catch (error) {
     console.error("Screenshot Error:", error);
@@ -136,8 +134,7 @@ async function productSaveToCart(croppedFront, croppedBack) {
     }else{
       document.getElementById("formWarningAlert").classList.remove("d-none");
     }
-
-    console.log("track upload response:", response.data);
+  
   } catch (error) {
     console.error("Request failed:", error.response?.data || error.message);
     $loaderDiv.css("display", "none");

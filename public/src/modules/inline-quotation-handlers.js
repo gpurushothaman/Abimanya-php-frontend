@@ -290,9 +290,7 @@ async function executeEdit() {
 
       // CUSTOMIZATION 2: CLOSE LOADER LAST
       $loaderDiv.css("display", "none");
-      $("#loader1").css("display", "none");
-
-      console.log("Loader closed");
+      $("#loader1").css("display", "none");    
     }
 }
 

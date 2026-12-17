@@ -20,7 +20,7 @@ function changeAllObjectTexture() {
       selectedDoorActiveTab
     ]?.[selectedDoorSubDesign]?.[textureType]?.normalMapPath || "";
 
-  console.log("track:=", textureType, roughnessMapPath);
+
 
   let modelConfig = "";
 

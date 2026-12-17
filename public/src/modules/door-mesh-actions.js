@@ -5,8 +5,7 @@ function halfDoorMeshActions(actionName, selectedMesh) {
       mesh.morphTargetInfluences[meshDict["width"]] = wallBlendWidth;
       mesh.morphTargetInfluences[meshDict["height"]] = wallBlendHeight;
     });
-  } else if (actionName === "doorThickness") {
-    console.log("track door thick:=", selectedMesh);
+  } else if (actionName === "doorThickness") {    
     selectedMesh.forEach((mesh) => {
       const meshDict = mesh.morphTargetDictionary;
       //door thickness

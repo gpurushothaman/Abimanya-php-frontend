@@ -432,8 +432,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
                 },
             });
 
-            if (response.data.success) {
-                console.log("Quantity updated successfully");
+            if (response.data.success) {                
                 if (workType === "placeOrder") {
                     storeDeleteRow.remove();
                     storeDeleteRow = "";
@@ -441,9 +440,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
                     updateCartCount();
                     window.location.href = orderUrl;
                 }
-            }
-
-            console.log("track upload response:", response.data);
+            }          
         } catch (error) {
             console.error("Request failed:", error.response?.data || error.message);
         }
@@ -598,8 +595,7 @@ document.addEventListener("keydown", function(event) {
                 },
             });
 
-            if (response.data.success) {
-                console.log("Quantity deleted successfully");
+            if (response.data.success) {              
                 storeDeleteId = "";
                 if (storeDeleteRow) {
                     storeDeleteRow.remove();
@@ -615,9 +611,7 @@ document.addEventListener("keydown", function(event) {
                         window.location.reload();
                     }
                 }
-            }
-
-            console.log("track upload response:", response.data);
+            }          
         } catch (error) {
             console.error("Request failed:", error.response?.data || error.message);
             deleteModal.hidden = true;
@@ -956,42 +950,6 @@ document.addEventListener("keydown", function (event) {
         closeEnquiryModal();
     }
 });
-
-
-    // ==================================
-    // EXISTING PLACE ORDER VALIDATION
-    // ==================================
-
-    // document.querySelectorAll('.enquiry-order-button').forEach(function(button) {
-
-    //     button.addEventListener('click', function() {
-
-    //         const row = this.closest('.enquiry-row');
-
-    //         const quantityInput = row.querySelector('.enquiry-quantity');
-
-    //         const quantity = Number(quantityInput.value);
-
-    //         if (!Number.isInteger(quantity) || quantity < 1) {
-
-    //             alert('Please enter a valid quantity.');
-
-    //             quantityInput.focus();
-
-    //             return;
-
-    //         }
-
-    //         const enquiryNo = this.dataset.enquiryNo;
-
-    //         console.log({
-    //             enquiry_no: enquiryNo,
-    //             quantity: quantity
-    //         });
-
-    //     });
-
-    // });
 
 
     // Delete cart button

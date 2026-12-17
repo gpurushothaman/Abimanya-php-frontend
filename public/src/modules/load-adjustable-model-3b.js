@@ -1,4 +1,4 @@
-function loadAdjustableModel3b(object, objectReload) {
+function loadAdjustableModel3b(object, objectReload) {  
   const model = scene.getObjectByName(object?.modelName);
   if (typeof model === "undefined") {
     $loaderDiv.css("display", "flex");

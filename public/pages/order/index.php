@@ -433,8 +433,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
                 },
             });
 
-            if (response.data.success) {
-                console.log("Quantity updated successfully");
+            if (response.data.success) {                
                 if (workType === "placeOrder") {
                     storeDeleteRow.remove();
                     storeDeleteRow = "";
@@ -447,8 +446,6 @@ $_SESSION['user']['cartCount'] = (string)((int)($CarttotalRecords ?? 0));
                     }
                 }
             }
-
-            console.log("track upload response:", response.data);
         } catch (error) {
             console.error("Request failed:", error.response?.data || error.message);
         }

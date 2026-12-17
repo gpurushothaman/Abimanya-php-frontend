@@ -66,7 +66,7 @@ function changeTexture(
                 model?.materialRefModelName
               ]["plain"]["material"].clone();
           }
-          console.log("material:=", mesh.material);
+        
           if (mesh.material?.specularColor) {
             mesh.material.specularColor.set(0xffffff);
           }
@@ -95,8 +95,7 @@ function changeTexture(
         });
 
         //Jamb / architrave / frame / threshold
-        model.seamlessTextureMesh.forEach((mesh) => {
-          console.log("frame:=", mesh.material);
+        model.seamlessTextureMesh.forEach((mesh) => {         
           if (mesh.material?.specularColor) {
             mesh.material.specularColor.set(0xffffff);
           }
@@ -104,8 +103,7 @@ function changeTexture(
           if (selectedDoorDesign === "laminate") {
             if (mesh.material?.specularIntensity) {
               mesh.material.specularIntensity = 0.5;
-            }
-            console.log("laminate seamless:=", mesh.name);
+            }         
             mesh.material.roughnessMap = new THREE.TextureLoader().load(
               "models/doors/laminate/common/maps/frame_roughness.jpg",
               () => {

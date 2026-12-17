@@ -41,8 +41,6 @@
   ];
 
   try {
-    console.log("Loading JavaScript modules...");
-
     // Fetch modules in parallel.
     const responses = await Promise.all(
       order.map(async (file) => {
@@ -68,10 +66,7 @@
       )
       .join("\n");
 
-    console.log(
-      `Combined ${responses.length} JavaScript modules.`
-    );
-
+  
     // Execute the combined classic JavaScript.
     const script = document.createElement("script");
     script.type = "module";
@@ -80,7 +75,7 @@
 
     document.body.appendChild(script);
 
-    console.log("Combined JavaScript executed.");
+    console.log("executed.");
 
   } catch (error) {
     console.error("Runtime combination failed:", error);

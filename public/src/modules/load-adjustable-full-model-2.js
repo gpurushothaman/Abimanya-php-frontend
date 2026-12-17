@@ -6,8 +6,7 @@ function loadAdjustableModelFull_2(object, objectReload) {
       object?.modelPath,
       (gltf) => {
         gltf.scene.traverse(function (child) {
-          if (child.isMesh) {
-            console.log("child names:=", child.name);
+          if (child.isMesh) {     
             child.castShadow = true;
             child.receiveShadow = true;
             child.material.needsUpdate = true;

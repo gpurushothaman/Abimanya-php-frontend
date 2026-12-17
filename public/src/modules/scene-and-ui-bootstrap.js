@@ -1,5 +1,4 @@
 $(document).ready(function () {
-  console.log("new code");  
   let toolEditId = window.APP_CONFIG.toolEditId;
   const editCartData = window.APP_CONFIG.editCartData;
 

@@ -86,13 +86,6 @@ function resetDoorForChangedFrames(currentDoorFrame) {
           selectedDoorModelType
         ]?.mesh
       );
-
-      console.log(
-        "bug:=",
-        DOOR_MODELS?.[currentDoorFrame]?.["door"]?.[doorJambLoc]?.[
-          selectedDoorModelType
-        ]?.mesh
-      );
     }
   }
 }

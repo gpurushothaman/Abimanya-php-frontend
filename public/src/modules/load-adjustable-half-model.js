@@ -9,9 +9,7 @@ function loadAdjustableModelHalf(object, objectReload) {
           if (child.isMesh) {
             child.castShadow = true;
             child.receiveShadow = true;
-            child.material.needsUpdate = true;
-
-            console.log("half:=", child.name);
+            child.material.needsUpdate = true;          
 
             if (child.name === "_half_90_60_frame") {
               child.visible = !doorOnlyStatus;

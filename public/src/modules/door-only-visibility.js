@@ -23,8 +23,7 @@ function visibleDoorOnly(status, objectReload) {
     }
     if (
       selectedDoorFrameType === "solidWoodJamb" ||
-      selectedDoorFrameType === "solidWood" ||
-      selectedDoorFrameType === "engineeringWood"
+      selectedDoorFrameType === "solidWood"     
     ) {
       if (selectedJambLocation === "front") {
         modelConfig = ADJUSTABLE_MODEL_SETTINGS.model3a;        
@@ -52,10 +51,27 @@ function visibleDoorOnly(status, objectReload) {
         });
       }
     }
+    if (     
+      selectedDoorFrameType === "engineeringWood"
+    ) {
+      if (selectedJambLocation === "front") {
+        modelConfig = ADJUSTABLE_MODEL_SETTINGS.model3a;        
+        ["3a_veneer_engineer_wood_architrave"].map((sceneName) => {
+          let modelScene = scene.getObjectByName(sceneName);
+          if (modelScene) {
+            modelScene.traverse(function (child) {
+              if (child.isMesh) {
+                child.visible = !status;
+              }
+            });
+          }
+        });
+      }
+    }
   } else if (selectedDoorFrameRef === "half") {
     modelConfig = ADJUSTABLE_MODEL_SETTINGS.modelHalf;
   }
-  console.log("model config:=", modelConfig);
+  
   if (modelConfig) {
     const keepTargets = [
       "height",
@@ -81,8 +97,7 @@ function visibleDoorOnly(status, objectReload) {
             }
           }
 
-          if (meshNames.indexOf(child.name) === -1) {
-            console.log("fast track:=", meshNames, !status, child.name);           
+          if (meshNames.indexOf(child.name) === -1) {                   
             child.visible = !status;
           }
 
@@ -92,8 +107,7 @@ function visibleDoorOnly(status, objectReload) {
             }
           }
           //if the door frame is "no" door only present
-          if (selectedDoorFrame === "no") {
-            console.log("fast no:=", meshNames, !status, child.name);
+          if (selectedDoorFrame === "no") {        
             if (meshNames.indexOf(child.name) !== -1) {
               if (child.visible === false) {
                 child.visible = true;
@@ -105,8 +119,13 @@ function visibleDoorOnly(status, objectReload) {
 
       if(selectedDoorFrameType === "engineeringWood" && selectedDoorDesign === "veneer"){
         mesh_3a_jamb.visible = false;
+        scene.getObjectByName("3a_front_architrave").visible = false;
+        scene.getObjectByName("3a_back_architrave").visible = false;
         const frameSectionDict = mesh_3a_90_60_frame.morphTargetDictionary;
-        mesh_3a_90_60_frame.morphTargetInfluences[frameSectionDict["M_3a_140_50_F"]] = 1;       
+        const thresholdDict = mesh_3a_threshold.morphTargetDictionary;
+        mesh_3a_90_60_frame.morphTargetInfluences[frameSectionDict["Engineered_frame"]] = 1;    
+        mesh_3a_90_60_frame.morphTargetInfluences[frameSectionDict["M_3a_140_50_F"]] = 1;   
+        mesh_3a_threshold.morphTargetInfluences[thresholdDict["M_3a_140_50_T"]] = 1;         
       }
     }
   }
