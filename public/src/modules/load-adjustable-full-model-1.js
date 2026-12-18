@@ -21,19 +21,23 @@ function loadAdjustableModelFull_1(object, objectReload) {
               mesh_full_1_frame.morphTargetInfluences[
                 framefull_1_Dict["height"]
               ] = wallBlendHeight;
+              mesh_full_1_frame.morphTargetInfluences[framefull_1_Dict["thickness"]] =
+                wallBlendThickness;
               //
               ADJUSTABLE_MODEL_SETTINGS.modelFull_1.seamlessTextureMesh.push(
                 mesh_full_1_frame
               );
             } else if (child.name === "wall_001") {
               child.visible = !doorOnlyStatus;
-              mesh_full_1_wall = child;
-              const full_1_wallDict = mesh_full_1_wall.morphTargetDictionary;
+              mesh_full_1_wall = child;             
+              const full_1_wallDict = mesh_full_1_wall.morphTargetDictionary;            
               mesh_full_1_wall.morphTargetInfluences[full_1_wallDict["width"]] =
                 wallBlendWidth;
               mesh_full_1_wall.morphTargetInfluences[
                 full_1_wallDict["height"]
-              ] = wallBlendHeight;
+              ] = wallBlendHeight;             
+              mesh_full_1_wall.morphTargetInfluences[full_1_wallDict["_3b_thickness"]] =
+                wallBlendThickness;
             } else if (child.name === "_1_architrave001") {
               child.visible = !doorOnlyStatus;
               mesh_full_1_architrave = child;
@@ -45,6 +49,8 @@ function loadAdjustableModelFull_1(object, objectReload) {
               mesh_full_1_architrave.morphTargetInfluences[
                 architravefull_1_Dict["height"]
               ] = wallBlendHeight;
+              mesh_full_1_architrave.morphTargetInfluences[architravefull_1_Dict["thickness"]] =
+              wallBlendThickness;
               //
               ADJUSTABLE_MODEL_SETTINGS.modelFull_1.seamlessTextureMesh.push(
                 mesh_full_1_architrave
@@ -97,6 +103,8 @@ function loadAdjustableModelFull_1(object, objectReload) {
               mesh_full_1_threshold.morphTargetInfluences[
                 thresholdfull_1_Dict["height"]
               ] = wallBlendHeight;
+              mesh_full_1_threshold.morphTargetInfluences[thresholdfull_1_Dict["thickness"]] =
+              wallBlendThickness;
               //
               ADJUSTABLE_MODEL_SETTINGS.modelFull_1.seamlessTextureMesh.push(
                 mesh_full_1_threshold

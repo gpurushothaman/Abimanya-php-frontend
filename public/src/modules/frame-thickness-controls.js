@@ -56,6 +56,8 @@ function changeWallThicknessFrameSectionReset() {
         );
       }
     });
+     //Default first option choosing for back architrave
+     doorFrameSectionDropdown.prop("selectedIndex", 1);
   }
 
   if (
@@ -67,6 +69,13 @@ function changeWallThicknessFrameSectionReset() {
     const doorBackArchitraveDropdown = $("#door-backArchitrave");
     doorFrontArchitraveDropdown.empty();
     doorBackArchitraveDropdown.empty();
+
+    doorFrontArchitraveDropdown.append(
+      `<option value="" selected disabled>Select Value</option>`
+    );
+    doorBackArchitraveDropdown.append(
+      `<option value="" selected disabled>Select Value</option>`
+    );    
 
     const architravefull_2_Dict = mesh_full_2_architrave.morphTargetDictionary;
     mesh_full_2_architrave.morphTargetInfluences[
