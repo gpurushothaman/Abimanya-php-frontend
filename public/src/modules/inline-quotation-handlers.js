@@ -325,7 +325,7 @@ renderer.toneMapping = THREE.LinearToneMapping;
 container.appendChild(renderer.domElement);
 
 scene = new THREE.Scene();
-scene.background = switchMode ? new THREE.Color(0xececec) : new THREE.Color(0x1e211d);
+scene.background = new THREE.Color(0xececec);
 
 new RGBELoader().load("./test.hdr", (texture) => {
   texture.mapping = THREE.EquirectangularReflectionMapping;
