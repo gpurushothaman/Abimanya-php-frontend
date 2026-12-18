@@ -38,9 +38,8 @@
         wrapper.style.marginRight = style.marginRight;
         wrapper.style.marginBottom = style.marginBottom;
         wrapper.style.marginLeft = style.marginLeft;
-
-        trigger.style.width = '100%';
-        trigger.style.backgroundColor = '#ffffff';
+trigger.style.width = '100%';
+trigger.style.removeProperty('background-color');
     }
 
     function closeDropdown() {
