@@ -41,13 +41,30 @@
 
   //Theme mode
   $("#switchMode").on("click", function () {
+
     if (switchMode) {
-      scene.background = new THREE.Color(0x454545);
+        // Dark Theme
+        scene.background = new THREE.Color(0x1e211d);
+
+        document.body.classList.add("dark-theme");
+
+        $("#themeIcon")
+            .removeClass("bi-sun-fill")
+            .addClass("bi-moon-fill");
+
     } else {
-      scene.background = new THREE.Color(0xececec);
+        // White Theme
+        scene.background = new THREE.Color(0xececec);
+
+        document.body.classList.remove("dark-theme");
+
+        $("#themeIcon")
+            .removeClass("bi-moon-fill")
+            .addClass("bi-sun-fill");
     }
+
     switchMode = !switchMode;
-  });
+});
 
   //Door only mode
   $("#doorOnly").on("click", function () {
