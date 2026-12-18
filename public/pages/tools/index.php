@@ -137,7 +137,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
                     <div class="accordion-body">
                       <div class="mb-3">
                         <select class="form-select custom-input" id="door-locations">
-                          <option selected>Select door location</option>
+                          <option selected disabled>Select door location</option>
                           <option value="Main Entrance Door">
                             Main Entrance Door
                           </option>
@@ -226,7 +226,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
                           Frame:
                         </label>
                         <select class="form-select custom-input" id="door-frames">
-                          <option selected>Select Frame</option>
+                          <option selected disabled>Select Frame</option>
                           <option value="full">No</option>
                           <option value="half">Half</option>
                           <option value="full" selected>Full</option>
@@ -248,6 +248,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
 
                               <div class="input-group">
                                 <input type="text" class="form-control" placeholder="" value="" id="WallHeightText" />
+                                <span id="WallHeightError" style="color: red; display: none;"></span>
                                 <button class="btn btn-primary" type="button" id="WallHeightBtn" disabled>
                                   ➜
                                 </button>
@@ -265,6 +266,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
 
                               <div class="input-group">
                                 <input type="text" class="form-control" placeholder="" value="" id="WallWidthText" />
+                                <span id="WallWidthError" style="color: red; display: none;"></span>
                                 <button class="btn btn-primary" type="button" id="WallWidthBtn" disabled>
                                   ➜
                                 </button>
@@ -282,6 +284,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
 
                               <div class="input-group">
                                 <input type="text" class="form-control" placeholder="" value="" id="WallThicknessText" />
+                                <span id="WallThicknessError" style="color: red; display: none;"></span>
                                 <button class="btn btn-primary" type="button" id="WallThicknessBtn" disabled>
                                   ➜
                                 </button>

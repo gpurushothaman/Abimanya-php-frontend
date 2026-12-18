@@ -17135,6 +17135,16 @@ export default {
                 ],
               },
             },
+            veneerProfileWrappingTeakWallCase: {
+              "45mm": {
+                dropdownItems: [
+                  {
+                    itmName: "L 60x80",
+                    itmValue: "L 60x80",
+                  },
+                ],
+              },
+            },
           },
           royalPaint: {
             solidWood: {

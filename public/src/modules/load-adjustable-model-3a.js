@@ -1,4 +1,4 @@
-function loadAdjustableModel3a(object, objectReload) {
+function loadAdjustableModel3a(object, objectReload) {  
   const model = scene.getObjectByName(object?.modelName);
   if (typeof model === "undefined") {
     $loaderDiv.css("display", "flex");
@@ -224,7 +224,11 @@ function loadAdjustableModel3a(object, objectReload) {
 
       setTimeout(function () {
         changeAllObjectTexture();
-        visibleDoorOnly(doorOnlyStatus, objectReload);
+        if(selectedDoorFrameText === "No"){
+          visibleDoorOnly(true, objectReload);
+        }else{
+          visibleDoorOnly(doorOnlyStatus, objectReload);             
+        }
       }, 300);
     }
   }

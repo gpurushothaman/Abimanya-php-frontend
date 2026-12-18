@@ -30,5 +30,10 @@
         );
       });
     }
+
+    //Value and name store to data
+    customized_door_data.door.models.name = doorModelsDropdown.find("option:selected").text();
+    customized_door_data.door.models.value = doorModelsDropdown.val();
+
   }
 

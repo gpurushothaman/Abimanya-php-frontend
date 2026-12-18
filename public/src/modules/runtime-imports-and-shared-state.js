@@ -91,6 +91,7 @@ let wallBlendHeight = Math.max(0, Math.min(1, blendHeightVal)),
 let selectedFrameSection = "";
 let selectedDoorThickness = "";
 let selectedJambLocation = "front";
+let selectedDoorFrameText = "Full";
 
 //Store Customized - Work
 let customized_door_data = {
@@ -107,8 +108,8 @@ let customized_door_data = {
   frame: {
     frame: { name:"Full", value:"full" },
     type: { name:"Solid Wood Jamb", value:"solidWoodJamb" },
-    typeOption: { name: "African Teak", value:"Africanteak" },
-    section: { name:"90 x 60", value:"SAT_3a_90_60_F" }
+    typeOption: { name: "", value:"" },
+    section: { name:"", value:"" }
   },
   wall:{
     height:"2100",

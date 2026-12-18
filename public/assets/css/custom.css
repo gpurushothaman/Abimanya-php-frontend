@@ -7730,4 +7730,7 @@ a:focus {
 }
 
 
-
+/*invalid input*/
+.invalid-input{
+  border : 0.8px solid rgb(255 0 0) !important;
+}

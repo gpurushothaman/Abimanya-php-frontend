@@ -115,7 +115,6 @@ async function productSaveToCart(croppedFront, croppedBack) {
     ...(toolEditId && { _id: toolEditId })
   };
   
-
   try {
     const response = await axios.post(addToCartUrl, formData, {
       headers: {

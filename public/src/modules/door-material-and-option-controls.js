@@ -1,5 +1,11 @@
 $("#door-design").on("change", function () {
   selectedDoorDesign = $(this).val();
+  //validation
+  if (selectedDoorDesign) {
+    $(this).removeClass("invalid-input");
+  } else {
+    $(this).addClass("invalid-input");
+  }
   STORE_CUSTOMIZED_DATA.door_design["design"] = $(
     "#door-design option:selected"
   ).text();
@@ -18,6 +24,14 @@ $("#door-design").on("change", function () {
   subDesignDropdown.empty();
   doorModelsDropdown.empty();
   doorShadesDropdown.empty();
+  customized_door_data.door.subDesign.name =
+    customized_door_data.door.subDesign.value = "";
+  customized_door_data.door.models.name =
+    customized_door_data.door.models.value = "";
+  customized_door_data.door.shades.name =
+    customized_door_data.door.shades.value = "";
+  customized_door_data.frame.type.name = customized_door_data.frame.type.value =
+    "";
 
   //depends dropdown settings
   const doorFrameTypeOptionsDropdown = $("#door-frameTypeOptions");
@@ -64,7 +78,6 @@ $("#door-design").on("change", function () {
       );
     });
   }
-
 });
 
 $("#door-frames").on("change", function () {
@@ -72,10 +85,9 @@ $("#door-frames").on("change", function () {
   selectedDoorFrame = $(this).val();
 
   //Simple to work ( No - option )
-  let selectedDoorFrameText = $(this).find("option:selected").text();
+  selectedDoorFrameText = $(this).find("option:selected").text();
   if (selectedDoorFrameText === "No") {
     $("#doorOnly").hide();
-    $("#doorOnly").trigger("click");
   } else {
     $("#doorOnly").show();
   }
@@ -96,6 +108,9 @@ $("#door-frames").on("change", function () {
   const doorFrameSectionDropdown = $("#door-frameSection");
   doorFrameSectionDropdown.empty();
   $("#door-thickness").val("");
+  //Value and name store to data
+  customized_door_data.door.thickness.name =
+    customized_door_data.door.thickness.value = "";
   resetDoorForChangedFrames(selectedDoorFrame);
 
   if (selectedDoorFrame === "full") {
@@ -214,6 +229,8 @@ $("#door-frames").on("change", function () {
         `<option value="${door?.itmValue}">${door?.itmName}</option>`
       );
     });
+    //Default first option choosing for frame-type
+    doorFrameTypeDropdown.prop("selectedIndex", 1);
   }
 
   if (selectedDoorFrame === "half" && selectedDoorFrameText !== "No") {
@@ -255,6 +272,10 @@ $("#door-frames").on("change", function () {
     $("#doorThicknessOptions").hide();
     camera.position.set(0, 0, 5);
   }
+
+  setTimeout(() => {
+    doorFrameTypeDropdown.trigger("change");
+  }, 500);
 });
 
 $("#door-orientation").on("change", function () {
@@ -320,10 +341,17 @@ $("#door-threshold").on("change", function () {
 $("#door-frameType").on("change", function () {
   selectedDoorFrameType = $(this).val();
 
+  //validation
+  if ($(this).val()) {
+    $(this).removeClass("invalid-input");
+  } else {
+    $(this).addClass("invalid-input");
+  }
+
   //Veneer & engineeringWood jamblocation config
   if (selectedDoorFrameType === "engineeringWood") {
     //Reset the door to front
-    if (selectedJambLocation === "back") {     
+    if (selectedJambLocation === "back") {
       const setJambLoc = document.getElementById("jamb-location");
       setJambLoc.value = "front";
       setJambLoc.dispatchEvent(new Event("change", { bubbles: true }));
@@ -371,13 +399,18 @@ $("#door-frameType").on("change", function () {
         `<option value="${door?.itmValue}">${door?.itmName}</option>`
       );
     });
+
+    //Default first option choosing for frame-type options
+    doorFrameTypeOptionsDropdown.prop("selectedIndex", 1);
   }
 
   //half
   if (selectedDoorFrame === "half") {
     const architraveDict = mesh_half_architrave_front.morphTargetDictionary;
     const architraveMesh = mesh_half_architrave_front;
-    architraveMesh.morphTargetInfluences[architraveDict["S_60"]] = 0;
+    if (architraveDict) {
+      architraveMesh.morphTargetInfluences[architraveDict["S_60"]] = 0;
+    }
   }
 
   //full -> laminatewrapping
@@ -464,11 +497,16 @@ $("#door-frameType").on("change", function () {
 
       if (selectedDoorFrameType === "engineeringWood") {
         $("#jamboptions,#WallThicknessDiv").hide();
+      } else if (selectedDoorFrameText === "No") {
+        $("#jamboptions").hide();
       } else {
         $("#jamboptions,#WallThicknessDiv").show();
       }
     }
   }
+  setTimeout(() => {
+    doorFrameTypeOptionsDropdown.trigger("change");
+  }, 500);
 });
 
 $(document).on("change", "#door-frameSection", function () {
@@ -629,7 +667,9 @@ $(document).on("change", "#door-frameSection", function () {
         mesh_3a_90_60_frame.morphTargetInfluences[
           frameSectionDict["M_3a_140_50_F"]
         ] = 1;
-        mesh_3a_threshold.morphTargetInfluences[thresholdDict["M_3a_140_50_T"]] = 1;  
+        mesh_3a_threshold.morphTargetInfluences[
+          thresholdDict["M_3a_140_50_T"]
+        ] = 1;
       }
     } else if (
       selectedDoorFrameType === "laminateWrappingWallCase" ||
@@ -753,6 +793,12 @@ $(document).on("change", "#door-frameSection", function () {
 });
 
 $(document).on("change", "#door-thickness", function () {
+  //validation
+  if ($(this).val()) {
+    $(this).removeClass("invalid-input");
+  } else {
+    $(this).addClass("invalid-input");
+  }
   //Door front/back
   let doorJambLoc = selectedJambLocation === "front" ? "3A" : "3B";
   //3a
@@ -1043,6 +1089,12 @@ $(document).on(
 
 $("#door-frameTypeOptions").on("change", function () {
   selectedDoorFrameTypeOption = $(this).val();
+  //validation
+  if ($(this).val()) {
+    $(this).removeClass("invalid-input");
+  } else {
+    $(this).addClass("invalid-input");
+  }
   STORE_CUSTOMIZED_DATA.frame["Section"] = $(
     "#door-frameTypeOptions option:selected"
   ).text();
@@ -1111,6 +1163,10 @@ $("#door-frameTypeOptions").on("change", function () {
         );
       }
     });
+
+    //Default first option choosing for frame-section
+    doorFrameSectionDropdown.prop("selectedIndex", 1);
+    doorFrameSectionDropdown.trigger("change");
   }
 
   //Front / back architrave options
@@ -1118,7 +1174,7 @@ $("#door-frameTypeOptions").on("change", function () {
   doorFrontArchitraveDropdown.empty();
   // Add default option
   doorFrontArchitraveDropdown.append(
-    `<option value="" selected >Select Value</option>`
+    `<option value="" selected disabled>Select Value</option>`
   );
   let loadFrontArchitraveMdlItems =
     MODEL_SETTINGS?.frames?.UIItems?.[selectedDoorFrame]?.frontArchitrave?.[
@@ -1132,13 +1188,22 @@ $("#door-frameTypeOptions").on("change", function () {
         `<option value="${door?.itmValue}">${door?.itmName}</option>`
       );
     });
+    //Default first option choosing for front architrave
+    doorFrontArchitraveDropdown.prop("selectedIndex", 1);
+
+    //Value and name store to data
+    customized_door_data.architrave.front.name = doorFrontArchitraveDropdown
+      .find("option:selected")
+      .text();
+    customized_door_data.architrave.front.value =
+      doorFrontArchitraveDropdown.val();
   }
 
   const doorBackArchitraveDropdown = $("#door-backArchitrave");
   doorBackArchitraveDropdown.empty();
   // Add default option
   doorBackArchitraveDropdown.append(
-    `<option value="" selected>Select Value</option>`
+    `<option value="" selected disabled>Select Value</option>`
   );
   let loadBackArchitraveMdlItems =
     MODEL_SETTINGS?.frames?.UIItems?.[selectedDoorFrame]?.backArchitrave?.[
@@ -1152,13 +1217,32 @@ $("#door-frameTypeOptions").on("change", function () {
         `<option value="${door?.itmValue}">${door?.itmName}</option>`
       );
     });
+    //Default first option choosing for back architrave
+    doorBackArchitraveDropdown.prop("selectedIndex", 1);
+
+    //Value and name store to data
+    customized_door_data.architrave.back.name = doorBackArchitraveDropdown
+      .find("option:selected")
+      .text();
+    customized_door_data.architrave.back.value =
+      doorBackArchitraveDropdown.val();
   }
 });
 
 $("#door-subdesign").on("change", function () {
+  //validation
+  if ($(this).val()) {
+    $(this).removeClass("invalid-input");
+  } else {
+    $(this).addClass("invalid-input");
+  }
+
   if (selectedDoorDesign === "veneer") {
     const unavailableForVeneer = ["DT_32", "DT_35", "DT_38"];
     $("#door-thickness").val(""); // reset selection
+    //Value and name store to data
+    customized_door_data.door.thickness.name =
+      customized_door_data.door.thickness.value = "";
     $("#door-thickness option").each(function () {
       const v = $(this).val();
       if (unavailableForVeneer.includes(v)) {
@@ -1214,6 +1298,9 @@ $("#door-subdesign").on("change", function () {
     //Doorthickness config
     const disabledDoorThickness = ["DT_32", "DT_35", "DT_38"];
     $("#door-thickness").val("");
+    //Value and name store to data
+    customized_door_data.door.thickness.name =
+      customized_door_data.door.thickness.value = "";
     $("#door-thickness option").each(function () {
       const optionValue = $(this).val();
 
@@ -1280,6 +1367,9 @@ $("#door-subdesign").on("change", function () {
         "DT_50",
       ];
       $("#door-thickness").val("");
+      //Value and name store to data
+      customized_door_data.door.thickness.name =
+        customized_door_data.door.thickness.value = "";
       $("#door-thickness option").each(function () {
         const optionValue = $(this).val();
 
@@ -1291,6 +1381,9 @@ $("#door-subdesign").on("change", function () {
       });
     } else {
       $("#door-thickness").val("");
+      //Value and name store to data
+      customized_door_data.door.thickness.name =
+        customized_door_data.door.thickness.value = "";
       $("#door-thickness option").each(function () {
         const optionValue = $(this).val();
         $(this).prop("disabled", true);
@@ -1329,6 +1422,9 @@ $("#door-subdesign").on("change", function () {
   } else {
     //Doorthickness config
     $("#door-thickness").val("");
+    //Value and name store to data
+    customized_door_data.door.thickness.name =
+      customized_door_data.door.thickness.value = "";
     $("#door-thickness option").each(function () {
       const optionValue = $(this).val();
       $(this).prop("disabled", false);

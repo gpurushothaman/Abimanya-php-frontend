@@ -65,6 +65,10 @@ function loadDoorShades(shadeItems) {
     selectedDoorActiveTab = "models";
     changeAllObjectTexture();
   }
+
+  //Value and name store to data
+  customized_door_data.door.shades.name = doorShadesDropdown.find("option:selected").text();
+  customized_door_data.door.shades.value = doorShadesDropdown.val();
 }
 
 $("#door-models").on("change", function () {  

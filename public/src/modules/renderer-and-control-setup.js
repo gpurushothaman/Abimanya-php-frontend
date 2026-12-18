@@ -31,6 +31,12 @@
     STORE_CUSTOMIZED_DATA.door_location["location"] = selectedDoorLocation = $(this).val();
     customized_door_data.door.location.name = selectedDoorLocation;
     customized_door_data.door.location.value = selectedDoorLocation;
+    //validation
+    if($(this).val()){
+      $(this).removeClass("invalid-input");
+    }else{
+      $(this).addClass("invalid-input");
+    }
   });
 
   //Theme mode

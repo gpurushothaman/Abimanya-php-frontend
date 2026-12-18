@@ -122,9 +122,10 @@ $(document).ready(function () {
   );
 
 $("#doorFramesAccordion,#doorThresholdAccordion,#door-orientation-accordion,#jamboptions,#doorJambSizeAccordion,#doorJambLocationAccordion,#architraveoptions,#doorArchitraveAccordion").click(function() {
+  if(this.id === "doorFramesAccordion" && customized_door_data.frame.frame.name !== "No"){
   if(doorOnlyStatus === true){
     $("#doorOnly").trigger("click");
-  }
+  }}
 });
 
 $("#thicknessBtn,#doorDesignAccordion").click(function() {
@@ -132,4 +133,3 @@ $("#thicknessBtn,#doorDesignAccordion").click(function() {
     $("#doorOnly").trigger("click");
   }
 });
-
