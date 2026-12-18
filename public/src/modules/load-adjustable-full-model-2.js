@@ -105,6 +105,7 @@ function loadAdjustableModelFull_2(object, objectReload) {
           $loaderDiv.css("display", "none");
           halfDoorMeshVisible("");
           changeAllObjectTexture();
+          changeWallThicknessFrameSectionReset();
         }, 300);
       },
       (xhr) => {
@@ -124,6 +125,7 @@ function loadAdjustableModelFull_2(object, objectReload) {
       setTimeout(function () {
         changeAllObjectTexture();
         visibleDoorOnly(doorOnlyStatus, objectReload);
+        changeWallThicknessFrameSectionReset();
       }, 300);
     }
   }

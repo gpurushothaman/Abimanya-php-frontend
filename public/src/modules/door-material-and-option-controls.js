@@ -1169,6 +1169,8 @@ $("#door-frameTypeOptions").on("change", function () {
     doorFrameSectionDropdown.trigger("change");
   }
 
+if(selectedDoorFrameType !== "laminateWrappingWallCase" &&
+  selectedDoorFrameType !== "veneerProfileWrappingTeakWallCase"){
   //Front / back architrave options
   const doorFrontArchitraveDropdown = $("#door-frontArchitrave");
   doorFrontArchitraveDropdown.empty();
@@ -1227,6 +1229,7 @@ $("#door-frameTypeOptions").on("change", function () {
     customized_door_data.architrave.back.value =
       doorBackArchitraveDropdown.val();
   }
+}
 });
 
 $("#door-subdesign").on("change", function () {

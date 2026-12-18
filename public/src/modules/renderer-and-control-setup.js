@@ -149,8 +149,8 @@
   $("#WallThicknessSlider").on("input", function () {
     $("#WallThicknessText").val("");
     $("#WallThicknessBtn").prop("disabled", true);
-    adjustWallThicknessConfig($(this).val());
     changeWallThicknessFrameSectionReset();
+    adjustWallThicknessConfig($(this).val());    
   });
 
   $("#WallHeightText").on("keypress", function (e) {
