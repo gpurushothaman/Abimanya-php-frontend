@@ -178,6 +178,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
 
                                         <i class="bi bi-basket2 delete-cart-button"></i>
                                         <a href="<?= $editUrl; ?>"><i class="bi bi-pencil"></i></a>
+                                        <i class="bi bi-copy copy-button"></i>
                                     </td>
                                 </tr>
 
@@ -330,6 +331,7 @@ $_SESSION['user']['cartCount'] = (string)((int)($totalRecords ?? 0));
     window.APP_CONFIG = <?= json_encode([
                             'updateCartQuantity' => rtrim(getenv('APP_API_URL'), '/') . '/cart',
                             'bulkOrder' => rtrim(getenv('APP_API_URL'), '/') . '/cart/bulk-order',
+                            'copyOrder' => rtrim(getenv('APP_API_URL'), '/') . '/cart/copy-order',
                             'api_token' => $_SESSION['api_token'] ?? null,
                             'cartCount' => $_SESSION['user']['cartCount'] ?? 0,
                             'orderUrl' => htmlspecialchars(url('order')),
@@ -1034,5 +1036,37 @@ document.addEventListener("keydown", function (event) {
             }
         }
 
+    });
+
+
+    // Copy product
+    document.querySelectorAll('.copy-button').forEach(function(button) {
+        button.addEventListener('click',async function(e) {
+            const row = e.target.closest('.enquiry-row');
+            const _id = row.querySelector('.cart-item-id').value;  
+
+            const {
+                copyOrder,
+                api_token               
+            } = window.APP_CONFIG;
+
+            try {
+                const response = await axios.post(copyOrder, {
+                    _id
+                }, {
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${api_token}`,
+                    },
+                });
+
+                if (response.data.success) {
+                    window.location.reload();
+                }
+
+            } catch (error) {
+                console.error("Bulk order error:", error);
+            }            
+        });
     });
 </script>

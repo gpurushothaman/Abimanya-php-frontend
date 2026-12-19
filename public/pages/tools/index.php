@@ -309,7 +309,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
                             Doors With Frame:
                           </label>
                           <select class="form-select custom-input mb-3" id="door-withframe">
-                            <option selected>Select Option</option>
+                            <option selected value="" disabled>Select Option</option>
                             <option value="edgeBanding">
                               Edge Banding
                             </option>
