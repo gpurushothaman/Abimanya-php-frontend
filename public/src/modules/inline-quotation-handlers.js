@@ -252,6 +252,12 @@ async function executeEdit() {
       );
 
       await setDropdownValue(
+        'door-withframe',
+        EDIT_DATA?.frame?.doorWithFrame?.value,
+        $loaderDiv
+      );
+
+      await setDropdownValue(
           'door-threshold',
           EDIT_DATA?.door?.threshold?.value,
           $loaderDiv
@@ -280,6 +286,10 @@ async function executeEdit() {
           EDIT_DATA?.door?.thickness?.value,
           $loaderDiv
       );
+
+      if(EDIT_DATA.frame.frame.name !== "No"){   
+          $("#doorOnly").trigger("click");    
+      }
 
 
       console.log("All dropdowns completed");

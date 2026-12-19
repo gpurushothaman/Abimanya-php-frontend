@@ -48,6 +48,14 @@ if (submitBtn) {
       $("#door-frameTypeOptions").addClass("invalid-input");
 
       return;
+    } else if (!customized_door_data?.frame?.doorWithFrame?.value) {
+      //Door door with frame validation
+      if (!$("#DoorframeCollapse").hasClass("show")) {
+        $("#DoorframeCollapse").collapse("show");
+      }
+      $("#door-withframe").addClass("invalid-input");
+
+      return;
     } else if (!customized_door_data?.door?.thickness?.value) {
       //Door door thickness option validation
       if (!$("#thicknessCollapse").hasClass("show")) {

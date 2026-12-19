@@ -12,6 +12,7 @@ const $loaderDiv = $("#loader");
 let doorOnlyStatus = true;
 let switchMode = true;
 let selectedDoorLocation = "";
+let selectedDoorWithFrame = "";
 let selectedDoorDesign = "laminate";
 let selectedDoorSubDesign = "elite";
 let selectedDoorModelType = "LE_1";
@@ -109,7 +110,8 @@ let customized_door_data = {
     frame: { name:"Full", value:"full" },
     type: { name:"Solid Wood Jamb", value:"solidWoodJamb" },
     typeOption: { name: "", value:"" },
-    section: { name:"", value:"" }
+    section: { name:"", value:"" },
+    doorWithFrame : { name:"", value:"" }
   },
   wall:{
     height:"2100",

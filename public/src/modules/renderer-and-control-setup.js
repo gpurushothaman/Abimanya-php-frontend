@@ -39,6 +39,19 @@
     }
   });
 
+  //Door with frame
+  $("#door-withframe").on("change", function () {    
+    selectedDoorWithFrame = $(this).val();
+    customized_door_data.frame.doorWithFrame.name = selectedDoorWithFrame;
+    customized_door_data.frame.doorWithFrame.value = selectedDoorWithFrame;
+    //validation
+    if($(this).val()){
+      $(this).removeClass("invalid-input");
+    }else{
+      $(this).addClass("invalid-input");
+    }
+  });
+
   //Theme mode
   $("#switchMode").on("click", function () {
 
