@@ -8138,38 +8138,337 @@ body.dark-theme #specPanel .invalid-input-label {
     transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
 }
 
+                           
 
 
 
-/* Keep existing tool controls visible above loader */
 
-.logo-top-right,
-.logo-bottom-right,
-.floating-ui,
-.spec-icon,
-.up-arrow,
-#specPanel {
-    z-index: 1100 !important;
+         
+                                          /* =========================================
+                                             THIYAGUU - LOADINGEDIT RETURN TOOLPAGE
+                                            ========================================= */
+
+
+/* =========================================
+   ABIMANYA FULL SCREEN DOOR LOADER
+   ========================================= */
+
+/* Full-screen loader overlay */
+#loader1 {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+
+    background: #f4f6f1 !important;
+
+    z-index: 99999 !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+
+    opacity: 1 !important;
+    visibility: visible;
+    transition: none !important;
 }
-/* REMOVE EXTRA LOADING SPINNERS */
-#loader1 .spinner-border {
-    display: inline-block !important;
+
+/* Loader content alignment */
+.abimanya-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    text-align: center;
 }
 
-/* Hide other Bootstrap loading spinners */
-body > .spinner-border,
-#container .spinner-border {
-    display: none !important;
+/* Abimanya brand */
+.abimanya-brand {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    color: #263326;
+
+    margin: 0 0 22px;
+    text-align: center;
+    line-height: 1.3;
 }
 
-/* Keep ONLY the loader1 spinner */
+.abimanya-brand span {
+    color: #62a900;
+    font-weight: 750;
+}
+
+/* Loading heading */
+.loader-title {
+    color: #263326 !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+
+    margin: 0 0 12px !important;
+    line-height: 1.3 !important;
+    text-align: center;
+}
+
+/* Loading description */
+.loader-subtitle {
+    color: #263326 !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+
+    line-height: 1.5 !important;
+    margin: 0 0 18px !important;
+    text-align: center;
+}
+
+/* Please wait text */
+.loader-caption {
+    color: #92998b;
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+    margin: 0 0 7px;
+    text-align: center;
+}
+
+/* Custom spinner */
+.custom-loader {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+}
+
+.loader-ring {
+    width: 100%;
+    height: 100%;
+
+    border: 4px solid #dce8d2;
+    border-top-color: #62a900;
+    border-right-color: #62a900;
+
+    border-radius: 50%;
+    animation: abimanyaSpin 0.9s linear infinite;
+}
+
+@keyframes abimanyaSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Hide unwanted Bootstrap spinners */
 body .spinner-border:not(#loader1 .spinner-border),
 body .spinner-grow {
     display: none !important;
 }
 
-/* Keep the existing loader spinner */
-#loader1 .spinner-border {
-    display: inline-block !important;
+
+/* =========================================
+   ABIMANYA LOADER - RESPONSIVE DESIGN
+   ========================================= */
+
+/* 1. SMALL MOBILE - 360px */
+@media (max-width: 360px) {
+
+    #loader1 {
+        padding: 12px !important;
+    }
+
+    .abimanya-loader {
+        padding: 12px;
+        max-width: 100%;
+    }
+
+    .abimanya-brand {
+        font-size: 19px;
+        letter-spacing: 1.5px;
+        margin-bottom: 17px;
+    }
+
+    .loader-title {
+        font-size: 20px !important;
+        margin-bottom: 9px !important;
+    }
+
+    .loader-subtitle {
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+        margin-bottom: 15px !important;
+    }
+
+    .loader-caption {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        margin-bottom: 7px;
+    }
+
+    .custom-loader {
+        width: 27px;
+        height: 27px;
+    }
+
+    .loader-ring {
+        border-width: 3px;
+    }
 }
+
+
+/* 2. NORMAL MOBILE - 361px to 480px */
+@media (min-width: 361px) and (max-width: 480px) {
+
+    #loader1 {
+        padding: 16px !important;
+    }
+
+    .abimanya-loader {
+        padding: 16px;
+        max-width: 100%;
+    }
+
+    .abimanya-brand {
+        font-size: 21px;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+
+    .loader-title {
+        font-size: 22px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .loader-subtitle {
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+        margin-bottom: 17px !important;
+    }
+
+    .loader-caption {
+        font-size: 11px;
+        letter-spacing: 1.7px;
+    }
+
+    .custom-loader {
+        width: 30px;
+        height: 30px;
+    }
+
+    .loader-ring {
+        border-width: 4px;
+    }
+}
+
+
+/* 3. TABLET - 481px to 768px */
+@media (min-width: 481px) and (max-width: 768px) {
+
+    #loader1 {
+        padding: 24px !important;
+    }
+
+    .abimanya-loader {
+        max-width: 460px;
+        padding: 24px;
+    }
+
+    .abimanya-brand {
+        font-size: 23px;
+        letter-spacing: 2.5px;
+        margin-bottom: 23px;
+    }
+
+    .loader-title {
+        font-size: 24px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .loader-subtitle {
+        font-size: 15px !important;
+        line-height: 1.6 !important;
+        margin-bottom: 19px !important;
+    }
+
+    .loader-caption {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .custom-loader {
+        width: 33px;
+        height: 33px;
+    }
+
+    .loader-ring {
+        border-width: 4px;
+    }
+}
+
+
+/* 4. LAPTOP - 769px to 1024px */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    #loader1 {
+        padding: 28px !important;
+    }
+
+    .abimanya-loader {
+        max-width: 480px;
+        padding: 25px;
+    }
+
+    .abimanya-brand {
+        font-size: 24px;
+        letter-spacing: 3px;
+        margin-bottom: 24px;
+    }
+
+    .loader-title {
+        font-size: 25px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .loader-subtitle {
+        font-size: 16px !important;
+        line-height: 1.6 !important;
+        margin-bottom: 20px !important;
+    }
+
+    .loader-caption {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .custom-loader {
+        width: 34px;
+        height: 34px;
+    }
+
+    .loader-ring {
+        border-width: 4px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
