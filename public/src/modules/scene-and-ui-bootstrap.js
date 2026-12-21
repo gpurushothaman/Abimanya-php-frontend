@@ -9,6 +9,7 @@ $(document).ready(function () {
 
   $("#wallHeightValue").text(2100);
   $("#WallHeightSlider").val(2100);
+  $("#jambSizelbl").text("Please customize the frame section");
 
   const subDesignDropdown = $("#door-subdesign");
   const doorModelsDropdown = $("#door-models");
@@ -122,7 +123,7 @@ $(document).ready(function () {
   );
 
 $("#doorFramesAccordion,#doorThresholdAccordion,#door-orientation-accordion,#jamboptions,#doorJambSizeAccordion,#doorJambLocationAccordion,#architraveoptions,#doorArchitraveAccordion").click(function() {
-  if(this.id === "doorFramesAccordion" && customized_door_data.frame.frame.name !== "No"){
+  if(customized_door_data.frame.frame.name !== "No"){
   if(doorOnlyStatus === true){
     $("#doorOnly").trigger("click");
   }}

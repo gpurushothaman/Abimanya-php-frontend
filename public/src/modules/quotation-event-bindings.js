@@ -33,14 +33,17 @@ if (submitBtn) {
 
       return;
     } else if (!customized_door_data?.frame?.type?.value) {
-      //Door door frame type option validation
-      if (!$("#DoorframeCollapse").hasClass("show")) {
-        $("#DoorframeCollapse").collapse("show");
-      }
-      $("#door-frameType").addClass("invalid-input");
+      if(selectedDoorFrameText !== "No"){
+        //Door door frame type option validation
+        if (!$("#DoorframeCollapse").hasClass("show")) {
+          $("#DoorframeCollapse").collapse("show");
+        }
+        $("#door-frameType").addClass("invalid-input");
 
-      return;
+        return;
+      }
     } else if (!customized_door_data?.frame?.typeOption?.value) {
+      if(selectedDoorFrameText !== "No"){
       //Door door frame type option validation
       if (!$("#DoorframeCollapse").hasClass("show")) {
         $("#DoorframeCollapse").collapse("show");
@@ -48,7 +51,9 @@ if (submitBtn) {
       $("#door-frameTypeOptions").addClass("invalid-input");
 
       return;
+      }
     } else if (!customized_door_data?.frame?.doorWithFrame?.value) {
+      if(selectedDoorFrameText !== "No"){
       //Door door with frame validation
       if (!$("#DoorframeCollapse").hasClass("show")) {
         $("#DoorframeCollapse").collapse("show");
@@ -56,7 +61,9 @@ if (submitBtn) {
       $("#door-withframe").addClass("invalid-input");
 
       return;
+      }
     } else if (!customized_door_data?.door?.thickness?.value) {
+      if(selectedDoorFrameText !== "No"){
       //Door door thickness option validation
       if (!$("#thicknessCollapse").hasClass("show")) {
         $("#thicknessCollapse").collapse("show");
@@ -64,6 +71,7 @@ if (submitBtn) {
       $("#door-thickness").addClass("invalid-input");
 
       return;
+      }
     } 
 
     if (

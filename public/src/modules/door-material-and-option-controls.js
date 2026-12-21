@@ -83,6 +83,9 @@ $("#door-design").on("change", function () {
 $("#door-frames").on("change", function () {
   previousSelectedDoorFrame = selectedDoorFrame;
   selectedDoorFrame = $(this).val();
+  if(doorOnlyStatus === true){    
+    $("#doorOnly").trigger("click");
+  }
 
   //Simple to work ( No - option )
   selectedDoorFrameText = $(this).find("option:selected").text();
@@ -244,6 +247,7 @@ $("#door-frames").on("change", function () {
     $("#WallThicknessDiv").hide();
     $("#jamboptions").hide();
     $("#doorThicknessOptions").show();
+    $("#doorThresholdAccordion").show();
 
     camera.position.set(0, 0, 5);
   } else if (selectedDoorFrame === "full" && selectedDoorFrameText !== "No") {
@@ -254,6 +258,7 @@ $("#door-frames").on("change", function () {
     $("#door-orientation-accordion").show();
     $("#WallThicknessDiv").show();
     $("#doorThicknessOptions").show();
+    $("#doorThresholdAccordion").show();
     if (
       selectedDoorFrameType === "laminateWrapping" ||
       selectedDoorFrameType === "laminateWrappingWallCase"
@@ -270,6 +275,7 @@ $("#door-frames").on("change", function () {
     $("#jamboptions").hide();
     $("#door-orientation-accordion").hide();
     $("#doorThicknessOptions").hide();
+    $("#doorThresholdAccordion").hide();
     camera.position.set(0, 0, 5);
   }
 
@@ -626,7 +632,7 @@ $(document).on("change", "#door-frameSection", function () {
     parseInt(frameSectionExtract)
   ) {
     customized_door_data.jamb.size = 0;
-    $("#jambSizelbl").text("");
+    $("#jambSizelbl").text("Please customize the frame section");
   } else {
     customized_door_data.jamb.size =
       parseInt(customized_door_data.wall.thickness) -
