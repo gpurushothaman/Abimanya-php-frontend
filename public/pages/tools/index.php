@@ -75,22 +75,42 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
   <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem"></div>
 </div>
 
+
+
 <div id="loader1" style="
-        display: none !important;
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        z-index: 999999999;
-        background: rgba(0, 0, 0, 0.5);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
-      ">
-  <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem"></div>
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 900;
+    background: #ececec;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+">
+
+    <!-- Existing single spinner -->
+    <div class="spinner-border mb-3"
+         role="status"
+         style="
+            width: 3rem;
+            height: 3rem;
+            color: #62a900;
+         ">
+    </div>
+
+    <p style="
+        color: #333;
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0;
+    ">
+        Edit Your Customize Door ...
+    </p>
+
 </div>
+
 
 </div>
 

@@ -8137,3 +8137,39 @@ body.dark-theme #specPanel .invalid-input-label {
 #specPanel .abimanya-dropdown-trigger {
     transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
 }
+
+
+
+
+/* Keep existing tool controls visible above loader */
+
+.logo-top-right,
+.logo-bottom-right,
+.floating-ui,
+.spec-icon,
+.up-arrow,
+#specPanel {
+    z-index: 1100 !important;
+}
+/* REMOVE EXTRA LOADING SPINNERS */
+#loader1 .spinner-border {
+    display: inline-block !important;
+}
+
+/* Hide other Bootstrap loading spinners */
+body > .spinner-border,
+#container .spinner-border {
+    display: none !important;
+}
+
+/* Keep ONLY the loader1 spinner */
+body .spinner-border:not(#loader1 .spinner-border),
+body .spinner-grow {
+    display: none !important;
+}
+
+/* Keep the existing loader spinner */
+#loader1 .spinner-border {
+    display: inline-block !important;
+}
+
