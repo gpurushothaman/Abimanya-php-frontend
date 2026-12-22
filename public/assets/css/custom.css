@@ -8463,21 +8463,70 @@ body .spinner-grow {
 
 
 /*---------------user register ( dropdown css )--------------- */
+
+
+.location-custom-wrapper {
+  width: 100%;
+  position: relative;
+}
+
+.location-custom-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  min-height: 42px;
+}
+
 .location-dropdown-search {
   width: 100%;
+  min-height: 42px;
   padding: 10px 12px;
-  border: none;
-  border-bottom: 1px solid #ddd;
+  border: 1px solid #0d6efd;
+  border-radius: 6px;
   outline: none;
-  position: sticky;
-  top: 0;
   background: #fff;
-  z-index: 2;
   font-size: 14px;
+  box-sizing: border-box;
 }
 
 .location-dropdown-search:focus {
-  border-bottom-color: #0d6efd;
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+.location-custom-menu {
+  position: fixed;
+  z-index: 99999;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+.location-custom-option {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.location-custom-option:hover,
+.location-custom-option:focus,
+.location-custom-option.selected {
+  background: #f0f5ff;
+  color: #0d6efd;
+  outline: none;
 }
 
 .location-no-result {
@@ -8486,13 +8535,3 @@ body .spinner-grow {
   color: #888;
   font-size: 13px;
 }
-
-
-
-
-
-
-
-
-
-
