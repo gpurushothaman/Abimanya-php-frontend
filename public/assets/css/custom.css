@@ -8173,3 +8173,27 @@ body .spinner-grow {
     display: inline-block !important;
 }
 
+
+.location-dropdown-search {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-bottom: 1px solid #ddd;
+  outline: none;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 2;
+  font-size: 14px;
+}
+
+.location-dropdown-search:focus {
+  border-bottom-color: #0d6efd;
+}
+
+.location-no-result {
+  padding: 12px;
+  text-align: center;
+  color: #888;
+  font-size: 13px;
+}

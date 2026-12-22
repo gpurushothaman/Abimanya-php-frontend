@@ -291,6 +291,7 @@
    <!-- =========================================  -->
 
 <script>
+
 (function () {
     'use strict';
 
@@ -298,30 +299,39 @@
         'country',
         'state',
         'city'
-    
     ];
 
     const dropdownInstances = new Map();
 
     let activeDropdown = null;
 
+    // Close dropdown
     function closeDropdown() {
+
         if (!activeDropdown) return;
 
         activeDropdown.menu.remove();
+
         activeDropdown.wrapper.classList.remove('open');
-        activeDropdown.trigger.setAttribute('aria-expanded', 'false');
+
+        activeDropdown.trigger.setAttribute(
+            'aria-expanded',
+            'false'
+        );
 
         activeDropdown = null;
     }
 
+    // Position dropdown
     function positionMenu(item) {
+
         const rect = item.trigger.getBoundingClientRect();
 
         const spaceBelow = window.innerHeight - rect.bottom - 8;
         const spaceAbove = rect.top - 8;
 
-        const openAbove = spaceBelow < 180 && spaceAbove > spaceBelow;
+        const openAbove =
+            spaceBelow < 180 && spaceAbove > spaceBelow;
 
         const maxHeight = Math.max(
             100,
@@ -329,7 +339,9 @@
         );
 
         item.menu.style.width = rect.width + 'px';
+
         item.menu.style.left = rect.left + 'px';
+
         item.menu.style.maxHeight = maxHeight + 'px';
 
         item.menu.style.top = openAbove
@@ -337,10 +349,13 @@
             : rect.bottom + 4 + 'px';
     }
 
-    function refreshDropdown(item) {
+    // Refresh dropdown without removing search input
+    function refreshDropdown(item, searchText = '') {
+
         const select = item.select;
 
-        const selectedOption = select.options[select.selectedIndex];
+        const selectedOption =
+            select.options[select.selectedIndex];
 
         item.label.textContent = selectedOption
             ? selectedOption.textContent.trim()
@@ -348,16 +363,36 @@
 
         item.trigger.disabled = select.disabled;
 
-        item.menu.innerHTML = '';
+        // Remove only previous options
+        item.menu.querySelectorAll(
+            '.location-custom-option, .location-no-result'
+        ).forEach(function (element) {
+            element.remove();
+        });
+
+        const filterText = searchText.trim().toLowerCase();
+
+        let resultCount = 0;
 
         Array.from(select.options).forEach(function (option, index) {
+
+            const optionText = option.textContent.trim();
+
+            // Filter options
+            if (
+                filterText &&
+                !optionText.toLowerCase().includes(filterText)
+            ) {
+                return;
+            }
 
             const button = document.createElement('button');
 
             button.type = 'button';
+
             button.className = 'location-custom-option';
 
-            button.textContent = option.textContent.trim();
+            button.textContent = optionText;
 
             button.setAttribute('role', 'option');
 
@@ -378,6 +413,7 @@
 
                 select.selectedIndex = index;
 
+                // Trigger native events
                 select.dispatchEvent(
                     new Event('input', { bubbles: true })
                 );
@@ -387,15 +423,32 @@
                 );
 
                 refreshDropdown(item);
+
                 closeDropdown();
 
                 item.trigger.focus();
             });
 
             item.menu.appendChild(button);
+
+            resultCount++;
+
         });
+
+        // No results
+        if (resultCount === 0) {
+
+            const noResult = document.createElement('div');
+
+            noResult.className = 'location-no-result';
+
+            noResult.textContent = 'No results found';
+
+            item.menu.appendChild(noResult);
+        }
     }
 
+    // Open dropdown
     function openDropdown(item) {
 
         if (item.select.disabled) return;
@@ -412,68 +465,161 @@
         document.body.appendChild(item.menu);
 
         item.wrapper.classList.add('open');
-        item.trigger.setAttribute('aria-expanded', 'true');
+
+        item.trigger.setAttribute(
+            'aria-expanded',
+            'true'
+        );
 
         positionMenu(item);
 
-        const selected = item.menu.querySelector('.selected');
+        // Reset search only when opening
+        item.searchInput.value = '';
 
-        if (selected) {
-            selected.scrollIntoView({ block: 'nearest' });
-        }
+        refreshDropdown(item);
+
+        // Keep focus in search input
+        item.searchInput.focus();
+
     }
 
+    // Create custom dropdown
     function createDropdown(select) {
 
         if (dropdownInstances.has(select)) return;
 
         const wrapper = document.createElement('div');
+
         wrapper.className = 'location-custom-wrapper';
 
         const trigger = document.createElement('button');
+
         trigger.type = 'button';
+
         trigger.className = 'location-custom-trigger';
 
         trigger.setAttribute('aria-haspopup', 'listbox');
+
         trigger.setAttribute('aria-expanded', 'false');
 
         const label = document.createElement('span');
 
         const arrow = document.createElement('span');
+
         arrow.className = 'location-custom-arrow';
 
         trigger.append(label, arrow);
 
+        // Dropdown menu
         const menu = document.createElement('div');
+
         menu.className = 'location-custom-menu';
+
         menu.setAttribute('role', 'listbox');
 
+        // Search input
+        const searchInput = document.createElement('input');
+
+        searchInput.type = 'text';
+
+        searchInput.className = 'location-dropdown-search';
+
+        searchInput.placeholder = 'Type to search...';
+
+        searchInput.autocomplete = 'off';
+
+        searchInput.setAttribute(
+            'aria-label',
+            'Search options'
+        );
+
+        menu.appendChild(searchInput);
+
         const item = {
-            select,
-            wrapper,
-            trigger,
-            label,
-            menu
+            select: select,
+            wrapper: wrapper,
+            trigger: trigger,
+            label: label,
+            menu: menu,
+            searchInput: searchInput
         };
 
         dropdownInstances.set(select, item);
 
+        // Hide native select
         select.classList.add('location-native-select');
 
-        select.insertAdjacentElement('afterend', wrapper);
+        select.insertAdjacentElement(
+            'afterend',
+            wrapper
+        );
 
         wrapper.appendChild(trigger);
 
+        // Trigger click
         trigger.addEventListener('click', function () {
+
             openDropdown(item);
+
         });
 
+        // Search event
+        searchInput.addEventListener('input', function () {
+
+            // Only update options; never recreate search input
+            refreshDropdown(item, searchInput.value);
+
+        });
+
+        // Prevent outside click closing
+        searchInput.addEventListener('click', function (event) {
+
+            event.stopPropagation();
+
+        });
+
+        // Escape key
+        searchInput.addEventListener('keydown', function (event) {
+
+            if (event.key === 'Escape') {
+
+                closeDropdown();
+
+                item.trigger.focus();
+
+            }
+
+            // Arrow down
+            if (event.key === 'ArrowDown') {
+
+                event.preventDefault();
+
+                const firstOption = item.menu.querySelector(
+                    '.location-custom-option:not(:disabled)'
+                );
+
+                if (firstOption) {
+                    firstOption.focus();
+                }
+
+            }
+
+        });
+
+        // Native select change
         select.addEventListener('change', function () {
+
             refreshDropdown(item);
+
         });
 
+        // Observe dynamic options
         const observer = new MutationObserver(function () {
-            refreshDropdown(item);
+
+            const searchText = item.searchInput.value;
+
+            refreshDropdown(item, searchText);
+
         });
 
         observer.observe(select, {
@@ -484,8 +630,10 @@
         });
 
         refreshDropdown(item);
+
     }
 
+    // Initialize dropdowns
     function initializeDropdowns() {
 
         dropdownIds.forEach(function (id) {
@@ -495,10 +643,12 @@
             if (select) {
                 createDropdown(select);
             }
+
         });
+
     }
 
-    /* Close when clicking outside */
+    // Close when clicking outside
     document.addEventListener('click', function (event) {
 
         if (!activeDropdown) return;
@@ -511,32 +661,51 @@
         }
 
         closeDropdown();
+
     });
 
-    /* Escape key */
+    // Escape key globally
     document.addEventListener('keydown', function (event) {
 
         if (event.key === 'Escape') {
             closeDropdown();
         }
+
     });
 
-    /* Reposition on resize and scroll */
+    // Reposition on resize
     window.addEventListener('resize', function () {
-        if (activeDropdown) positionMenu(activeDropdown);
+
+        if (activeDropdown) {
+            positionMenu(activeDropdown);
+        }
+
     });
 
+    // Reposition on scroll
     window.addEventListener('scroll', function () {
-        if (activeDropdown) positionMenu(activeDropdown);
+
+        if (activeDropdown) {
+            positionMenu(activeDropdown);
+        }
+
     }, true);
 
+    // DOM ready
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initializeDropdowns);
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            initializeDropdowns
+        );
+
     } else {
+
         initializeDropdowns();
+
     }
 
-    /* Support dynamically added select elements */
+    // Support dynamically added select elements
     const pageObserver = new MutationObserver(function (mutations) {
 
         mutations.forEach(function (mutation) {
@@ -545,7 +714,10 @@
 
                 if (node.nodeType !== 1) return;
 
-                if (node.matches && dropdownIds.includes(node.id)) {
+                if (
+                    node.matches &&
+                    dropdownIds.includes(node.id)
+                ) {
                     createDropdown(node);
                 }
 
@@ -558,10 +730,15 @@
                         if (select) {
                             createDropdown(select);
                         }
+
                     });
+
                 }
+
             });
+
         });
+
     });
 
     pageObserver.observe(document.body, {
@@ -569,15 +746,22 @@
         subtree: true
     });
 
-    /* Manual refresh if existing JS changes .value without change event */
+    // Manual refresh
     window.refreshLocationDropdowns = function () {
 
         dropdownInstances.forEach(function (item) {
-            refreshDropdown(item);
+
+            refreshDropdown(
+                item,
+                item.searchInput.value
+            );
+
         });
+
     };
 
 })();
+
 </script>
 
 
