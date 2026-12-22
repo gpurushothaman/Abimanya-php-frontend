@@ -526,6 +526,7 @@
         searchInput.type = 'text';
 
         searchInput.className = 'location-dropdown-search';
+        
 
         searchInput.placeholder = 'Type to search...';
 

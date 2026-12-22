@@ -3430,6 +3430,12 @@ input[type="password"]::-webkit-credentials-auto-fill-button {
   object-position: center;
 }
 
+
+
+
+
+
+
 @media (max-width: 992px) {
   .register-form-panel {
     width: 58%;
@@ -8534,4 +8540,73 @@ body .spinner-grow {
   text-align: center;
   color: #888;
   font-size: 13px;
+}
+
+
+/* =========================================
+   REGISTER LOCATION CUSTOM DROPDOWNS
+   Match existing input dimensions
+   ========================================= */
+
+.register-page .location-custom-wrapper {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.register-page .location-custom-trigger,
+.register-page .location-dropdown-search {
+    width: 100% !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    box-sizing: border-box !important;
+    
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+
+    border-radius: 8px !important;
+}
+
+.register-page .location-custom-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    height: 32px;
+    min-height: 32px;
+
+    padding: 0 10px;
+    box-sizing: border-box;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: normal;
+
+    border-radius: 8px;
+}
+
+
+/* Custom dropdown search input */
+.register-page .location-dropdown-search {
+    width: 100%;
+    height: 32px;
+    min-height: 32px;
+
+    padding: 0 10px;
+    box-sizing: border-box;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: normal;
+
+    color: #212529;
+    -webkit-text-fill-color: #212529;
+    caret-color: #212529;
+
+    background-color: #fff;
+    border-radius: 8px;
 }
