@@ -14,7 +14,7 @@ if (submitBtn) {
         $("#DoorlocationCollapse").collapse("show");
       }
       $("#door-locations").addClass("invalid-input");
-
+      
       return;
     } else if (!customized_door_data?.door?.design?.value) {
       //Door design validation

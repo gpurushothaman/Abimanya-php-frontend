@@ -127,6 +127,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
 
   <div class="offcanvas-body">
     <div class="card-body">
+   
       <div class="accordion scroll-body" id="accordionList">
         <!-- Category 1 -->
         <div class="accordion-item">
@@ -134,7 +135,7 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
             <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
               Door Options
             </button>
-          </h2>
+          </h2> 
 
          <div id="collapseOne" class="accordion-collapse collapse show"     data-bs-parent="#accordionList">
             <div class="accordion-body scroll-body">
@@ -261,14 +262,14 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
                               <input type="range" class="form-range" min="1800" max="2400" value="1800" id="WallHeightSlider" />
 
                               <div class="input-group">
-                                <input type="text" class="form-control" placeholder="" value="" id="WallHeightText" />
-                                <span id="WallHeightError" style="color: red; display: none;"></span>
+                                <input type="text" class="form-control" placeholder="" value="" id="WallHeightText" />                                
                                 <button class="btn btn-primary" type="button" id="WallHeightBtn" disabled>
                                   ➜
-                                </button>
-                              </div>
+                                </button>                                
+                              </div>                             
                               ( 1800 mm to 2400 mm )
                             </div>
+                            <span id="WallHeightError" style="color: red; display: none;"></span>
 
                             <div class="mb-3">
                               <label for="wallWidthSlider" class="form-label">
@@ -279,14 +280,14 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
                               <input type="range" class="form-range" min="600" max="1200" value="600" id="WallWidthSlider" />
 
                               <div class="input-group">
-                                <input type="text" class="form-control" placeholder="" value="" id="WallWidthText" />
-                                <span id="WallWidthError" style="color: red; display: none;"></span>
+                                <input type="text" class="form-control" placeholder="" value="" id="WallWidthText" />                                
                                 <button class="btn btn-primary" type="button" id="WallWidthBtn" disabled>
                                   ➜
                                 </button>
                               </div>
                               ( 600 mm to 1200 mm )
                             </div>
+                            <span id="WallWidthError" style="color: red; display: none;"></span>
 
                             <div class="mb-3" id="WallThicknessDiv">
                               <label for="wallThicknessSlider" class="form-label">
@@ -297,14 +298,14 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
                               <input type="range" class="form-range" min="140" max="260" value="140" id="WallThicknessSlider" />
 
                               <div class="input-group">
-                                <input type="text" class="form-control" placeholder="" value="" id="WallThicknessText" />
-                                <span id="WallThicknessError" style="color: red; display: none;"></span>
+                                <input type="text" class="form-control" placeholder="" value="" id="WallThicknessText" />                                
                                 <button class="btn btn-primary" type="button" id="WallThicknessBtn" disabled>
                                   ➜
                                 </button>
                               </div>
                               ( 140 mm to 260 mm )
                             </div>
+                            <span id="WallThicknessError" style="color: red; display: none;"></span>
                           </div>
 
                           <label for="door-frameType" class="form-label">

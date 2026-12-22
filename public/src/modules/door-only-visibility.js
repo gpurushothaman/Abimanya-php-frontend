@@ -130,4 +130,3 @@ function visibleDoorOnly(status, objectReload) {
     }
   }
 }
-
