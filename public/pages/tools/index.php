@@ -58,61 +58,55 @@ if (isset($_GET['edit']) && !empty($_GET['edit'])) {
   <img src="<?= url('assets/logo/power_by.png') ?>" class="logo-img" alt="Bottom Logo" />
 </div>
 
+
+<!-- Bootstrap Loader -->
 <div id="loader" style="
-        display: none;
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        z-index: 999999999;
-        background: rgba(0, 0, 0, 0.5);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
-      ">
-  <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem"></div>
-</div>
-
-
-
-<div id="loader1" style="
     display: none;
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 900;
-    background: #ececec;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 999999999;
+    background: rgba(0, 0, 0, 0.5);
     justify-content: center;
     align-items: center;
     flex-direction: column;
 ">
-
-    <!-- Existing single spinner -->
-    <div class="spinner-border mb-3"
+    <div class="spinner-border text-primary mb-3"
          role="status"
-         style="
-            width: 3rem;
-            height: 3rem;
-            color: #62a900;
-         ">
+         style="width: 3rem; height: 3rem">
     </div>
-
-    <p style="
-        color: #333;
-        font-size: 16px;
-        font-weight: 600;
-        margin: 0;
-    ">
-        Edit Your Customize Door ...
-    </p>
-
 </div>
 
 
+<!-- Abimanya Custom Loader -->
+<div id="loader1" style="display: none;">
+    <div class="abimanya-loader">
+
+        <div class="abimanya-brand">
+            ABIMANYA <span>DOORS</span>
+        </div>
+
+        <h3 class="loader-title">
+            LOADING ...
+        </h3>
+
+        <p class="loader-subtitle">
+            We're preparing your customised door experience.
+        </p>
+
+        <span class="loader-caption">
+            PLEASE WAIT...
+        </span>
+
+        <div class="custom-loader">
+            <div class="loader-ring"></div>
+        </div>
+
+    </div>
 </div>
+
 
 <div class="floating-ui">
   <!-- SPEC ICON (Floating) -->
